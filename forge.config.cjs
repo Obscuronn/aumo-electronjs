@@ -64,6 +64,19 @@ module.exports = {
   },
   rebuildConfig: {},
   makers,
+  publishers: [
+    {
+      name: '@electron-forge/publisher-github',
+      config: {
+        repository: {
+          owner: 'rdmmoonlight',
+          name: 'electronjs', // Ganti dengan nama repository GitHub Anda
+        },
+        prerelease: false,
+        draft: true, // Disarankan true agar bisa dicek dulu sebelum dipublikasikan
+      },
+    },
+  ],
   plugins: [
     {
       name: '@electron-forge/plugin-auto-unpack-natives',
