@@ -1,10 +1,11 @@
-import { baseApi } from "@/lib/apiClient";
+import { baseApi } from '@/lib/apiClient';
 
 // --- Types Request & Response ---
 export interface LoginRequest {
   email: string;
   password?: string;
   rememberMe?: boolean;
+  requiresJwtToken?: boolean;
   isMobileClient?: boolean;
   userAgent?: string;
   operatingSystem?: string;
@@ -12,6 +13,7 @@ export interface LoginRequest {
 
 export interface GoogleLoginRequest {
   idToken: string;
+  requiresJwtToken?: boolean;
   isMobileClient?: boolean;
 }
 
@@ -36,7 +38,7 @@ export interface UserProfileData {
   avatarUrl?: string;
   bio?: string;
   roles: string[];
-  customClaims: Record<string, any>[];
+  customClaims: Record<string, unknown>[];
 }
 
 export interface ProfileResponse {
@@ -52,50 +54,51 @@ export interface CommonActionResponse {
 
 // --- Inject Endpoints ke baseApi ---
 export const authApi = baseApi.injectEndpoints({
-  // ✅ Menggunakan import.meta.env.PROD khas Rsbuild / Vite SPA
   overrideExisting: !import.meta.env.PROD,
   endpoints: (builder) => ({
     // 1. POST /auth/login
     login: builder.mutation<AuthResponse, LoginRequest>({
       query: (body) => ({
-        url: "/auth/login",
-        method: "POST",
-        body,
+        url: '/auth/login',
+        method: 'POST',
+        body: {
+          ...body,
+          requiresJwtToken: body.requiresJwtToken ?? true,
+        },
       }),
-      invalidatesTags: ["Auth"],
+      invalidatesTags: ['Auth'],
     }),
 
     // 2. POST /auth/google-login
     googleLogin: builder.mutation<AuthResponse, GoogleLoginRequest>({
       query: (body) => ({
-        url: "/auth/google-login",
-        method: "POST",
-        body,
+        url: '/auth/google-login',
+        method: 'POST',
+        body: {
+          ...body,
+          requiresJwtToken: body.requiresJwtToken ?? true,
+        },
       }),
-      invalidatesTags: ["Auth"],
+      invalidatesTags: ['Auth'],
     }),
 
     // 3. GET /auth/me
     getProfile: builder.query<ProfileResponse, void>({
-      query: () => "/auth/me",
-      providesTags: ["Auth"],
+      query: () => '/auth/me',
+      providesTags: ['Auth'],
     }),
 
     // 4. POST /auth/logout
     logout: builder.mutation<CommonActionResponse, void>({
       query: () => ({
-        url: "/auth/logout",
-        method: "POST",
+        url: '/auth/logout',
+        method: 'POST',
       }),
-      invalidatesTags: ["Auth"],
+      invalidatesTags: ['Auth'],
     }),
   }),
 });
 
 // Export hooks otomatis dari RTK Query
-export const {
-  useLoginMutation,
-  useGoogleLoginMutation,
-  useGetProfileQuery,
-  useLogoutMutation,
-} = authApi;
+export const { useLoginMutation, useGoogleLoginMutation, useGetProfileQuery, useLogoutMutation } =
+  authApi;
