@@ -2,7 +2,7 @@ name: Build & Release Windows App (Electronjs)
 
 on:
   workflow_dispatch:
-
+  
 permissions:
   contents: write
 
@@ -14,21 +14,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate CalVer version (.EL)
+      - name: Generate CalVer version
         id: version
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
+          set -euo pipefail
           YEAR_MONTH=$(date +'%y.%-m')
 
-          # Cari rilis terakhir yang berakhiran .EL
-          LATEST_TAG=$(gh release list --repo "${{ github.repository }}" --limit 30 --json tagName -q '[.[] | select(.tagName | endswith(".EL"))][0].tagName' 2>/dev/null || echo "")
+          # Cari rilis terakhir dengan format vYY.M.BUILD
+          LATEST_TAG=$(gh release list --repo "${{ github.repository }}" --limit 50 --json tagName -q '[.[].tagName | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))][0]' 2>/dev/null || echo "")
 
-          # Hapus awalan 'v' dan akhiran '.EL'
           CLEAN_VERSION="${LATEST_TAG#v}"
-          CLEAN_VERSION="${CLEAN_VERSION%.EL}"
 
           if [ -n "$CLEAN_VERSION" ]; then
             LATEST_YEAR_MONTH=$(echo "$CLEAN_VERSION" | cut -d. -f1-2)
@@ -45,9 +43,9 @@ jobs:
           fi
 
           APP_VERSION="${YEAR_MONTH}.${NEW_BUILD}"
-          RELEASE_TAG="v${APP_VERSION}.EL"
+          RELEASE_TAG="v${APP_VERSION}"
 
-          echo "Rilis EL terakhir: ${LATEST_TAG:-<tidak ada>} -> tag baru: ${RELEASE_TAG}"
+          echo "Rilis terakhir: ${LATEST_TAG:-<tidak ada>} -> tag baru: ${RELEASE_TAG}"
           echo "app_version=${APP_VERSION}" >> "$GITHUB_OUTPUT"
           echo "release_tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
 
@@ -68,32 +66,30 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
-        working-directory: ./
         run: pnpm install --frozen-lockfile
 
       - name: Update package.json version
-        working-directory: ./
         shell: bash
         run: |
           npm version "${{ steps.version.outputs.app_version }}" --no-git-tag-version --allow-same-version
 
       - name: Create .env file
-        working-directory: ./
         shell: bash
         run: |
           cat << 'EOF' > .env
           VITE_BACKEND_URL=${{ secrets.VITE_BACKEND_URL }}
           VITE_GOOGLE_CLIENT_ID=${{ secrets.VITE_GOOGLE_CLIENT_ID }}
           VITE_APP_VERSION=${{ steps.version.outputs.release_tag }}
+          VITE_VERSION_CODE=${{ steps.version.outputs.version_code }}
           EOF
 
-      - name: Build Frontend & Package Windows (.exe)
-        working-directory: ./
+      - name: Build Frontend & Package Windows
         run: pnpm make
         env:
           VITE_BACKEND_URL: ${{ secrets.VITE_BACKEND_URL }}
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
           VITE_APP_VERSION: ${{ steps.version.outputs.release_tag }}
+          VITE_VERSION_CODE: ${{ steps.version.outputs.version_code }}
 
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
@@ -105,4 +101,5 @@ jobs:
           files: |
             out/make/squirrel.windows/x64/*.exe
             out/make/squirrel.windows/x64/RELEASES
+            out/make/squirrel.windows/x64/*.nupkg
             out/make/**/*.zip
