@@ -1,18 +1,11 @@
 const { app, ipcMain } = require('electron');
+const { updateElectronApp } = require('update-electron-app');
 const config = require('./config.cjs');
 const { createLogger, escapeHtml } = require('./logger.cjs');
 const { registerAppScheme } = require('./protocol.cjs');
 const { handleSquirrelEvent } = require('./squirrel/squirrel.cjs');
 const { registerErrorHandlers } = require('./error-handlers.cjs');
 const { registerAppLifecycle } = require('./lifecycle.cjs');
-const { updateElectronApp, UpdateSourceType } = require('update-electron-app')
-
-updateElectronApp({
-  updateSource: {
-    type: UpdateSourceType.StaticStorage,
-    baseUrl: `https://my-bucket.s3.amazonaws.com/my-app-updates/${process.platform}/${process.arch}`
-  }
-})
 
 app.setPath('userData', config.USER_DATA_DIR);
 const { log, logFile: LOG_FILE } = createLogger(config.USER_DATA_DIR);
@@ -23,6 +16,13 @@ const isSquirrelEvent = handleSquirrelEvent({
 });
 
 if (!isSquirrelEvent) {
+  if (app.isPackaged) {
+    updateElectronApp({
+      updateInterval: '10 minutes',
+      logger: log,
+    });
+  }
+
   registerAppScheme();
   registerErrorHandlers({ partitionName: config.PARTITION_NAME, log });
   registerAppLifecycle({
