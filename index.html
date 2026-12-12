@@ -18,7 +18,11 @@
           'error',
           function (event) {
             var target = event.target;
-            if (target && target !== window && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
+            if (
+              target &&
+              target !== window &&
+              (target.tagName === 'SCRIPT' || target.tagName === 'LINK')
+            ) {
               record('Gagal memuat resource: ' + (target.src || target.href));
             } else {
               record((event.error && event.error.stack) || event.message);
@@ -43,7 +47,9 @@
             '[Aplikasi gagal dimuat]\nURL: ' +
             location.href +
             '\n\n' +
-            (errors.length ? errors.join('\n\n') : 'Tidak ada error JavaScript yang tercatat. Periksa log main.log.');
+            (errors.length
+              ? errors.join('\n\n')
+              : 'Tidak ada error JavaScript yang tercatat. Periksa log main.log.');
           document.body.appendChild(pre);
         }, 5000);
       })();
