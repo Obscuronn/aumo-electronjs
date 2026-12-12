@@ -2,6 +2,23 @@ import { authApi } from '#/features/auth/authApi';
 import { useAppRouter } from '@/lib/router-compat';
 import { useCallback, useEffect, useState } from 'react';
 
+const TOKEN_KEY = 'access_token';
+
+function isJwtExpired(token: string): boolean {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return true;
+
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const payload = JSON.parse(atob(base64)) as { exp?: number };
+
+    if (!payload.exp) return false;
+    return payload.exp <= Math.floor(Date.now() / 1000);
+  } catch {
+    return true;
+  }
+}
+
 export function useSessionGuard() {
   const [refetchProfile] = authApi.useLazyGetProfileQuery();
   const router = useAppRouter();
@@ -12,8 +29,21 @@ export function useSessionGuard() {
   const verifySession = useCallback(async () => {
     setIsAuthLoading(true);
     try {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token || isJwtExpired(token)) {
+        localStorage.removeItem(TOKEN_KEY);
+        setIsAuthError(true);
+        return;
+      }
+
       const authResult = await refetchProfile();
-      const isInvalid = authResult.isError || !authResult.data;
+      const profile = authResult.data;
+      const isInvalid =
+        authResult.isError || !profile || profile.success === false || !profile.data;
+
+      if (isInvalid) {
+        localStorage.removeItem(TOKEN_KEY);
+      }
       setIsAuthError(isInvalid);
     } catch {
       setIsAuthError(true);
