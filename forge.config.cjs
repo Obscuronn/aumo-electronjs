@@ -2,7 +2,6 @@ const path = require('path');
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 
-const isWindows = process.platform === 'win32';
 const isLinux = process.platform === 'linux';
 
 const makers = [
@@ -27,11 +26,19 @@ if (isLinux) {
   makers.push(
     {
       name: '@electron-forge/maker-deb',
-      config: {},
+      config: {
+        name: 'aumo_finance',
+        description: 'Aumo Finance Electronjs application',
+        author: 'rdmmoonlight',
+      },
     },
     {
       name: '@electron-forge/maker-rpm',
-      config: {},
+      config: {
+        name: 'aumo_finance',
+        description: 'Aumo Finance Electronjs application',
+        author: 'rdmmoonlight',
+      },
     }
   );
 }
