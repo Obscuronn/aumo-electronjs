@@ -65,14 +65,14 @@ jobs:
         with:
           node-version: 26
           cache: "pnpm"
-          cache-dependency-path: frontend/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
-        working-directory: ./frontend
+        working-directory: ./
         run: pnpm install --frozen-lockfile
 
       - name: Update package.json version
-        working-directory: ./frontend
+        working-directory: ./
         shell: bash
         run: |
           npm version "${{ steps.version.outputs.app_version }}" --no-git-tag-version --allow-same-version
@@ -88,7 +88,7 @@ jobs:
           EOF
 
       - name: Build Frontend & Package Windows (.exe)
-        working-directory: ./frontend
+        working-directory: ./
         run: pnpm make
         env:
           VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
