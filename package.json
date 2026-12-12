@@ -1,8 +1,8 @@
 {
-  "name": "aumo-web",
+  "name": "aumo-electron",
   "productName": "Aumo Finance",
   "version": "6.1.1",
-  "description": "Aumo Finance Electronjs application",
+  "description": "Aumo Finance desktop application built with Electron, React, and Vite",
   "author": "rdmmoonlight",
   "private": true,
   "type": "module",
@@ -11,31 +11,25 @@
     "#/*": "./src/*"
   },
   "scripts": {
-  "dev": "vite",
-  "dev:web": "vite --open",
-  "dev:electron": "concurrently -k \"pnpm dev\" \"wait-on http://localhost:5173 && electron .\"",
-
-  "build": "pnpm typecheck && vite build",
-  "build:electron": "pnpm build && electron-forge package",
-  "make": "pnpm build && electron-forge make",
-  "preview": "vite preview",
-
-  "clean": "rimraf dist out node_modules/.cache",
-  "typecheck": "tsc --noEmit",
-
-  "lint": "oxlint",
-  "lint:fix": "oxlint --fix",
-  "format": "prettier --write .",
-  "format:check": "prettier --check .",
-
-  "test": "vitest run",
-  "test:watch": "vitest",
-  "test:e2e": "playwright test",
-
-  "api:generate": "rtk-query-codegen-openapi openapi-config.ts",
-
-  "start": "electron-forge start"
-},
+    "dev": "vite",
+    "dev:web": "vite --open",
+    "dev:electron": "concurrently -k -n VITE,ELECTRON -c cyan,green \"cross-env NODE_ENV=development vite\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
+    "build": "pnpm typecheck && vite build",
+    "build:electron": "pnpm build && electron-forge package",
+    "make": "pnpm build && electron-forge make",
+    "start": "electron .",
+    "preview": "vite preview",
+    "clean": "rimraf dist out node_modules/.cache",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "api:generate": "rtk-query-codegen-openapi openapi-config.ts"
+  },
   "dependencies": {
     "@fluentui/react-components": "^9.50.0",
     "@hookform/resolvers": "^5.9.1",

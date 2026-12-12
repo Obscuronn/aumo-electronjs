@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('electronWindow', {
     ipcRenderer.on('window:maximized-change', subscription);
     return () => ipcRenderer.removeListener('window:maximized-change', subscription);
   },
+  getAppVersion: () => ipcRenderer.invoke('app:get-version'),
 });
 
 contextBridge.exposeInMainWorld('electronUpdater', {

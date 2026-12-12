@@ -1,5 +1,5 @@
 // src/router.tsx
-import { ElectronTitlebar } from '@/components/electron/electron-titlebar';
+import { ElectronTitlebar } from '#/components/electron/electron-titlebar';
 import { createBrowserRouter, createHashRouter, Outlet, type RouteObject } from 'react-router';
 
 // Import komponen halaman & layout Anda

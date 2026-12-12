@@ -1,4 +1,4 @@
-import type { GithubReleaseCheckResult } from './electron-app.d';
+import type { GithubReleaseCheckResult } from './electron-app';
 
 export type GithubReleaseItem = {
   draft?: boolean;
