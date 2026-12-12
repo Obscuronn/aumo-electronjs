@@ -1,41 +1,30 @@
+const path = require('path');
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 
-module.exports = {
-  packagerConfig: {
-    asar: true,
-    productName: 'Aumo Finance',
-    icon: './assets/icon', // Electron otomatis mencari icon.ico di Windows
-    // Pastikan frontend/setup-wizard.html tidak masuk daftar ignore
-    ignore: [
-      /^\/src($|\/)/,
-      /^\/public($|\/)/,
-      /^\/\.github($|\/)/,
-      /^\/\.vscode($|\/)/,
-      /^\/out($|\/)/,
-      /^\/release($|\/)/,
-      /\.ts$/,
-      /\.tsx$/,
-      /tsconfig.*\.json$/,
-      /vite\.config\..*$/,
-      /openapi-config\.ts$/,
-    ],
+const isWindows = process.platform === 'win32';
+const isLinux = process.platform === 'linux';
+
+const makers = [
+  {
+    name: '@electron-forge/maker-squirrel',
+    config: {
+      name: 'aumo_finance',
+      description: 'Aumo Finance Electronjs application',
+      author: 'rdmmoonlight',
+      // Aktifkan jika ./assets/icon.ico sudah ada di repository:
+      // setupIcon: path.resolve(__dirname, 'assets/icon.ico'),
+    },
   },
-  rebuildConfig: {},
-  makers: [
-    {
-      name: '@electron-forge/maker-squirrel',
-      config: {
-        name: 'aumo_finance',
-        description: 'Aumo Finance Electronjs application',
-        author: 'rdmmoonlight',
-        // setupIcon: './assets/icon.ico', // Ikon untuk file Setup.exe
-      },
-    },
-    {
-      name: '@electron-forge/maker-zip',
-      platforms: ['darwin', 'win32', 'linux'],
-    },
+  {
+    name: '@electron-forge/maker-zip',
+    platforms: ['darwin', 'win32', 'linux'],
+  },
+];
+
+// Aktifkan maker .deb dan .rpm hanya saat berjalan di Linux
+if (isLinux) {
+  makers.push(
     {
       name: '@electron-forge/maker-deb',
       config: {},
@@ -43,8 +32,31 @@ module.exports = {
     {
       name: '@electron-forge/maker-rpm',
       config: {},
-    },
-  ],
+    }
+  );
+}
+
+module.exports = {
+  packagerConfig: {
+    asar: true,
+    productName: 'Aumo Finance',
+    icon: path.resolve(__dirname, 'assets/icon'),
+    ignore: [
+      /^\/src($|\/)/,
+      /^\/public($|\/)/,
+      /^\/\.github($|\/)/,
+      /^\/\.vscode($|\/)/,
+      /^\/out($|\/)/,
+      /^\/release($|\/)/,
+      /^\/tsconfig.*\.json$/,
+      /^\/vite\.config\..*$/,
+      /^\/openapi-config\.ts$/,
+      /^\/pnpm-lock\.yaml$/,
+      /^\/\.env.*$/,
+    ],
+  },
+  rebuildConfig: {},
+  makers,
   plugins: [
     {
       name: '@electron-forge/plugin-auto-unpack-natives',
