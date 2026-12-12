@@ -3,14 +3,8 @@ name: Quality & Formatting Workflow
 on:
   push:
     branches: [ main ]
-    paths:
-      - 'frontend/**'
-      - 'backend/**'
   pull_request:
     branches: [ main ]
-    paths:
-      - 'frontend/**'
-      - 'backend/**'
   workflow_dispatch: {}
 
 concurrency:
@@ -43,16 +37,14 @@ jobs:
         with:
           node-version: lts/*
           cache: 'pnpm'
-          cache-dependency-path: frontend/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
 
       # 4. INSTALL DEPENDENCIES & RUN OXLINT
       - name: Install Frontend Dependencies
         run: pnpm install --frozen-lockfile
-        working-directory: frontend
 
       - name: Run oxlint
         run: pnpm exec oxlint --fix
-        working-directory: frontend
 
       # 5. COMMIT CHANGES
       - name: Commit Formatted Changes
