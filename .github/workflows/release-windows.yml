@@ -2,7 +2,13 @@ name: Build & Release Windows App (Electronjs)
 
 on:
   workflow_dispatch:
-  
+    inputs:
+      draft:
+        description: "Simpan rilis sebagai Draft (false = langsung Published untuk auto-update)"
+        type: boolean
+        required: false
+        default: false
+
 permissions:
   contents: write
 
@@ -83,13 +89,53 @@ jobs:
           VITE_VERSION_CODE=${{ steps.version.outputs.version_code }}
           EOF
 
-      - name: Build Frontend & Package Windows
+      - name: Build Frontend
+        run: pnpm build
+        env:
+          VITE_BACKEND_URL: ${{ secrets.VITE_BACKEND_URL }}
+          VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
+          VITE_APP_VERSION: ${{ steps.version.outputs.release_tag }}
+          VITE_VERSION_CODE: ${{ steps.version.outputs.version_code }}
+
+      - name: Package Windows App
         run: pnpm make
         env:
           VITE_BACKEND_URL: ${{ secrets.VITE_BACKEND_URL }}
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
           VITE_APP_VERSION: ${{ steps.version.outputs.release_tag }}
           VITE_VERSION_CODE: ${{ steps.version.outputs.version_code }}
+
+      - name: Verify build artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          SQUIRREL_DIR="out/make/squirrel.windows/x64"
+
+          if [ ! -d "$SQUIRREL_DIR" ]; then
+            echo "ERROR: Direktori $SQUIRREL_DIR tidak ditemukan."
+            exit 1
+          fi
+
+          if [ ! -f "$SQUIRREL_DIR/RELEASES" ]; then
+            echo "ERROR: File RELEASES tidak ditemukan di $SQUIRREL_DIR."
+            exit 1
+          fi
+
+          EXE_COUNT=$(find "$SQUIRREL_DIR" -maxdepth 1 -name "*.exe" | wc -l | tr -d ' ')
+          NUPKG_COUNT=$(find "$SQUIRREL_DIR" -maxdepth 1 -name "*.nupkg" | wc -l | tr -d ' ')
+
+          if [ "$EXE_COUNT" -lt 1 ]; then
+            echo "ERROR: Tidak ada file installer .exe di $SQUIRREL_DIR."
+            exit 1
+          fi
+
+          if [ "$NUPKG_COUNT" -lt 1 ]; then
+            echo "ERROR: Tidak ada file paket .nupkg di $SQUIRREL_DIR."
+            exit 1
+          fi
+
+          echo "Verifikasi berhasil: RELEASES ada, .exe ($EXE_COUNT file), .nupkg ($NUPKG_COUNT file)."
+          ls -lh "$SQUIRREL_DIR"
 
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
