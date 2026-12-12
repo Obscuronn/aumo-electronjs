@@ -3,12 +3,8 @@ name: Frontend Build
 on:
   push:
     branches: [main]
-    paths:
-      - "frontend/**"
   pull_request:
     branches: [main]
-    paths:
-      - "frontend/**"
   workflow_dispatch: {}
 
 jobs:
@@ -29,7 +25,7 @@ jobs:
         with:
           node-version: 26
           cache: "pnpm"
-          cache-dependency-path: "frontend/pnpm-lock.yaml"
+          cache-dependency-path: "pnpm-lock.yaml"
 
       - name: Install Dependencies
         run: pnpm --prefix frontend install
