@@ -27,9 +27,9 @@ export function StatusBar({
     window.addEventListener('offline', handleOffline);
 
     // Opsional: ambil versi dari Electron preload jika tersedia
-    if (window.electronAPI?.getAppVersion) {
-      window.electronAPI
-        .getAppVersion()
+    if (window.electronApp?.getVersion) {
+      window.electronApp
+        .getVersion()
         .then(setAppVersion)
         .catch(() => {});
     }
@@ -44,7 +44,7 @@ export function StatusBar({
     <TooltipProvider delayDuration={300}>
       <footer
         role="status"
-        className="flex h-6 w-full shrink-0 select-none items-center justify-between border-t bg-muted/60 px-2.5 text-[11px] text-muted-foreground"
+        className="flex h-6 w-full shrink-0 select-none items-center justify-between border-t bg-muted/60 px-2.5 text-label-small text-muted-foreground"
       >
         {/* Sisi Kiri: Status Koneksi, Buku Kas Aktif, Sinkronisasi */}
         <div className="flex items-center gap-2 overflow-hidden">
