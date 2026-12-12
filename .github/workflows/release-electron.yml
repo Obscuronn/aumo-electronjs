@@ -2,6 +2,12 @@ name: Build & Release Windows App (Electronjs)
 
 on:
   workflow_dispatch:
+    inputs:
+      draft:
+        description: "Simpan rilis sebagai draft"
+        type: boolean
+        default: false
+        required: false
 
 permissions:
   contents: write
@@ -76,6 +82,10 @@ jobs:
         shell: bash
         run: |
           npm version "${{ steps.version.outputs.app_version }}" --no-git-tag-version --allow-same-version
+
+      - name: Ensure frontend directory exists
+        shell: bash
+        run: mkdir -p ./frontend
 
       - name: Create .env file
         working-directory: ./frontend
