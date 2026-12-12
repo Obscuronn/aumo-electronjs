@@ -28,7 +28,7 @@ jobs:
           cache-dependency-path: "pnpm-lock.yaml"
 
       - name: Install Dependencies
-        run: pnpm --prefix frontend install
+        run: pnpm install
 
       - name: Build Frontend React
-        run: pnpm --prefix frontend build
+        run: pnpm build
