@@ -23,8 +23,15 @@ function handleSquirrelEvent({ setupWizardPath, log }) {
     case '--squirrel-install':
     case '--squirrel-updated':
       log('info', '[squirrel] event received', { squirrelEvent, exeName });
-      app.whenReady().then(() => {
-        showCustomSetupBox(exeName, setupWizardPath, log);
+      app.whenReady().then(async () => {
+        try {
+          await showCustomSetupBox(exeName, setupWizardPath, log);
+          if (squirrelEvent === '--squirrel-updated') {
+            await runSquirrelUpdate(['--update', exeName], log);
+          }
+        } finally {
+          app.quit();
+        }
       });
       return true;
 
