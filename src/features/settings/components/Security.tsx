@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { store } from "@/lib/store";
-import { cn } from "@/lib/utils";
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { store } from '@/lib/store';
+import { cn } from '@/lib/utils';
 import {
   Activity,
   AlertTriangle,
@@ -17,23 +17,23 @@ import {
   Laptop,
   Loader2,
   OctagonX,
-} from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
-import { settingsApi } from "../api/settingsApi";
+} from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { settingsApi } from '../api/settingsApi';
 import {
   ActiveSessionsTable,
   ActivityItem,
   ActivityLogsTable,
   formatDate,
   SessionItem,
-} from "./security-tables";
+} from './SecurityTables';
 
 interface ApiCustomError {
   data?: { message?: string };
 }
 
 export function SecuritySection() {
-  const [guardianTab, setGuardianTab] = useState("health");
+  const [guardianTab, setGuardianTab] = useState('health');
   const [success, setSuccess] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,7 +54,7 @@ export function SecuritySection() {
     const result = await store.dispatch(
       settingsApi.endpoints.getGuardianDashboard.initiate(undefined, {
         forceRefetch: true,
-      }),
+      })
     );
 
     if (result.isSuccess) {
@@ -72,14 +72,9 @@ export function SecuritySection() {
   }, [loadDashboard]);
 
   const security = dashboardData?.securityStatus;
-  const activities: ActivityItem[] = (
-    dashboardData?.recentActivities || []
-  ).slice(0, 5);
-  const sessions: SessionItem[] = (dashboardData?.activeSessions || []).slice(
-    0,
-    5,
-  );
-  const isHealthy = security?.statusLevel === "Good";
+  const activities: ActivityItem[] = (dashboardData?.recentActivities || []).slice(0, 5);
+  const sessions: SessionItem[] = (dashboardData?.activeSessions || []).slice(0, 5);
+  const isHealthy = security?.statusLevel === 'Good';
 
   const notify = (msg: string, isErr = false) => {
     if (isErr) {
@@ -99,40 +94,38 @@ export function SecuritySection() {
       const result = await store.dispatch(
         settingsApi.endpoints.revokeSessionById.initiate({
           sessionId: id,
-        }),
+        })
       );
 
-      if ("data" in result) {
-        notify("Sesi diakhiri");
+      if ('data' in result) {
+        notify('Sesi diakhiri');
         await loadDashboard();
       } else {
         throw result.error;
       }
     } catch (e) {
       const err = e as ApiCustomError;
-      notify(err?.data?.message || "Gagal mengakhiri sesi", true);
+      notify(err?.data?.message || 'Gagal mengakhiri sesi', true);
     } finally {
       setIsRevoking(false);
     }
   };
 
   const handleRevokeAll = async () => {
-    if (!confirm("Lockout semua device lain?")) return;
+    if (!confirm('Lockout semua device lain?')) return;
     setIsRevokingAll(true);
     try {
-      const result = await store.dispatch(
-        settingsApi.endpoints.revokeAllSessions.initiate(),
-      );
+      const result = await store.dispatch(settingsApi.endpoints.revokeAllSessions.initiate());
 
-      if ("data" in result) {
-        notify("Semua sesi lain diakhiri");
+      if ('data' in result) {
+        notify('Semua sesi lain diakhiri');
         await loadDashboard();
       } else {
         throw result.error;
       }
     } catch (e) {
       const err = e as ApiCustomError;
-      notify(err?.data?.message || "Gagal mengakhiri semua sesi", true);
+      notify(err?.data?.message || 'Gagal mengakhiri semua sesi', true);
     } finally {
       setIsRevokingAll(false);
     }
@@ -143,9 +136,7 @@ export function SecuritySection() {
       {success && (
         <Alert className="py-2 bg-emerald-500/10 border-emerald-500/20 text-emerald-600 text-ui">
           <CheckCircle2 size={14} />
-          <AlertDescription className="text-caption">
-            {success}
-          </AlertDescription>
+          <AlertDescription className="text-caption">{success}</AlertDescription>
         </Alert>
       )}
       {(error || isError) && (
@@ -162,13 +153,13 @@ export function SecuritySection() {
         <Badge
           variant="outline"
           className={cn(
-            "gap-1.5 h-6 text-caption",
+            'gap-1.5 h-6 text-caption',
             isHealthy
-              ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600"
-              : "border-amber-500/20 bg-amber-500/10 text-amber-600",
+              ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-600'
+              : 'border-amber-500/20 bg-amber-500/10 text-amber-600'
           )}
         >
-          <HeartPulse size={12} /> {security?.statusLevel || "Loading"}
+          <HeartPulse size={12} /> {security?.statusLevel || 'Loading'}
         </Badge>
       </div>
 
@@ -184,11 +175,8 @@ export function SecuritySection() {
               <Activity size={12} /> Health
             </TabsTrigger>
             <TabsTrigger value="sessions" className="text-caption h-5 gap-1">
-              <Laptop size={12} /> Sessions{" "}
-              <Badge
-                variant="secondary"
-                className="ml-1 h-4 px-1 text-label-small"
-              >
+              <Laptop size={12} /> Sessions{' '}
+              <Badge variant="secondary" className="ml-1 h-4 px-1 text-label-small">
                 {sessions.length}
               </Badge>
             </TabsTrigger>
@@ -201,9 +189,7 @@ export function SecuritySection() {
               <Card className="py-3 px-3 flex items-center justify-between">
                 <div>
                   <p className="text-caption font-medium">Failed 24h</p>
-                  <p className="text-caption text-muted-foreground">
-                    Kegagalan login
-                  </p>
+                  <p className="text-caption text-muted-foreground">Kegagalan login</p>
                 </div>
                 {security?.failedAttemptsLast24Hours === 0 ? (
                   <Badge className="bg-emerald-500/15 text-emerald-600 text-label-small h-5">
@@ -229,9 +215,7 @@ export function SecuritySection() {
           <TabsContent value="sessions" className="mt-3">
             <Card className="overflow-hidden">
               <div className="flex items-center justify-between py-2 px-3 border-b bg-muted/30">
-                <span className="text-caption font-semibold">
-                  Active Sessions
-                </span>
+                <span className="text-caption font-semibold">Active Sessions</span>
                 <Button
                   variant="destructive"
                   size="sm"
@@ -254,9 +238,7 @@ export function SecuritySection() {
           <TabsContent value="logs" className="mt-3">
             <Card className="overflow-hidden">
               <div className="py-2 px-3 border-b bg-muted/30">
-                <span className="text-caption font-semibold">
-                  Login History
-                </span>
+                <span className="text-caption font-semibold">Login History</span>
               </div>
               <ScrollArea className="h-64">
                 <ActivityLogsTable activities={activities} />

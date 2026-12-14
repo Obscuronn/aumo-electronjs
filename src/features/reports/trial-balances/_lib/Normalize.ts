@@ -1,4 +1,4 @@
-import { TrialRow } from "./types";
+import { TrialRow } from './Types';
 
 export function normalizeTrialRows(raw: any[]): TrialRow[] {
   return raw.map((r: any) => {

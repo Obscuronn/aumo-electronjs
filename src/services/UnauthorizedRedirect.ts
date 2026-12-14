@@ -1,5 +1,5 @@
 import { clearAccessToken } from '../features/auth/authStorage';
-import { isDesktopProtocol } from './apiConfig';
+import { isDesktopProtocol } from './ApiConfig';
 
 let isRedirecting = false;
 let resetTimer: ReturnType<typeof setTimeout> | null = null;

@@ -4,10 +4,9 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useAppRouter, useSearchParams } from '@/lib/router-compat';
+import { useAppRouter, useSearchParams } from '@/lib/routerCompat';
 import { store } from '@/lib/store';
 import { cn } from '@/lib/utils';
-import { Link } from 'react-router';
 import {
   Activity,
   AlertTriangle,
@@ -24,12 +23,13 @@ import {
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { dashboardApi } from './api/dashboardApi';
-import { AiSummaryCard } from './components/cards/ai-summary-card';
-import { ExpenseDonut } from './components/charts/expense-donut';
-import { ExpenseRevenueBarStacked } from './components/charts/expense-revenue-bar';
-import { RevenueLineStep } from './components/charts/revenue-line';
-import { ExpenseTable, formatNumber, TrendTable } from './components/tables';
+import { AiSummaryCard } from './components/cards/AiSummaryCard';
+import { ExpenseDonut } from './components/charts/ExpenseDonut';
+import { ExpenseRevenueBarStacked } from './components/charts/ExpenseRevenueBar';
+import { RevenueLineStep } from './components/charts/RevenueLine';
+import { ExpenseTable, formatNumber, TrendTable } from './components/Tables';
 
 export default function DashboardPage() {
   const router = useAppRouter();

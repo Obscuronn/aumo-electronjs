@@ -2,15 +2,15 @@
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router';
 import { AlertTriangle, ArrowRight, Info, Loader2, ShieldCheck } from 'lucide-react';
 import { useMemo } from 'react';
+import { Link } from 'react-router';
 import { useGetTrialBalanceQuery } from '../api/reportsApi';
-import { BalanceAlert } from './_components/balance-alert';
-import { NoPeriodCard } from './_components/no-period-card';
-import { TrialTable } from './_components/trial-table';
+import { BalanceAlert } from './_components/BalanceAlert';
+import { NoPeriodCard } from './_components/NoPeriodCard';
+import { TrialTable } from './_components/TrialTable';
 import { normalizeTrialRows } from './_lib/normalize';
-import { TrialRow } from './_lib/types';
+import { TrialRow } from './_lib/Types';
 
 export default function PostClosingTrialBalancePage() {
   const { data, isLoading, isError, error } = useGetTrialBalanceQuery({

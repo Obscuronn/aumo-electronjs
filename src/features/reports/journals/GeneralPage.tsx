@@ -7,9 +7,9 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { useDeleteJournalEntryMutation } from '../../journal-entry/journalEntryApi';
 import { useGetJournalsGeneralQuery } from '../api/reportsApi';
-import { DeleteEntryDialog } from './_components/delete-entry-dialog';
-import { GeneralJournalTable } from './_components/general-journal-table';
-import { JournalEmptyState } from './_components/journal-empty-state';
+import { DeleteEntryDialog } from './_components/DeleteEntryDialog';
+import { GeneralJournalTable } from './_components/GeneralJournalTable';
+import { JournalEmptyState } from './_components/JournalEmptyState';
 import { formatDateDisplay } from './_lib/format';
 import { JournalEntry } from './_lib/types';
 

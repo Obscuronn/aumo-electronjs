@@ -2,7 +2,6 @@
 
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Link } from 'react-router';
 import {
   Activity,
   ArrowRight,
@@ -12,7 +11,8 @@ import {
   Receipt,
   Search,
 } from 'lucide-react';
-import { CATEGORIES, ReportCategory, ReportItem } from './data';
+import { Link } from 'react-router';
+import { CATEGORIES, ReportCategory, ReportItem } from './Data';
 
 export function ReportsHeader({ total }: { total: number }) {
   return (

@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { store } from "@/lib/store";
-import { AlertTriangle, List, Loader2 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { reportsApi } from "../api/reportsApi";
-import { BalanceAlert } from "./_components/balance-alert";
-import { NoPeriodCard } from "./_components/no-period-card";
-import { TrialTable } from "./_components/trial-table";
-import { normalizeTrialRows } from "./_lib/normalize";
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { store } from '@/lib/store';
+import { AlertTriangle, List, Loader2 } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { reportsApi } from '../api/reportsApi';
+import { BalanceAlert } from './_components/BalanceAlert';
+import { NoPeriodCard } from './_components/NoPeriodCard';
+import { TrialTable } from './_components/TrialTable';
+import { normalizeTrialRows } from './_lib/normalize';
 
 export default function UnadjustedTrialBalancePage() {
   const [data, setData] = useState<any>(null);
@@ -21,7 +21,7 @@ export default function UnadjustedTrialBalancePage() {
     setIsError(false);
     setError(null);
     const result = await store.dispatch(
-      reportsApi.endpoints.getTrialBalance.initiate({ type: "unadjusted" }),
+      reportsApi.endpoints.getTrialBalance.initiate({ type: 'unadjusted' })
     );
     if (result.isSuccess) setData(result.data);
     else if (result.isError) {
@@ -36,35 +36,24 @@ export default function UnadjustedTrialBalancePage() {
   }, [fetchReport]);
 
   const noPeriod = useMemo(
-    () =>
-      data?.hasPeriodSelected === false ||
-      (isError && (error as any)?.status === 404),
-    [data, isError, error],
+    () => data?.hasPeriodSelected === false || (isError && (error as any)?.status === 404),
+    [data, isError, error]
   );
 
   const rows = useMemo(() => {
     if (!data || noPeriod) return [];
-    const raw: any[] = Array.isArray(data)
-      ? data
-      : data?.data || data?.rows || [];
+    const raw: any[] = Array.isArray(data) ? data : data?.data || data?.rows || [];
     return normalizeTrialRows(raw);
   }, [data, noPeriod]);
 
-  const totalDebit = useMemo(
-    () => rows.reduce((s, r) => s + (Number(r.debit) || 0), 0),
-    [rows],
-  );
-  const totalCredit = useMemo(
-    () => rows.reduce((s, r) => s + (Number(r.credit) || 0), 0),
-    [rows],
-  );
+  const totalDebit = useMemo(() => rows.reduce((s, r) => s + (Number(r.debit) || 0), 0), [rows]);
+  const totalCredit = useMemo(() => rows.reduce((s, r) => s + (Number(r.credit) || 0), 0), [rows]);
   const isBalanced = Math.abs(totalDebit - totalCredit) < 0.01;
 
   if (isLoading)
     return (
       <div className="flex items-center justify-center gap-2 py-16 text-caption text-muted-foreground">
-        <Loader2 className="animate-spin" size={16} /> Loading unadjusted trial
-        balance...
+        <Loader2 className="animate-spin" size={16} /> Loading unadjusted trial balance...
       </div>
     );
 
@@ -74,17 +63,14 @@ export default function UnadjustedTrialBalancePage() {
         <h1 className="flex items-center gap-2 text-h3 font-bold">
           <List className="text-sky-500" size={22} /> Unadjusted Trial Balance
         </h1>
-        <p className="mt-1 text-ui text-muted-foreground">
-          Before adjustments • IDR
-        </p>
+        <p className="mt-1 text-ui text-muted-foreground">Before adjustments • IDR</p>
       </div>
 
       {isError && !noPeriod && (
         <Alert variant="destructive">
           <AlertTriangle size={16} />
           <AlertDescription>
-            {(error as any)?.data?.message ||
-              "Gagal memuat laporan trial balance."}
+            {(error as any)?.data?.message || 'Gagal memuat laporan trial balance.'}
           </AlertDescription>
         </Alert>
       )}
@@ -93,11 +79,7 @@ export default function UnadjustedTrialBalancePage() {
         <NoPeriodCard />
       ) : (
         <>
-          <TrialTable
-            rows={rows}
-            totalDebit={totalDebit}
-            totalCredit={totalCredit}
-          />
+          <TrialTable rows={rows} totalDebit={totalDebit} totalCredit={totalCredit} />
           <BalanceAlert
             isBalanced={isBalanced}
             balancedText="Balanced: Debit = Credit"

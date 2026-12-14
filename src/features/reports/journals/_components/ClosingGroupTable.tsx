@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -10,9 +10,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { formatNumberWithParen } from "../_lib/format";
-import { ClosingJournalEntryGroup, ClosingJournalLine } from "../_lib/types";
+} from '@/components/ui/table';
+import { formatNumberWithParen } from '../_lib/Format';
+import { ClosingJournalEntryGroup, ClosingJournalLine } from '../_lib/Types';
 
 export function ClosingGroupTable({
   group,
@@ -46,19 +46,12 @@ export function ClosingGroupTable({
           </TableHeader>
           <TableBody>
             {lines.map((line, idx) => (
-              <TableRow
-                key={`${line.referenceNumber}-${line.accountName}-${idx}`}
-              >
+              <TableRow key={`${line.referenceNumber}-${line.accountName}-${idx}`}>
                 {/* Ref. */}
                 <TableCell>
                   <div className="text-center pl-6">
-                    <Badge
-                      variant="outline"
-                      className="font-mono text-amber-500 text-label-small"
-                    >
-                      {Number(line.referenceNumber)
-                        ? line.referenceNumber
-                        : "-"}
+                    <Badge variant="outline" className="font-mono text-amber-500 text-label-small">
+                      {Number(line.referenceNumber) ? line.referenceNumber : '-'}
                     </Badge>
                   </div>
                 </TableCell>
@@ -66,7 +59,7 @@ export function ClosingGroupTable({
                 {/* Account */}
                 <TableCell>
                   <div
-                    className={`text-caption ${line.credit > 0 ? "pl-6 text-muted-foreground" : "font-medium"}`}
+                    className={`text-caption ${line.credit > 0 ? 'pl-6 text-muted-foreground' : 'font-medium'}`}
                   >
                     {line.accountName}
                   </div>
@@ -75,14 +68,14 @@ export function ClosingGroupTable({
                 {/* Debit */}
                 <TableCell>
                   <div className="text-right font-mono text-caption text-emerald-500">
-                    {line.debit > 0 ? formatNumberWithParen(line.debit) : "-"}
+                    {line.debit > 0 ? formatNumberWithParen(line.debit) : '-'}
                   </div>
                 </TableCell>
 
                 {/* Credit */}
                 <TableCell>
                   <div className="text-right pr-6 font-mono text-caption text-red-500">
-                    {line.credit > 0 ? formatNumberWithParen(line.credit) : "-"}
+                    {line.credit > 0 ? formatNumberWithParen(line.credit) : '-'}
                   </div>
                 </TableCell>
               </TableRow>

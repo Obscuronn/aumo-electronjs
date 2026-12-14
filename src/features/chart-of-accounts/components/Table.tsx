@@ -1,6 +1,6 @@
 'use client';
 
-import { useSearchParams } from '@/lib/router-compat';
+import { useSearchParams } from '@/lib/routerCompat';
 import { Link } from 'react-router';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';

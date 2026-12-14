@@ -4,14 +4,14 @@ import { Loader2 } from 'lucide-react';
 import { Suspense, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
-import { useAppRouter, useSearchParams } from '@/lib/router-compat';
-import { parseFormattedNumber } from '@/lib/validations/journal-entry';
+import { useAppRouter, useSearchParams } from '@/lib/routerCompat';
+import { parseFormattedNumber } from '@/lib/validations/journalEntry';
 
-import { JournalAlerts } from '#/features/journal-entry/components/journal-alerts';
-import { JournalEntryHeader } from '#/features/journal-entry/components/journal-entry-header';
-import { JournalFormActions } from '#/features/journal-entry/components/journal-form-actions';
-import { JournalLinesTable } from '#/features/journal-entry/components/journal-lines-table';
-import { TransactionInfoCard } from '#/features/journal-entry/components/transaction-info-card';
+import { JournalAlerts } from '#/features/journal-entry/components/JournalAlerts';
+import { JournalEntryHeader } from '#/features/journal-entry/components/JournalEntryHeader';
+import { JournalFormActions } from '#/features/journal-entry/components/JournalFormActions';
+import { JournalLinesTable } from '#/features/journal-entry/components/JournalLinesTable';
+import { TransactionInfoCard } from '#/features/journal-entry/components/TransactionInfoCard';
 
 import { useAvailableAccounts } from '#/features/journal-entry/hooks/useAvailableAccounts';
 import { useJournalEntryDetail } from '#/features/journal-entry/hooks/useJournalEntryDetail';

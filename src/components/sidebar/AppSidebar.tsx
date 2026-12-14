@@ -1,10 +1,10 @@
 'use client';
 
-import * as React from 'react';
 import { Sidebar, SidebarRail } from '@/components/ui/sidebar';
+import * as React from 'react';
 import { AppSidebarHeader } from './AppSidebarHeader';
 import { AppSidebarNav } from './AppSidebarNav';
-import { SidebarNavUser } from './sidebar-nav-user';
+import { SidebarNavUser } from './SidebarNavUser';
 
 export function AppSidebar() {
   return (

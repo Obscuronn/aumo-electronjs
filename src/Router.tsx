@@ -1,10 +1,10 @@
 // src/router.tsx
-import { ElectronTitlebar } from '#/components/electron/electron-titlebar';
+import { ElectronTitlebar } from '#/components/electron/ElectronTitlebar';
 import { createBrowserRouter, createHashRouter, Outlet, type RouteObject } from 'react-router';
 
 // Import komponen halaman & layout Anda
 import LandingPage from '#/features/landing/LandingPage';
-import AuthenticatedLayout from '@/components/authenticated-layout';
+import AuthenticatedLayout from '@/components/AuthenticatedLayout';
 
 // Import halaman Auth & Authenticated lainnya sesuai path proyek Anda
 import AuthPage from '@/features/auth/AuthForm';
