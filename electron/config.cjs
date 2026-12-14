@@ -2,15 +2,30 @@ const fs = require('fs');
 const path = require('path');
 const { app } = require('electron');
 
+const DEFAULT_API_ORIGIN = 'https://aumo.onrender.com';
+
+/** @param {string | undefined} rawUrl */
+function normalizeOrigin(rawUrl, fallback = DEFAULT_API_ORIGIN) {
+  const candidate = (rawUrl || '').trim();
+  if (!candidate) return fallback;
+
+  try {
+    return new URL(candidate).origin;
+  } catch {
+    return candidate.replace(/\/+$/, '');
+  }
+}
+
 const PARTITION_NAME = 'persist:aumo-finance';
 const APP_URL = 'app://aumo-finance/index.html';
 const DEV_URL = 'http://localhost:5173';
-const API_ORIGIN = 'https://aumo.onrender.com';
+const API_ORIGIN = normalizeOrigin(process.env.VITE_BACKEND_URL, DEFAULT_API_ORIGIN);
 const APP_ORIGIN = 'app://aumo-finance';
 
 const isDev = !app.isPackaged;
 const AUTO_DEVTOOLS = isDev || process.env.AUMO_DEBUG === '1' || process.argv.includes('--debug');
 
+/** @param {string[]} candidates */
 function resolveExistingPath(candidates) {
   return candidates.find((candidate) => fs.existsSync(candidate)) || candidates[0];
 }
