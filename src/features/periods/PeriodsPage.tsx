@@ -1,9 +1,9 @@
 'use client';
 
-import { CreatePeriodForm } from '@/features/periods/components/create-period-form';
-import { PeriodsAlerts } from '@/features/periods/components/periods-alerts';
-import { PeriodsListCard } from '@/features/periods/components/periods-table';
-import { usePeriodsPage } from '@/features/periods/hooks/use-periods-page';
+import { CreatePeriodForm } from '@/features/periods/components/CreatePeriodForm';
+import { PeriodsAlerts } from '@/features/periods/components/PeriodsAlerts';
+import { PeriodsListCard } from '@/features/periods/components/PeriodsTable';
+import { usePeriodsPage } from '@/features/periods/hooks/usePeriodsPage';
 
 export default function PeriodsPage() {
   const {

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { authApi } from '../auth/authApi';
-import { AuthDialog } from './components/auth-dialog';
-import { LandingLeft } from './components/landing-left';
-import { LandingRight } from './components/landing-right';
+import { AuthDialog } from './components/AuthDialog';
+import { LandingLeft } from './components/LandingLeft';
+import { LandingRight } from './components/LandingRight';
 
 export default function LandingPage(): React.JSX.Element {
   const navigate = useNavigate();

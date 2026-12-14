@@ -13,7 +13,7 @@ import {
 import { store } from '@/lib/store';
 import { useState } from 'react';
 import { chartOfAccountsApi } from '../chartOfAccountsApi';
-import { extractRtkErrorMessage } from '../rtk-error';
+import { extractRtkErrorMessage } from '../RtkError';
 import { ChartOfAccount } from '../types';
 
 export function DeleteAccountAlertDialog({

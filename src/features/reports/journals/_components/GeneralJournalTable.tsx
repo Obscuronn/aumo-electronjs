@@ -1,6 +1,5 @@
 'use client';
 
-import { Link } from 'react-router';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,9 +13,10 @@ import {
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Calendar, Clock, Pencil, Trash2 } from 'lucide-react';
 import { Fragment } from 'react';
+import { Link } from 'react-router';
 
-import { formatDateTimeDisplay, formatNumber } from '../_lib/format';
-import { FlatJournalRow } from '../_lib/types';
+import { formatDateTimeDisplay, formatNumber } from '../_lib/Format';
+import { FlatJournalRow } from '../_lib/Types';
 
 type GeneralJournalTableProps = {
   flatData: FlatJournalRow[];

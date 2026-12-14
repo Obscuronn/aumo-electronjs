@@ -1,4 +1,4 @@
-import { clearAccessToken } from '../features/auth/authStorage';
+import { clearAccessToken } from '../features/auth/AuthStorage';
 import { isDesktopProtocol } from './ApiConfig';
 
 let isRedirecting = false;

@@ -4,7 +4,7 @@ import { store } from '@/lib/store';
 import { useState } from 'react';
 import { chartOfAccountsApi } from '../chartOfAccountsApi';
 import { EditAccountFormValues } from '../components/EditAccountFormFields';
-import { extractRtkErrorMessage } from '../rtk-error';
+import { extractRtkErrorMessage } from '../RtkError';
 
 export function useUpdateAccount(onSuccess: (msg: string) => void) {
   const [isUpdating, setIsUpdating] = useState(false);

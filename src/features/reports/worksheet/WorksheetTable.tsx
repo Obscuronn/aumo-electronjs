@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { Badge } from "@/components/ui/badge";
+import { Badge } from '@/components/ui/badge';
 import {
   Table,
   TableBody,
@@ -10,11 +10,11 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { WorksheetRow, WorksheetTotals } from "./types";
-import { formatNumber } from "./utils";
+} from '@/components/ui/table';
+import { WorksheetRow, WorksheetTotals } from './Types';
+import { formatNumber } from './Utils';
 
-const fmt = (v: number | null | undefined) => (v ? formatNumber(v) : "-");
+const fmt = (v: number | null | undefined) => (v ? formatNumber(v) : '-');
 
 export function WorksheetTable({
   rows,
@@ -31,10 +31,7 @@ export function WorksheetTable({
         <TableCaption>Worksheet - 10 column accounting worksheet</TableCaption>
         <TableHeader>
           <TableRow className="bg-muted/50">
-            <TableHead
-              rowSpan={2}
-              className="sticky left-0 z-20 bg-muted/50 min-w-"
-            >
+            <TableHead rowSpan={2} className="sticky left-0 z-20 bg-muted/50 min-w-">
               Account
             </TableHead>
             <TableHead colSpan={2} className="text-center border-l">
@@ -79,12 +76,8 @@ export function WorksheetTable({
                     <span>{row.accountName}</span>
                   </div>
                 </TableCell>
-                <TableCell className="text-right font-mono">
-                  {fmt(row.unadjustedDebit)}
-                </TableCell>
-                <TableCell className="text-right font-mono">
-                  {fmt(row.unadjustedCredit)}
-                </TableCell>
+                <TableCell className="text-right font-mono">{fmt(row.unadjustedDebit)}</TableCell>
+                <TableCell className="text-right font-mono">{fmt(row.unadjustedCredit)}</TableCell>
                 <TableCell className="text-right font-mono text-amber-500 border-l">
                   {fmt(row.adjustmentDebit)}
                 </TableCell>
@@ -94,9 +87,7 @@ export function WorksheetTable({
                 <TableCell className="text-right font-mono border-l">
                   {fmt(row.adjustedDebit)}
                 </TableCell>
-                <TableCell className="text-right font-mono">
-                  {fmt(row.adjustedCredit)}
-                </TableCell>
+                <TableCell className="text-right font-mono">{fmt(row.adjustedCredit)}</TableCell>
                 <TableCell className="text-right font-mono text-emerald-500 border-l">
                   {fmt(row.incomeStatementDebit)}
                 </TableCell>
@@ -113,10 +104,7 @@ export function WorksheetTable({
             ))
           ) : (
             <TableRow>
-              <TableCell
-                colSpan={11}
-                className="h-24 text-center text-muted-foreground"
-              >
+              <TableCell colSpan={11} className="h-24 text-center text-muted-foreground">
                 No worksheet rows.
               </TableCell>
             </TableRow>
@@ -125,9 +113,7 @@ export function WorksheetTable({
 
         <TableFooter className="font-bold">
           <TableRow>
-            <TableCell className="sticky left-0 bg-muted text-right">
-              Total
-            </TableCell>
+            <TableCell className="sticky left-0 bg-muted text-right">Total</TableCell>
             <TableCell className="text-right font-mono">
               {formatNumber(totals.unadjustedDebit)}
             </TableCell>
@@ -160,44 +146,34 @@ export function WorksheetTable({
             </TableCell>
           </TableRow>
           <TableRow>
-            <TableCell
-              colSpan={7}
-              className="sticky left-0 bg-muted text-right"
-            >
+            <TableCell colSpan={7} className="sticky left-0 bg-muted text-right">
               Net Income (plug)
             </TableCell>
             <TableCell className="text-right font-mono text-emerald-500 border-l">
-              {netIncome >= 0 ? formatNumber(netIncome) : "-"}
+              {netIncome >= 0 ? formatNumber(netIncome) : '-'}
             </TableCell>
             <TableCell className="text-right font-mono text-emerald-500">
-              {netIncome < 0 ? formatNumber(Math.abs(netIncome)) : "-"}
+              {netIncome < 0 ? formatNumber(Math.abs(netIncome)) : '-'}
             </TableCell>
             <TableCell className="text-right font-mono text-sky-500 border-l">
-              {netIncome < 0 ? formatNumber(Math.abs(netIncome)) : "-"}
+              {netIncome < 0 ? formatNumber(Math.abs(netIncome)) : '-'}
             </TableCell>
             <TableCell className="text-right font-mono text-sky-500">
-              {netIncome >= 0 ? formatNumber(netIncome) : "-"}
+              {netIncome >= 0 ? formatNumber(netIncome) : '-'}
             </TableCell>
           </TableRow>
           <TableRow className="bg-primary/5">
-            <TableCell
-              colSpan={7}
-              className="sticky left-0 bg-primary/5 text-right"
-            >
+            <TableCell colSpan={7} className="sticky left-0 bg-primary/5 text-right">
               Total (after plug)
             </TableCell>
             <TableCell className="text-right font-mono text-emerald-500 border-l">
               {formatNumber(totals.isDebit + (netIncome >= 0 ? netIncome : 0))}
             </TableCell>
             <TableCell className="text-right font-mono text-emerald-500">
-              {formatNumber(
-                totals.isCredit + (netIncome < 0 ? Math.abs(netIncome) : 0),
-              )}
+              {formatNumber(totals.isCredit + (netIncome < 0 ? Math.abs(netIncome) : 0))}
             </TableCell>
             <TableCell className="text-right font-mono text-sky-500 border-l">
-              {formatNumber(
-                totals.bsDebit + (netIncome < 0 ? Math.abs(netIncome) : 0),
-              )}
+              {formatNumber(totals.bsDebit + (netIncome < 0 ? Math.abs(netIncome) : 0))}
             </TableCell>
             <TableCell className="text-right font-mono text-sky-500">
               {formatNumber(totals.bsCredit + (netIncome >= 0 ? netIncome : 0))}

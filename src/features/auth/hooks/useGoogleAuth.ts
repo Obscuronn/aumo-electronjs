@@ -4,7 +4,7 @@ import { store } from '@/lib/store';
 import { useState } from 'react';
 import { authApi } from '../authApi';
 import type { AuthErrorPayload, AuthMode } from '../types/authForm.types';
-import { finalizeAuthentication } from './auth-session-finalizer';
+import { finalizeAuthentication } from './useAuthSessionFinalizer';
 
 interface UseGoogleAuthParams {
   mode: AuthMode;

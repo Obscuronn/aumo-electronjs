@@ -2,7 +2,7 @@ import { TOKEN_EXPIRATION_SECONDS } from '#/features/auth/auth.constants';
 import { authApi } from '#/features/auth/authApi';
 import { useAppRouter } from '@/lib/routerCompat';
 import { useCallback, useEffect, useState } from 'react';
-import { clearAccessToken, getAccessToken } from '../authStorage';
+import { clearAccessToken, getAccessToken } from '../AuthStorage';
 
 interface JwtPayload {
   exp?: number;

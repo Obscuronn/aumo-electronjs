@@ -2,7 +2,7 @@
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { addAccountSchema } from '@/lib/validations/chart-of-accounts';
+import { addAccountSchema } from '@/lib/validations/chartOfAccounts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Plus } from 'lucide-react';
 import { useMemo, type ComponentProps } from 'react';

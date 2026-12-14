@@ -4,7 +4,7 @@ import { store } from '@/lib/store';
 import { useState } from 'react';
 import { chartOfAccountsApi } from '../chartOfAccountsApi';
 import { AddAccountFormValues } from '../components/AddAccountFormFields';
-import { extractRtkErrorMessage } from '../rtk-error';
+import { extractRtkErrorMessage } from '../RtkError';
 
 export function useCreateAccount(onSuccess: (msg: string) => void) {
   const [isCreating, setIsCreating] = useState(false);

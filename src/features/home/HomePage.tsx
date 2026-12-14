@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { MarketIndicatorsCard } from './market-indicators-card';
+import { MarketIndicatorsCard } from './MarketIndicatorsCard';
 
 export default function HomeContent() {
   return (

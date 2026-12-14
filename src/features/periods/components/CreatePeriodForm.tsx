@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import type { CreatePeriodFormProps } from '@/features/periods/types';
+import type { CreatePeriodFormProps } from '@/features/periods/Types';
 import {
   createPeriodSchema,
   type CreatePeriodFormValues,
@@ -10,9 +10,9 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { CreatePeriodHeader } from './create-period-header';
-import { PeriodSelectionCard } from './period-selection-card';
-import { PermanentAccountsSetupCard } from './permanent-accounts-setup-card';
+import { CreatePeriodHeader } from './CreatePeriodHeader';
+import { PeriodSelectionCard } from './PeriodSelectionCard';
+import { PermanentAccountsSetupCard } from './PermanentAccountsSetupCard';
 
 export function CreatePeriodForm({
   openInfo,

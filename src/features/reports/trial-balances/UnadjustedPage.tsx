@@ -8,7 +8,7 @@ import { reportsApi } from '../api/reportsApi';
 import { BalanceAlert } from './_components/BalanceAlert';
 import { NoPeriodCard } from './_components/NoPeriodCard';
 import { TrialTable } from './_components/TrialTable';
-import { normalizeTrialRows } from './_lib/normalize';
+import { normalizeTrialRows } from './_lib/Normalize';
 
 export default function UnadjustedTrialBalancePage() {
   const [data, setData] = useState<any>(null);

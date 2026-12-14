@@ -6,9 +6,9 @@ import { ACCESS_TOKEN_KEY } from '../auth.constants';
 import { authApi } from '../authApi';
 import type { AuthMode } from '../types/authForm.types';
 import type { AuthFormData } from '../types/types';
-import { resolveLoginErrorMessage } from './auth-error.utils';
-import { finalizeAuthentication } from './auth-session-finalizer';
-import { useGoogleAuth } from './use-google-auth';
+import { resolveLoginErrorMessage } from './useAuthErrorUtils';
+import { finalizeAuthentication } from './useAuthSessionFinalizer';
+import { useGoogleAuth } from './useGoogleAuth';
 import { lockedMessage, useLoginThrottle } from './useLoginThrottle';
 
 interface UseAuthSubmitParams {

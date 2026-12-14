@@ -12,13 +12,13 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { store } from '@/lib/store';
-import { editAccountSchema } from '@/lib/validations/chart-of-accounts';
+import { editAccountSchema } from '@/lib/validations/chartOfAccounts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { chartOfAccountsApi } from '../chartOfAccountsApi';
-import { extractRtkErrorMessage } from '../rtk-error';
+import { extractRtkErrorMessage } from '../RtkError';
 import { ChartOfAccount } from '../types';
 
 type EditSchemaType = typeof editAccountSchema;

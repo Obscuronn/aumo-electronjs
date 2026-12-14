@@ -1,5 +1,5 @@
-import { Suspense } from "react";
-import { ChartOfAccountsTable } from "./components/table";
+import { Suspense } from 'react';
+import { ChartOfAccountsTable } from './components/Table';
 
 export default function ChartOfAccountsPage() {
   return (
