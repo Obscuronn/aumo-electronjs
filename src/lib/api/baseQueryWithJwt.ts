@@ -9,10 +9,10 @@ import {
 } from '../apiClient';
 
 const rawBaseQuery = fetchBaseQuery({
-  prepareHeaders: (headers, { arg, endpoint }) => {
+  prepareHeaders: async (headers, { arg, endpoint }) => {
     const rawUrl = typeof arg === 'string' ? arg : arg.url;
     const method = typeof arg === 'string' ? 'GET' : arg.method || 'GET';
-    const token = getAccessToken();
+    const token = await getAccessToken();
 
     if (token && rawUrl && !isAuthExemptEndpoint(rawUrl, method)) {
       headers.set('Authorization', `Bearer ${token}`);
@@ -53,7 +53,7 @@ export const baseQueryWithJwt: BaseQueryFn<
   }
 
   if (result.error?.status === 401 && !isAuthExemptEndpoint(requestUrl, method)) {
-    clearAccessToken();
+    await clearAccessToken();
     handleUnauthorizedError();
   }
 

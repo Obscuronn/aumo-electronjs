@@ -4,9 +4,9 @@ const { URL } = require('node:url');
  * Mengonfigurasi header respons pada session Electron secara aman.
  *
  * @param {import('electron').Session} customSession
- * @param {{ apiOrigin: string, appOrigin?: string, forceSameSiteNone?: boolean }} options
+ * @param {{ apiOrigin: string, appOrigin?: string }} options
  */
-function configureSessionHeaders(customSession, { apiOrigin, appOrigin, forceSameSiteNone = false }) {
+function configureSessionHeaders(customSession, { apiOrigin, appOrigin }) {
   if (!customSession || !customSession.webRequest) {
     throw new Error('customSession dengan webRequest yang valid wajib diberikan.');
   }
@@ -44,39 +44,6 @@ function configureSessionHeaders(customSession, { apiOrigin, appOrigin, forceSam
         }
       } else if (existingAllowOrigin && existingAllowOrigin !== '*' && !hasAllowCreds) {
         responseHeaders['Access-Control-Allow-Credentials'] = ['true'];
-      }
-
-      if (forceSameSiteNone) {
-        const isSecureContext =
-          requestUrl.protocol === 'https:' ||
-          requestUrl.hostname === 'localhost' ||
-          requestUrl.hostname === '127.0.0.1';
-
-        const setCookieKeys = Object.keys(responseHeaders).filter(
-          (k) => k.toLowerCase() === 'set-cookie'
-        );
-
-        for (const key of setCookieKeys) {
-          if (!Array.isArray(responseHeaders[key])) {
-            continue;
-          }
-
-          responseHeaders[key] = responseHeaders[key].map((rawCookie) => {
-            let updated = rawCookie.replace(/;\s*SameSite=(Lax|Strict|None)/gi, '');
-
-            if (isSecureContext) {
-              updated += '; SameSite=None';
-              if (!/;\s*Secure\b/i.test(updated)) {
-                updated += '; Secure';
-              }
-            } else {
-              // Pada HTTP non-localhost, SameSite=Lax lebih aman daripada SameSite=None tanpa Secure
-              updated += '; SameSite=Lax';
-            }
-
-            return updated;
-          });
-        }
       }
     }
 

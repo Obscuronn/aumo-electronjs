@@ -26,3 +26,12 @@ contextBridge.exposeInMainWorld('electronApp', {
   getVersion: () => ipcRenderer.invoke('app:get-version'),
   checkGithubRelease: () => ipcRenderer.invoke('app:check-github-release'),
 });
+
+contextBridge.exposeInMainWorld('electronAuth', {
+  /** @returns {Promise<string | null>} */
+  getToken: () => ipcRenderer.invoke('auth:getToken'),
+  /** @param {string} token @returns {Promise<void>} */
+  setToken: (token) => ipcRenderer.invoke('auth:setToken', token),
+  /** @returns {Promise<void>} */
+  clearToken: () => ipcRenderer.invoke('auth:clearToken'),
+});

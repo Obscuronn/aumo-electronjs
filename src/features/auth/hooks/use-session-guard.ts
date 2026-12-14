@@ -1,7 +1,8 @@
-import { ACCESS_TOKEN_KEY, TOKEN_EXPIRATION_SECONDS } from '#/features/auth/auth.constants';
+import { TOKEN_EXPIRATION_SECONDS } from '#/features/auth/auth.constants';
 import { authApi } from '#/features/auth/authApi';
 import { useAppRouter } from '@/lib/router-compat';
 import { useCallback, useEffect, useState } from 'react';
+import { clearAccessToken, getAccessToken } from '../authStorage';
 
 interface JwtPayload {
   exp?: number;
@@ -46,9 +47,9 @@ export function useSessionGuard() {
   const verifySession = useCallback(async () => {
     setIsAuthLoading(true);
     try {
-      const token = localStorage.getItem(ACCESS_TOKEN_KEY);
+      const token = await getAccessToken();
       if (!token || isJwtExpired(token)) {
-        localStorage.removeItem(ACCESS_TOKEN_KEY);
+        await clearAccessToken();
         setIsAuthError(true);
         return;
       }
@@ -59,7 +60,7 @@ export function useSessionGuard() {
         authResult.isError || !profile || profile.success === false || !profile.data;
 
       if (isInvalid) {
-        localStorage.removeItem(ACCESS_TOKEN_KEY);
+        await clearAccessToken();
       }
       setIsAuthError(isInvalid);
     } catch {
@@ -70,7 +71,7 @@ export function useSessionGuard() {
   }, [refetchProfile]);
 
   useEffect(() => {
-    verifySession();
+    void verifySession();
   }, [verifySession]);
 
   useEffect(() => {
