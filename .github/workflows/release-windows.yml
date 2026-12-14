@@ -23,11 +23,11 @@ jobs:
           set -euo pipefail
           YEAR_MONTH=$(date +'%y.%-m')
 
-          # Cari rilis terakhir dengan format vYY.M.BUILD atau vYY.M.BUILD.EL
-          LATEST_TAG=$(gh release list --repo "${{ github.repository }}" --limit 50 --json tagName -q '[.[].tagName | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+(\\.EL)?$"))][0]' 2>/dev/null || echo "")
+          # Cari rilis terakhir dengan format vYY.M.BUILD atau vYY.M.BUILD.EJ
+          LATEST_TAG=$(gh release list --repo "${{ github.repository }}" --limit 50 --json tagName -q '[.[].tagName | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+(\\.EJ)?$"))][0]' 2>/dev/null || echo "")
 
           CLEAN_VERSION="${LATEST_TAG#v}"
-          CLEAN_VERSION="${CLEAN_VERSION%.EL}"
+          CLEAN_VERSION="${CLEAN_VERSION%.EJ}"
 
           if [ -n "$CLEAN_VERSION" ]; then
             LATEST_YEAR_MONTH=$(echo "$CLEAN_VERSION" | cut -d. -f1-2)
@@ -43,8 +43,8 @@ jobs:
             NEW_BUILD=1
           fi
 
-          APP_VERSION="${YEAR_MONTH}.${NEW_BUILD}.EL"
-          RELEASE_TAG="v${APP_VERSION}"
+          APP_VERSION="${YEAR_MONTH}.${NEW_BUILD}"
+          RELEASE_TAG="v${APP_VERSION}.EJ"
 
           echo "Rilis terakhir: ${LATEST_TAG:-<tidak ada>} -> tag baru: ${RELEASE_TAG}"
           echo "app_version=${APP_VERSION}" >> "$GITHUB_OUTPUT"
