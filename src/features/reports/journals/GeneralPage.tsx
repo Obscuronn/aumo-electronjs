@@ -10,8 +10,8 @@ import { useGetJournalsGeneralQuery } from '../api/reportsApi';
 import { DeleteEntryDialog } from './_components/DeleteEntryDialog';
 import { GeneralJournalTable } from './_components/GeneralJournalTable';
 import { JournalEmptyState } from './_components/JournalEmptyState';
-import { formatDateDisplay } from './_lib/format';
-import { JournalEntry } from './_lib/types';
+import { formatDateDisplay } from './_lib/Format';
+import { JournalEntry } from './_lib/Types';
 
 export default function GeneralJournalPage() {
   const { data, isLoading, refetch } = useGetJournalsGeneralQuery();

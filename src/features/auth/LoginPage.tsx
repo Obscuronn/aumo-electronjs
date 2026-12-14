@@ -3,7 +3,7 @@
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import AuthForm from './AuthForm';
 import { GOOGLE_CLIENT_ID } from './auth.constants';
-import type { AuthPageProps } from './types/types';
+import type { AuthPageProps } from './types/Types';
 
 export default function LoginPage({
   initialMode = 'login',

@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Loader2, PlusCircle, RefreshCw } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
-import { ExistingPermanentAccountsFields } from './existing-permanent-accounts-fields';
+import { ExistingPermanentAccountsFields } from './ExistingPermanentAccountsFields';
 
 function NewPermanentAccountsFields() {
   const {

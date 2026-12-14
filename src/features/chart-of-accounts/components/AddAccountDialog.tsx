@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { Plus } from 'lucide-react';
 import { useAddAccountMutation } from '../hooks/useAddAccountMutation';
-import { ChartOfAccount } from '../types';
+import { ChartOfAccount } from '../Types';
 import { AddAccountFields } from './AddAccountFields';
 
 export function AddAccountDialog({

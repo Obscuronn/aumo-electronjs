@@ -31,7 +31,7 @@ import { chartOfAccountsApi } from '../chartOfAccountsApi';
 import { AddAccountDialog } from '../components/AddAccountDialog';
 import { DeleteAccountAlertDialog } from '../components/DeleteAccountAlertDialog';
 import { EditAccountDialog } from '../components/EditAccountDialog';
-import { ACCOUNT_RANGES, ACCOUNT_TYPES, AccountItem } from '../types';
+import { ACCOUNT_RANGES, ACCOUNT_TYPES, AccountItem } from '../Types';
 
 export function ChartOfAccountsTable() {
   const searchParams = useSearchParams();

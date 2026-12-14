@@ -1,8 +1,8 @@
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { formatNumber } from "../_lib/format";
-import { LedgerAccount } from "../_lib/types";
-import { LedgerTable } from "./ledger-table";
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { formatNumber } from '../_lib/Format';
+import { LedgerAccount } from '../_lib/Types';
+import { LedgerTable } from './LedgerTable';
 
 export function LedgerCard({ ledger }: { ledger: LedgerAccount }) {
   return (

@@ -1,19 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
 
 @import 'tailwindcss';
-@import './theme.css';
-@import './tokens.css';
-@import "./sidebar-light.css";
-@import "./sidebar-dark.css";
-@import "./base-reset.css";
-@import "./dark-elements.css";
-@import "./selection-default.css";
-@import "./selection-light-islands.css";
-@import "./selection-light-surfaces.css";
-@import "./scrollbar.css";
-@import './utilities.css';
-@import './fonts.css';
-@import "./sidebar-light.css";
-@import "./sidebar-dark.css";
+@import './Theme.css';
+@import './Tokens.css';
+@import './SidebarLight.css';
+@import './SidebarDark.css';
+@import './BaseReset.css';
+@import './DarkElements.css';
+@import './SelectionDefault.css';
+@import './SelectionLightIslands.css';
+@import './SelectionLightSurfaces.css';
+@import './Scrollbar.css';
+@import './Utilities.css';
+@import './Fonts.css';
+@import './SidebarLight.css';
+@import './SidebarDark.css';
 
-@custom-variant dark (&:is(.dark *));
+/* stylelint-disable at-rule-no-unknown -- Tailwind CSS custom at-rule */
+@custom-variant dark (&:where(.dark, .dark *));
+/* stylelint-enable at-rule-no-unknown */

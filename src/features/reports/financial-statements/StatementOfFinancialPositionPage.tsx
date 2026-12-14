@@ -4,15 +4,15 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { store } from '@/lib/store';
-import { Link } from 'react-router';
 import { AlertCircle, ArrowRight, CheckCircle2, Landmark } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { reportsApi } from '../api/reportsApi';
 import { ErrorAlert } from './_components/common/ErrorAlert';
 import { LoadingState } from './_components/common/LoadingState';
 import { NoPeriodCard } from './_components/common/NoPeriodCard';
-import { FinancialPositionSectionTable } from './_components/financial-position/financial-position-table';
-import { formatDateDisplay, formatNumber } from './_lib/formatters';
+import { FinancialPositionSectionTable } from './_components/financial-position/FinancialPositionTable';
+import { formatDateDisplay, formatNumber } from './_lib/Formatters';
 import { FinancialPositionLine } from './_types';
 
 export default function StatementOfFinancialPositionPage() {

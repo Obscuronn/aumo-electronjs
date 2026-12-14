@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
 import { SubmitHandler, useForm, UseFormReturn } from 'react-hook-form';
 import type { AuthMode } from '../types/authForm.types';
-import type { AuthFormData, AuthPageProps } from '../types/types';
+import type { AuthFormData, AuthPageProps } from '../types/Types';
 import { useAuthProfileCheck } from './useAuthProfileCheck';
 import { useAuthSubmit } from './useAuthSubmit';
 import { useSavedEmail } from './useSavedEmail';

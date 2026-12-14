@@ -1,16 +1,10 @@
-"use client";
+'use client';
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Calendar, EyeOff, Loader2, Plus } from "lucide-react";
-import type { PeriodListCardProps } from "../types";
-import { PeriodsTable } from "./periods-table";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Calendar, EyeOff, Loader2, Plus } from 'lucide-react';
+import type { PeriodListCardProps } from '../Types';
+import { PeriodsTable } from './PeriodsTable';
 
 export function PeriodsListCard({
   periods,
@@ -44,11 +38,7 @@ export function PeriodsListCard({
               disabled={isClearing}
               className="gap-1.5 bg-transparent border-white/10 text-xs text-zinc-300 hover:bg-white/10 hover:text-white"
             >
-              {isClearing ? (
-                <Loader2 size={14} className="animate-spin" />
-              ) : (
-                <EyeOff size={14} />
-              )}{" "}
+              {isClearing ? <Loader2 size={14} className="animate-spin" /> : <EyeOff size={14} />}{' '}
               Clear Selection
             </Button>
           )}

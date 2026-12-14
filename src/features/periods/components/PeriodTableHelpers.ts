@@ -1,7 +1,6 @@
-import type { PeriodItem } from "../types";
+import type { PeriodItem } from '../Types';
 
-export const isPeriodClosed = (p: PeriodItem) =>
-  p.isClosed ?? p.status === "Closed";
+export const isPeriodClosed = (p: PeriodItem) => p.isClosed ?? p.status === 'Closed';
 
 export const formatPeriodDate = (d?: string | Date | null) =>
-  d ? new Date(d).toLocaleDateString() : "-";
+  d ? new Date(d).toLocaleDateString() : '-';

@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ACCESS_TOKEN_KEY } from '../auth.constants';
 import { authApi } from '../authApi';
 import type { AuthMode } from '../types/authForm.types';
-import type { AuthFormData } from '../types/types';
+import type { AuthFormData } from '../types/Types';
 import { resolveLoginErrorMessage } from './useAuthErrorUtils';
 import { finalizeAuthentication } from './useAuthSessionFinalizer';
 import { useGoogleAuth } from './useGoogleAuth';

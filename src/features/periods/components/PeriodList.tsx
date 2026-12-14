@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import { Button } from "@/components/ui/button";
-import { PlusCircle } from "lucide-react";
+import { Button } from '@/components/ui/button';
+import { PlusCircle } from 'lucide-react';
 import type {
   GetPeriodColumnsProps,
   PeriodItem,
   PeriodListProps,
   PeriodsTableProps,
-} from "../types";
-import { PeriodsListCard } from "./periods-list-card";
+} from '../Types';
+import { PeriodsListCard } from './PeriodsListCard';
 
 export function PeriodList({
   selectedPeriod,
@@ -25,12 +25,7 @@ export function PeriodList({
           <h2 className="text-lg font-bold text-white">Periods</h2>
           <div className="flex gap-2">
             {selectedPeriod && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={onClearSelection}
-                disabled={isClearing}
-              >
+              <Button variant="outline" size="sm" onClick={onClearSelection} disabled={isClearing}>
                 Clear Selection
               </Button>
             )}

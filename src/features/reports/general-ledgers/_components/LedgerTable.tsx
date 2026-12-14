@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   Table,
@@ -7,9 +7,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { formatNumber } from "../_lib/format";
-import { LedgerLine } from "../_lib/types";
+} from '@/components/ui/table';
+import { formatNumber } from '../_lib/Format';
+import { LedgerLine } from '../_lib/Types';
 
 export function LedgerTable({ lines }: { lines: LedgerLine[] }) {
   if (!lines?.length) {
@@ -17,10 +17,7 @@ export function LedgerTable({ lines }: { lines: LedgerLine[] }) {
       <Table>
         <TableBody>
           <TableRow>
-            <TableCell
-              colSpan={5}
-              className="text-center py-6 text-xs text-muted-foreground"
-            >
+            <TableCell colSpan={5} className="text-center py-6 text-xs text-muted-foreground">
               No postings
             </TableCell>
           </TableRow>
@@ -53,20 +50,18 @@ export function LedgerTable({ lines }: { lines: LedgerLine[] }) {
       <TableBody>
         {lines.map((line, idx) => (
           <TableRow key={`${line.entryDate}-${idx}`}>
-            <TableCell className="pl-6 text-xs text-muted-foreground">
-              {line.entryDate}
-            </TableCell>
+            <TableCell className="pl-6 text-xs text-muted-foreground">{line.entryDate}</TableCell>
             <TableCell className="text-xs text-muted-foreground">
-              {line.description || "-"}
+              {line.description || '-'}
             </TableCell>
             <TableCell className="text-right">
               <span className="font-mono text-xs text-emerald-500">
-                {line.debit > 0 ? formatNumber(line.debit) : "-"}
+                {line.debit > 0 ? formatNumber(line.debit) : '-'}
               </span>
             </TableCell>
             <TableCell className="text-right">
               <span className="font-mono text-xs text-red-500">
-                {line.credit > 0 ? formatNumber(line.credit) : "-"}
+                {line.credit > 0 ? formatNumber(line.credit) : '-'}
               </span>
             </TableCell>
             <TableCell className="pr-6 text-right">

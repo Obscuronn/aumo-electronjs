@@ -1,7 +1,7 @@
 // net-income-card.tsx (khusus temporary)
-import { Card, CardContent } from "@/components/ui/card";
-import { TrendingDown, TrendingUp } from "lucide-react";
-import { formatNumber } from "../_lib/format";
+import { Card, CardContent } from '@/components/ui/card';
+import { TrendingDown, TrendingUp } from 'lucide-react';
+import { formatNumber } from '../_lib/Format';
 export function NetIncomeCard({ netIncome }: { netIncome: number }) {
   return (
     <Card className="bg-muted/20">
@@ -15,9 +15,7 @@ export function NetIncomeCard({ netIncome }: { netIncome: number }) {
           ) : (
             <TrendingDown className="text-red-500" size={20} />
           )}
-          <span
-            className={netIncome >= 0 ? "text-emerald-600" : "text-red-600"}
-          >
+          <span className={netIncome >= 0 ? 'text-emerald-600' : 'text-red-600'}>
             IDR {formatNumber(netIncome)}
           </span>
         </div>

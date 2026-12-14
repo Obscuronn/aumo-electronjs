@@ -3,14 +3,14 @@
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { store } from '@/lib/store';
-import { Link } from 'react-router';
 import { ArrowRight, Info, Loader2, Lock } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { reportsApi } from '../api/reportsApi';
-import { ClosingGroupTable } from './_components/closing-group-table';
-import { NoPeriodState } from './_components/no-period-state';
-import { formatNumberWithParen } from './_lib/format';
-import { ClosingJournalViewModel } from './_lib/types';
+import { ClosingGroupTable } from './_components/ClosingGroupTable';
+import { NoPeriodState } from './_components/NoPeriodState';
+import { formatNumberWithParen } from './_lib/Format';
+import { ClosingJournalViewModel } from './_lib/Types';
 
 export default function ClosingJournalReportPage() {
   const [data, setData] = useState<any>(null);

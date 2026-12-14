@@ -9,7 +9,7 @@ import { useMemo, type ComponentProps } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useCreateAccount } from '../hooks/useCreateAccount';
-import { ChartOfAccount } from '../types';
+import { ChartOfAccount } from '../Types';
 import { AddAccountFormFields } from './AddAccountFormFields';
 import { DialogFormFooter } from './DialogFormFooter';
 

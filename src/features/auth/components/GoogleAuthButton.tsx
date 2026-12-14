@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useGoogleLogin } from '@react-oauth/google';
 import React from 'react';
 import { GOOGLE_CLIENT_ID } from '../auth.constants';
-import type { GoogleAuthButtonProps } from '../types/types';
+import type { GoogleAuthButtonProps } from '../types/Types';
 import { GoogleIcon } from './GoogleIcon';
 
 export function GoogleAuthButton({

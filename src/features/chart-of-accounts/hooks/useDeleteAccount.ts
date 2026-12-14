@@ -4,7 +4,7 @@ import { store } from '@/lib/store';
 import { useState } from 'react';
 import { chartOfAccountsApi } from '../chartOfAccountsApi';
 import { extractRtkErrorMessage } from '../RtkError';
-import { ChartOfAccount } from '../types';
+import { ChartOfAccount } from '../Types';
 
 export function useDeleteAccount({
   onSuccess,

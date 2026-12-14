@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/select';
 import { FieldErrors, UseFormRegister, UseFormSetValue } from 'react-hook-form';
 import { CreateAccountPayload } from '../hooks/useAddAccountMutation';
-import { ACCOUNT_RANGES, ACCOUNT_TYPES } from '../types';
+import { ACCOUNT_RANGES, ACCOUNT_TYPES } from '../Types';
 
 export function AddAccountFields({
   register,

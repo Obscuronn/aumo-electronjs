@@ -19,7 +19,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { chartOfAccountsApi } from '../chartOfAccountsApi';
 import { extractRtkErrorMessage } from '../RtkError';
-import { ChartOfAccount } from '../types';
+import { ChartOfAccount } from '../Types';
 
 type EditSchemaType = typeof editAccountSchema;
 

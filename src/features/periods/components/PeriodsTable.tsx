@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import type {
   GetPeriodColumnsProps,
@@ -6,17 +6,11 @@ import type {
   PeriodListCardProps,
   PeriodListProps,
   PeriodsTableProps,
-} from "../types";
+} from '../Types';
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Table,
   TableBody,
@@ -24,23 +18,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { cn } from "@/lib/utils";
-import {
-  Calendar,
-  Eye,
-  EyeOff,
-  Loader2,
-  Lock,
-  LockOpen,
-  Plus,
-  PlusCircle,
-} from "lucide-react";
+} from '@/components/ui/table';
+import { cn } from '@/lib/utils';
+import { Calendar, Eye, EyeOff, Loader2, Lock, LockOpen, Plus, PlusCircle } from 'lucide-react';
 
 // --- helpers ---
-const isClosed = (p: PeriodItem) => p.isClosed ?? p.status === "Closed";
-const formatDate = (d?: string | Date | null) =>
-  d ? new Date(d).toLocaleDateString() : "-";
+const isClosed = (p: PeriodItem) => p.isClosed ?? p.status === 'Closed';
+const formatDate = (d?: string | Date | null) => (d ? new Date(d).toLocaleDateString() : '-');
 
 // --- CORE TABLE: INI YANG GAK BOLEH DIPISAH ---
 export function PeriodsTable({
@@ -97,16 +81,10 @@ export function PeriodsTable({
             const closed = isClosed(p);
 
             return (
-              <TableRow
-                key={p.id}
-                className="border-b border-white/[0.05] hover:bg-white/[0.02]"
-              >
+              <TableRow key={p.id} className="border-b border-white/[0.05] hover:bg-white/[0.02]">
                 <TableCell className="pl-6 py-3">
                   <span
-                    className={cn(
-                      "text-sm font-bold",
-                      selected ? "text-white" : "text-zinc-200",
-                    )}
+                    className={cn('text-sm font-bold', selected ? 'text-white' : 'text-zinc-200')}
                   >
                     {p.periodName}
                   </span>
@@ -134,10 +112,10 @@ export function PeriodsTable({
                       type="button"
                       size="sm"
                       className={cn(
-                        "h-7 w-24 gap-1.5 font-bold tracking-wide border transition-all text-xs justify-center",
+                        'h-7 w-24 gap-1.5 font-bold tracking-wide border transition-all text-xs justify-center',
                         selected
-                          ? "bg-white text-black border-white shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:bg-zinc-200"
-                          : "bg-[#1e1e22] text-zinc-400 border-white/10 hover:bg-white hover:text-black hover:border-white",
+                          ? 'bg-white text-black border-white shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:bg-zinc-200'
+                          : 'bg-[#1e1e22] text-zinc-400 border-white/10 hover:bg-white hover:text-black hover:border-white'
                       )}
                       onClick={() => handleSelect?.(p)}
                       disabled={!!isSelecting || isSelectingThis}
@@ -149,7 +127,7 @@ export function PeriodsTable({
                       ) : (
                         <Eye size={14} />
                       )}
-                      {selected ? "Viewing" : "View"}
+                      {selected ? 'Viewing' : 'View'}
                     </Button>
                     {!closed ? (
                       <Button
@@ -177,10 +155,7 @@ export function PeriodsTable({
           })
         ) : (
           <TableRow>
-            <TableCell
-              colSpan={5}
-              className="h-24 text-center text-xs text-zinc-500"
-            >
+            <TableCell colSpan={5} className="h-24 text-center text-xs text-zinc-500">
               No financial periods found.
             </TableCell>
           </TableRow>
@@ -224,11 +199,7 @@ export function PeriodsListCard({
               disabled={isClearing}
               className="gap-1.5 bg-transparent border-white/10 text-xs text-zinc-300 hover:bg-white/10 hover:text-white"
             >
-              {isClearing ? (
-                <Loader2 size={14} className="animate-spin" />
-              ) : (
-                <EyeOff size={14} />
-              )}{" "}
+              {isClearing ? <Loader2 size={14} className="animate-spin" /> : <EyeOff size={14} />}{' '}
               Clear Selection
             </Button>
           )}
@@ -270,12 +241,7 @@ export function PeriodList({
           <h2 className="text-lg font-bold text-white">Periods</h2>
           <div className="flex gap-2">
             {selectedPeriod && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={onClearSelection}
-                disabled={isClearing}
-              >
+              <Button variant="outline" size="sm" onClick={onClearSelection} disabled={isClearing}>
                 Clear Selection
               </Button>
             )}

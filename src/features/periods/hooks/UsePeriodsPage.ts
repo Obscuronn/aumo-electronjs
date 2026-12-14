@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
+import { useMemo, useState } from 'react';
 import {
   PeriodItem,
   useClearSelectionMutation,
@@ -9,28 +9,22 @@ import {
   useGetPeriodsOpenInfoQuery,
   useGetPeriodsQuery,
   useSelectPeriodMutation,
-} from "../api/periodsApi";
-import type { ApiError, CreatePeriodValues } from "../types";
-import { usePeriodFormState } from "./use-period-form";
+} from '../api/periodsApi';
+import type { ApiError, CreatePeriodValues } from '../Types';
+import { usePeriodFormState } from './usePeriodForm';
 
 export function usePeriodsPage() {
-  const {
-    data: periodsData,
-    isLoading,
-    isError: isGetPeriodsError,
-  } = useGetPeriodsQuery();
-  const { data: openInfo, isLoading: isLoadingOpenInfo } =
-    useGetPeriodsOpenInfoQuery();
+  const { data: periodsData, isLoading, isError: isGetPeriodsError } = useGetPeriodsQuery();
+  const { data: openInfo, isLoading: isLoadingOpenInfo } = useGetPeriodsOpenInfoQuery();
 
   const [selectPeriod, { isLoading: isSelecting }] = useSelectPeriodMutation();
-  const [clearSelection, { isLoading: isClearing }] =
-    useClearSelectionMutation();
+  const [clearSelection, { isLoading: isClearing }] = useClearSelectionMutation();
   const [closePeriod, { isLoading: isClosing }] = useClosePeriodMutation();
   const [createPeriod, { isLoading: isCreating }] = useCreatePeriodMutation();
 
   const form = usePeriodFormState(openInfo);
 
-  const [viewMode, setViewMode] = useState<"list" | "create">("list");
+  const [viewMode, setViewMode] = useState<'list' | 'create'>('list');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [selectingId, setSelectingId] = useState<number | null>(null);
@@ -39,17 +33,12 @@ export function usePeriodsPage() {
   const periods: PeriodItem[] = useMemo(() => {
     if (!periodsData) return [];
     if (Array.isArray(periodsData)) return periodsData;
-    if ("periods" in periodsData && Array.isArray(periodsData.periods))
-      return periodsData.periods;
-    if ("items" in periodsData && Array.isArray(periodsData.items))
-      return periodsData.items;
+    if ('periods' in periodsData && Array.isArray(periodsData.periods)) return periodsData.periods;
+    if ('items' in periodsData && Array.isArray(periodsData.items)) return periodsData.items;
     return [];
   }, [periodsData]);
 
-  const selectedPeriod = useMemo(
-    () => periods.find((p) => p.isSelected) || null,
-    [periods],
-  );
+  const selectedPeriod = useMemo(() => periods.find((p) => p.isSelected) || null, [periods]);
 
   const handleSelectPeriod = async (p: PeriodItem) => {
     setErrorMessage(null);
@@ -58,9 +47,7 @@ export function usePeriodsPage() {
       await selectPeriod({ id: p.id }).unwrap();
       setSuccessMessage(`Now viewing: ${p.periodName}`);
     } catch (err) {
-      setErrorMessage(
-        (err as ApiError)?.data?.message || "Gagal memilih periode.",
-      );
+      setErrorMessage((err as ApiError)?.data?.message || 'Gagal memilih periode.');
     } finally {
       setSelectingId(null);
     }
@@ -70,11 +57,9 @@ export function usePeriodsPage() {
     setErrorMessage(null);
     try {
       await clearSelection().unwrap();
-      setSuccessMessage("No period selected.");
+      setSuccessMessage('No period selected.');
     } catch (err) {
-      setErrorMessage(
-        (err as ApiError)?.data?.message || "Gagal menghapus pilihan periode.",
-      );
+      setErrorMessage((err as ApiError)?.data?.message || 'Gagal menghapus pilihan periode.');
     }
   };
 
@@ -86,9 +71,7 @@ export function usePeriodsPage() {
       await closePeriod({ id: p.id }).unwrap();
       setSuccessMessage(`${p.periodName} closed successfully.`);
     } catch (err) {
-      setErrorMessage(
-        (err as ApiError)?.data?.message || "Failed to close period.",
-      );
+      setErrorMessage((err as ApiError)?.data?.message || 'Failed to close period.');
     } finally {
       setClosingId(null);
     }
@@ -99,12 +82,12 @@ export function usePeriodsPage() {
     const currentSetupMode = values?.setupMode ?? form.setupMode;
 
     if (
-      currentSetupMode === "LoadExisting" &&
+      currentSetupMode === 'LoadExisting' &&
       (!(values?.cashAccountId ?? form.cashAccountId) ||
         !(values?.bankAccountId ?? form.bankAccountId) ||
         !(values?.retainedId ?? form.retainedId))
     ) {
-      setErrorMessage("Select Cash, Bank, and Retained Earnings accounts.");
+      setErrorMessage('Select Cash, Bank, and Retained Earnings accounts.');
       return;
     }
 
@@ -115,57 +98,55 @@ export function usePeriodsPage() {
           year: Number(values?.year ?? form.year),
           setupMode: currentSetupMode,
           cashAccountId:
-            currentSetupMode === "LoadExisting"
+            currentSetupMode === 'LoadExisting'
               ? parseInt(values?.cashAccountId ?? form.cashAccountId, 10)
               : null,
           bankAccountId:
-            currentSetupMode === "LoadExisting"
+            currentSetupMode === 'LoadExisting'
               ? parseInt(values?.bankAccountId ?? form.bankAccountId, 10)
               : null,
           retainedEarningsAccountId:
-            currentSetupMode === "LoadExisting"
+            currentSetupMode === 'LoadExisting'
               ? parseInt(values?.retainedId ?? form.retainedId, 10)
               : null,
           cashAccountCode:
-            currentSetupMode === "CreateNew"
+            currentSetupMode === 'CreateNew'
               ? (values?.cashAccountCode ?? form.cashAccountCode)
               : undefined,
           cashAccountName:
-            currentSetupMode === "CreateNew"
+            currentSetupMode === 'CreateNew'
               ? (values?.cashAccountName ?? form.cashAccountName)
               : undefined,
           cashBalance:
-            currentSetupMode === "CreateNew"
+            currentSetupMode === 'CreateNew'
               ? Number(values?.cashBalance ?? form.cashBalance) || 0
               : undefined,
           bankAccountCode:
-            currentSetupMode === "CreateNew"
+            currentSetupMode === 'CreateNew'
               ? (values?.bankAccountCode ?? form.bankAccountCode)
               : undefined,
           bankAccountName:
-            currentSetupMode === "CreateNew"
+            currentSetupMode === 'CreateNew'
               ? (values?.bankAccountName ?? form.bankAccountName)
               : undefined,
           bankBalance:
-            currentSetupMode === "CreateNew"
+            currentSetupMode === 'CreateNew'
               ? Number(values?.bankBalance ?? form.bankBalance) || 0
               : undefined,
           retainedEarningsAccountCode:
-            currentSetupMode === "CreateNew"
+            currentSetupMode === 'CreateNew'
               ? (values?.retainedCode ?? form.retainedCode)
               : undefined,
           retainedEarningsAccountName:
-            currentSetupMode === "CreateNew"
+            currentSetupMode === 'CreateNew'
               ? (values?.retainedName ?? form.retainedName)
               : undefined,
         },
       }).unwrap();
-      setSuccessMessage("Period opened successfully.");
-      setViewMode("list");
+      setSuccessMessage('Period opened successfully.');
+      setViewMode('list');
     } catch (err) {
-      setErrorMessage(
-        (err as ApiError)?.data?.message || "Failed to create period.",
-      );
+      setErrorMessage((err as ApiError)?.data?.message || 'Failed to create period.');
     }
   };
 

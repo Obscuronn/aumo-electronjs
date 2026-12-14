@@ -6,7 +6,7 @@ export type AuthFormData = {
 };
 
 export interface AuthPageProps {
-  initialMode?: "login" | "register";
+  initialMode?: 'login' | 'register';
   onSuccess?: () => void;
 }
 

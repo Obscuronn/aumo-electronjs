@@ -1,19 +1,19 @@
-"use client";
+'use client';
 
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { store } from "@/lib/store";
-import { AlertTriangle, Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
-import { reportsApi } from "../api/reportsApi";
-import { LedgerCard } from "./_components/ledger-card";
-import { NoPeriodState } from "./_components/no-period-state";
-import { PageHeader } from "./_components/page-header";
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { store } from '@/lib/store';
+import { AlertTriangle, Loader2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { reportsApi } from '../api/reportsApi';
+import { LedgerCard } from './_components/LedgerCard';
+import { NoPeriodState } from './_components/NoPeriodState';
+import { PageHeader } from './_components/PageHeader';
 
 export default function GeneralLedgerPermanentPage() {
   const [data, setData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     let isMounted = true;
@@ -23,16 +23,13 @@ export default function GeneralLedgerPermanentPage() {
       const result = await store.dispatch(
         reportsApi.endpoints.getGeneralLedgerPermanent.initiate(undefined, {
           forceRefetch: true,
-        }),
+        })
       );
       if (!isMounted) return;
       if (result.data) setData(result.data);
       else if (result.error) {
         setIsError(true);
-        setErrorMessage(
-          (result.error as any)?.data?.message ||
-            "Failed to load permanent ledger.",
-        );
+        setErrorMessage((result.error as any)?.data?.message || 'Failed to load permanent ledger.');
       }
       setIsLoading(false);
     }
@@ -45,8 +42,7 @@ export default function GeneralLedgerPermanentPage() {
   if (isLoading)
     return (
       <div className="py-16 text-center text-xs text-muted-foreground flex justify-center items-center gap-2">
-        <Loader2 className="animate-spin" size={16} /> Loading Permanent
-        Ledger...
+        <Loader2 className="animate-spin" size={16} /> Loading Permanent Ledger...
       </div>
     );
   if (data?.hasPeriodSelected === false) return <NoPeriodState />;
@@ -59,7 +55,7 @@ export default function GeneralLedgerPermanentPage() {
         <Alert variant="destructive">
           <AlertTriangle size={16} />
           <AlertDescription className="text-xs">
-            {errorMessage || "Failed to load"}
+            {errorMessage || 'Failed to load'}
           </AlertDescription>
         </Alert>
       )}

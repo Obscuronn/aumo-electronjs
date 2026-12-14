@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useAuthFormController } from '../hooks/useAuthFormController';
-import type { AuthPageProps } from '../types/types';
+import type { AuthPageProps } from '../types/Types';
 import { AuthCredentialsForm } from './AuthCredentialsForm';
 import { AuthFormHeader } from './AuthFormHeader';
 import { AuthModeFooter } from './AuthModeFooter';

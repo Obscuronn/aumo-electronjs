@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
 import { homeApi } from '../home/api/homeApi';
-import { normalizeMarketItems } from './market-indicators.utils';
+import { normalizeMarketItems } from './MarketIndicatorsUtils';
 
 function formatCurrentTimeWib(): string {
   return new Date().toLocaleTimeString('id-ID', {

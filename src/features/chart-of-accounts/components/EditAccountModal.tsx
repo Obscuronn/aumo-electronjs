@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useUpdateAccount } from '../hooks/useUpdateAccount';
-import { ChartOfAccount } from '../types';
+import { ChartOfAccount } from '../Types';
 import { DialogFormFooter } from './DialogFormFooter';
 import { EditAccountFormFields } from './EditAccountFormFields';
 

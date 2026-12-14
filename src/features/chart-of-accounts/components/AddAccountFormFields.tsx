@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { FieldErrors, UseFormRegister, UseFormSetValue } from "react-hook-form";
-import { ACCOUNT_RANGES, ACCOUNT_TYPES } from "../types";
+} from '@/components/ui/select';
+import { FieldErrors, UseFormRegister, UseFormSetValue } from 'react-hook-form';
+import { ACCOUNT_RANGES, ACCOUNT_TYPES } from '../Types';
 
 export interface AddAccountFormValues {
   type: string;
@@ -39,8 +39,8 @@ export function AddAccountFormFields({
         <Select
           value={selectedType}
           onValueChange={(v) => {
-            setValue("type", v, { shouldValidate: true });
-            setValue("referenceNumber", ACCOUNT_RANGES[v]?.start || 0, {
+            setValue('type', v, { shouldValidate: true });
+            setValue('referenceNumber', ACCOUNT_RANGES[v]?.start || 0, {
               shouldValidate: true,
             });
           }}
@@ -56,37 +56,31 @@ export function AddAccountFormFields({
             ))}
           </SelectContent>
         </Select>
-        {errors.type && (
-          <p className="text-xs text-red-500 font-medium">{errors.type.message}</p>
-        )}
+        {errors.type && <p className="text-xs text-red-500 font-medium">{errors.type.message}</p>}
       </div>
 
       <div className="space-y-2">
         <Label className="text-sm">Reference Number</Label>
         <Input
           type="number"
-          {...register("referenceNumber", { valueAsNumber: true })}
+          {...register('referenceNumber', { valueAsNumber: true })}
           disabled={!selectedType}
           className="text-sm"
         />
         {errors.referenceNumber ? (
-          <p className="text-xs text-red-500 font-medium">
-            {errors.referenceNumber.message}
-          </p>
+          <p className="text-xs text-red-500 font-medium">{errors.referenceNumber.message}</p>
         ) : (
           <p className="text-xs text-muted-foreground">
-            {range ? `Valid: ${range.start}-${range.end}` : "Select category first"}
+            {range ? `Valid: ${range.start}-${range.end}` : 'Select category first'}
           </p>
         )}
       </div>
 
       <div className="space-y-2">
         <Label className="text-sm">Account Name</Label>
-        <Input {...register("accountName")} className="text-sm" />
+        <Input {...register('accountName')} className="text-sm" />
         {errors.accountName && (
-          <p className="text-xs text-red-500 font-medium">
-            {errors.accountName.message}
-          </p>
+          <p className="text-xs text-red-500 font-medium">{errors.accountName.message}</p>
         )}
       </div>
     </>

@@ -3,15 +3,15 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { store } from '@/lib/store';
-import { Link } from 'react-router';
 import { ArrowRight, TrendingUp } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { reportsApi } from '../api/reportsApi';
 import { ErrorAlert } from './_components/common/ErrorAlert';
 import { LoadingState } from './_components/common/LoadingState';
 import { NoPeriodCard } from './_components/common/NoPeriodCard';
-import { IncomeStatementSectionTable } from './_components/income-statement/income-statement-table';
-import { formatDateDisplay, formatNumber } from './_lib/formatters';
+import { IncomeStatementSectionTable } from './_components/income-statement/IncomeStatementTable';
+import { formatDateDisplay, formatNumber } from './_lib/Formatters';
 import { IncomeStatementLine } from './_types';
 
 export default function IncomeStatementPage() {

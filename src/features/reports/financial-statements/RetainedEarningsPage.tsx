@@ -3,15 +3,15 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { store } from '@/lib/store';
-import { Link } from 'react-router';
 import { ArrowRight, PiggyBank } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { reportsApi } from '../api/reportsApi';
 import { ErrorAlert } from './_components/common/ErrorAlert';
 import { LoadingState } from './_components/common/LoadingState';
 import { NoPeriodCard } from './_components/common/NoPeriodCard';
-import { RetainedEarningsTable } from './_components/retained-earnings/retained-earnings-table';
-import { formatDateDisplay } from './_lib/formatters';
+import { RetainedEarningsTable } from './_components/retained-earnings/RetainedEarningsTable';
+import { formatDateDisplay } from './_lib/Formatters';
 import { RetainedEarningsViewModel, StatementRow } from './_types';
 
 export default function RetainedEarningsPage() {

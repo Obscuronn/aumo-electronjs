@@ -8,10 +8,10 @@ import {
   reportsApi,
   type GetGeneralLedgerTemporaryApiResponse as GeneralLedgerTemporaryResponse,
 } from '../api/reportsApi';
-import { LedgerCard } from './_components/ledger-card';
-import { NetIncomeCard } from './_components/net-income-card';
-import { NoPeriodState } from './_components/no-period-state';
-import { PageHeader } from './_components/page-header';
+import { LedgerCard } from './_components/LedgerCard';
+import { NetIncomeCard } from './_components/NetIncomeCard';
+import { NoPeriodState } from './_components/NoPeriodState';
+import { PageHeader } from './_components/PageHeader';
 
 export default function GeneralLedgerTemporaryPage() {
   const [data, setData] = useState<GeneralLedgerTemporaryResponse | null>(null);
