@@ -4,7 +4,7 @@ const config = require('./config.cjs');
 const { createLogger, escapeHtml } = require('./logger.cjs');
 const { registerAppScheme } = require('./protocol.cjs');
 const { handleSquirrelEvent } = require('./squirrel/squirrel.cjs');
-const { registerErrorHandlers } = require('./error-handlers.cjs');
+const { registerErrorHandlers } = require('./errorHandlers.cjs');
 const { registerAppLifecycle } = require('./lifecycle.cjs');
 
 app.setPath('userData', config.USER_DATA_DIR);
@@ -19,7 +19,12 @@ if (!isSquirrelEvent) {
   if (app.isPackaged) {
     updateElectronApp({
       updateInterval: '10 minutes',
-      logger: log,
+      logger: {
+        log: (message) => log('info', message),
+        info: (message) => log('info', message),
+        warn: (message) => log('warn', message),
+        error: (message) => log('error', message),
+      },
     });
   }
 

@@ -1,7 +1,7 @@
 const path = require('path');
 const { app } = require('electron');
-const { runSquirrelUpdate } = require('./squirrel-cli.cjs');
-const { showCustomSetupBox } = require('./setup-wizard.cjs');
+const { runSquirrelUpdate } = require('./squirrelCli.cjs');
+const { showCustomSetupBox } = require('./setupWizard.cjs');
 
 /**
  * @param {{ setupWizardPath: string, log: (level: string, message: string, meta?: unknown) => void }} options

@@ -1,4 +1,4 @@
-const { handleSquirrelEvent } = require('./squirrel-events.cjs');
+const { handleSquirrelEvent } = require('./squirrelEvents.cjs');
 
 module.exports = {
   handleSquirrelEvent,

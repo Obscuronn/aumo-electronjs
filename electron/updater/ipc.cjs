@@ -1,7 +1,7 @@
 const { app, ipcMain } = require('electron');
 const { GITHUB_OWNER, GITHUB_REPO } = require('./config.cjs');
 const { isNewerVersion } = require('./version.cjs');
-const { fetchLatestElRelease } = require('./github-release.cjs');
+const { fetchLatestElRelease } = require('./githubRelease.cjs');
 
 function registerAppReleaseIpc() {
   ipcMain.removeHandler('app:get-version');

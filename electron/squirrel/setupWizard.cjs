@@ -1,6 +1,6 @@
 const { spawn } = require('child_process');
 const { app, BrowserWindow, ipcMain } = require('electron');
-const { runSquirrelUpdate } = require('./squirrel-cli.cjs');
+const { runSquirrelUpdate } = require('./squirrelCli.cjs');
 
 /**
  * @param {string} exeName
