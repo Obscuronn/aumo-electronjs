@@ -1,7 +1,8 @@
-import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from '@reduxjs/toolkit/query';
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-
 export const AUTH_TOKEN_KEY = 'access_token';
+const AUTH_EXEMPT_PATHS = new Set(['/auth/login', '/auth/google-login']);
+
+let isRedirecting = false;
+let redirectResetTimer: ReturnType<typeof setTimeout> | null = null;
 
 export function getAccessToken(): string | null {
   if (typeof window === 'undefined') return null;
@@ -30,9 +31,12 @@ export function clearAccessToken(): void {
   }
 }
 
+export function isDesktopProtocol(protocol?: string): boolean {
+  const current = protocol ?? (typeof window !== 'undefined' ? window.location.protocol : '');
+  return current === 'file:' || current === 'app:';
+}
+
 export function getBackendTarget(): string {
-  // Jika berjalan di browser (HTTP/HTTPS), gunakan relative path ""
-  // agar otomatis memakai origin domain aktif dan diteruskan reverse proxy.
   if (
     typeof window !== 'undefined' &&
     (window.location.protocol === 'http:' || window.location.protocol === 'https:')
@@ -40,7 +44,6 @@ export function getBackendTarget(): string {
     return '';
   }
 
-  // Fallback khusus desktop app (file:// / Electron) atau SSR
   const target =
     import.meta.env.VITE_BACKEND_URL ||
     import.meta.env.VITE_WEB_API_URL ||
@@ -50,7 +53,7 @@ export function getBackendTarget(): string {
   return target.replace(/\/+$/, '');
 }
 
-function buildApiV1BaseUrl(): string {
+export function buildApiV1BaseUrl(): string {
   const origin = getBackendTarget();
   return origin ? `${origin}/api/v1` : '/api/v1';
 }
@@ -58,116 +61,82 @@ function buildApiV1BaseUrl(): string {
 export const API_BASE_URL = getBackendTarget();
 export const getApiBaseUrl = getBackendTarget;
 
-let isRedirecting = false;
-
-const AUTH_EXEMPT_PATHS = new Set(['/auth/login', '/auth/google-login']);
-
-function normalizeRequestPath(requestUrl: string): string {
-  const withoutQuery = requestUrl.split('?')[0]?.split('#')[0] || '';
-  return withoutQuery.replace(/^\/api\/v1(?=\/|$)/, '') || '/';
+export function normalizeRequestPath(requestUrl: string): string {
+  const cleanUrl = requestUrl.split('?')[0]?.split('#')[0] || '';
+  return cleanUrl.replace(/^\/api\/v1(?=\/|$)/, '') || '/';
 }
 
-function isAuthExemptEndpoint(requestUrl: string, method: string): boolean {
-  const normalizedPath = normalizeRequestPath(requestUrl);
-  if (!AUTH_EXEMPT_PATHS.has(normalizedPath)) {
-    return false;
-  }
-  return method.toUpperCase() === 'POST';
+export function isAuthExemptEndpoint(requestUrl: string, method = 'GET'): boolean {
+  const path = normalizeRequestPath(requestUrl);
+  return AUTH_EXEMPT_PATHS.has(path) && method.toUpperCase() === 'POST';
 }
 
-const baseQueryWithJwt: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> = async (
-  args,
-  api,
-  extraOptions
-) => {
-  const requestUrl = typeof args === 'string' ? args : args.url;
-  const method = typeof args === 'string' ? 'GET' : args.method || 'GET';
+function resetRedirectGuard(): void {
+  isRedirecting = false;
+  if (redirectResetTimer !== null) {
+    clearTimeout(redirectResetTimer);
+    redirectResetTimer = null;
+  }
+}
 
-  if (!requestUrl || !requestUrl.startsWith('/')) {
-    throw new Error(
-      `[RTK Query Route Error]: Route "${requestUrl}" wajib diawali dengan slash '/'.`
-    );
+export function handleUnauthorizedError(): void {
+  clearAccessToken();
+  if (typeof window === 'undefined' || isRedirecting) return;
+
+  const desktopMode = isDesktopProtocol();
+  const currentPath = desktopMode
+    ? window.location.hash.replace(/^#/, '') || '/'
+    : `${window.location.pathname}${window.location.search}` || '/';
+
+  const routeOnly = currentPath.split('?')[0] || '/';
+  if (routeOnly === '/' || routeOnly.startsWith('/auth')) return;
+
+  isRedirecting = true;
+  const loginUrl = `/auth/login?redirectTo=${encodeURIComponent(currentPath)}`;
+
+  const settle = () => {
+    window.removeEventListener('hashchange', settle);
+    window.removeEventListener('popstate', settle);
+    resetRedirectGuard();
+  };
+
+  window.addEventListener('hashchange', settle, { once: true });
+  window.addEventListener('popstate', settle, { once: true });
+  redirectResetTimer = setTimeout(settle, 1500);
+
+  if (desktopMode) {
+    window.location.hash = `#${loginUrl}`;
+  } else {
+    window.location.replace(loginUrl);
+  }
+}
+
+export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const method = (init.method || 'GET').toUpperCase();
+  const headers = new Headers(init.headers);
+  const token = getAccessToken();
+
+  if (token && !isAuthExemptEndpoint(normalizedPath, method)) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+  if (!(init.body instanceof FormData) && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
   }
 
-  const dynamicBaseQuery = fetchBaseQuery({
-    baseUrl: buildApiV1BaseUrl(),
-    prepareHeaders: (headers, { arg }) => {
-      const token = getAccessToken();
-      if (token && !isAuthExemptEndpoint(requestUrl, method)) {
-        headers.set('Authorization', `Bearer ${token}`);
-      }
-
-      const body = (arg as FetchArgs)?.body;
-      if (body instanceof FormData) {
-        headers.delete('Content-Type');
-        headers.delete('content-type');
-      }
-
-      return headers;
-    },
+  const response = await fetch(`${buildApiV1BaseUrl()}${normalizedPath}`, {
+    ...init,
+    method,
+    headers,
   });
 
-  const result = await dynamicBaseQuery(args, api, extraOptions);
-
-  if (result.error) {
-    console.warn(`⚠ [RTK Query ${result.error.status}]: ${method} ${requestUrl}`, result.error);
+  if (response.status === 401 && !isAuthExemptEndpoint(normalizedPath, method)) {
+    handleUnauthorizedError();
   }
 
-  if (result.error?.status === 401 && !isAuthExemptEndpoint(requestUrl, method)) {
-    clearAccessToken();
-
-    if (typeof window !== 'undefined' && !isRedirecting) {
-      const isFileProtocol = window.location.protocol === 'file:';
-      const currentPath = isFileProtocol
-        ? window.location.hash.replace(/^#/, '') || '/'
-        : window.location.pathname;
-
-      const isPublicPath = currentPath === '/' || currentPath.startsWith('/auth');
-
-      if (!isPublicPath) {
-        isRedirecting = true;
-        const loginUrl = `/auth/login?redirectTo=${encodeURIComponent(currentPath)}`;
-
-        if (isFileProtocol) {
-          window.location.hash = `#${loginUrl}`;
-        } else {
-          window.location.replace(loginUrl);
-        }
-
-        setTimeout(() => {
-          isRedirecting = false;
-        }, 1500);
-      }
-    }
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} on ${method} ${normalizedPath}`);
   }
 
-  return result;
-};
-
-export const baseApi = createApi({
-  reducerPath: 'api',
-  baseQuery: baseQueryWithJwt,
-  refetchOnFocus: false,
-  refetchOnReconnect: false,
-  refetchOnMountOrArgChange: false,
-  keepUnusedDataFor: 300,
-  tagTypes: [
-    'AumoBackend',
-    'Auth',
-    'ChartOfAccounts',
-    'Journals',
-    'JournalEntry',
-    'Periods',
-    'Dashboard',
-    'Reports',
-    'Settings',
-    'Notifications',
-    'Summary',
-    'FinancialStatements',
-    'GeneralLedgers',
-    'Worksheet',
-    'MarketData',
-    'Health',
-  ],
-  endpoints: () => ({}),
-});
+  return (await response.json()) as T;
+}

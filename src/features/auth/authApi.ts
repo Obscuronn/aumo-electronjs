@@ -7,6 +7,7 @@ export interface LoginRequest {
   rememberMe?: boolean;
   requiresJwtToken?: boolean;
   isMobileClient?: boolean;
+  isDesktopClient?: boolean;
   userAgent?: string;
   operatingSystem?: string;
 }
@@ -15,6 +16,7 @@ export interface GoogleLoginRequest {
   idToken: string;
   requiresJwtToken?: boolean;
   isMobileClient?: boolean;
+  isDesktopClient?: boolean;
 }
 
 export interface AuthResponse {
@@ -64,6 +66,7 @@ export const authApi = baseApi.injectEndpoints({
         body: {
           ...body,
           requiresJwtToken: body.requiresJwtToken ?? true,
+          isDesktopClient: body.isDesktopClient ?? true,
         },
       }),
       invalidatesTags: ['Auth'],
@@ -77,6 +80,7 @@ export const authApi = baseApi.injectEndpoints({
         body: {
           ...body,
           requiresJwtToken: body.requiresJwtToken ?? true,
+          isDesktopClient: body.isDesktopClient ?? true,
         },
       }),
       invalidatesTags: ['Auth'],

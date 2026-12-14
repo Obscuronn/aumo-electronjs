@@ -1,8 +1,12 @@
+import { ACCESS_TOKEN_KEY, TOKEN_EXPIRATION_SECONDS } from '#/features/auth/auth.constants';
 import { authApi } from '#/features/auth/authApi';
 import { useAppRouter } from '@/lib/router-compat';
 import { useCallback, useEffect, useState } from 'react';
 
-const TOKEN_KEY = 'access_token';
+interface JwtPayload {
+  exp?: number;
+  iat?: number;
+}
 
 function isJwtExpired(token: string): boolean {
   try {
@@ -10,10 +14,23 @@ function isJwtExpired(token: string): boolean {
     if (parts.length !== 3) return true;
 
     const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
-    const payload = JSON.parse(atob(base64)) as { exp?: number };
+    const payload = JSON.parse(atob(base64)) as JwtPayload;
+    const nowSeconds = Math.floor(Date.now() / 1000);
 
-    if (!payload.exp) return false;
-    return payload.exp <= Math.floor(Date.now() / 1000);
+    if (typeof payload.exp === 'number') {
+      const maxAllowedExp =
+        typeof payload.iat === 'number'
+          ? payload.iat + TOKEN_EXPIRATION_SECONDS
+          : nowSeconds + TOKEN_EXPIRATION_SECONDS;
+
+      return payload.exp <= nowSeconds || payload.exp > maxAllowedExp;
+    }
+
+    if (typeof payload.iat === 'number') {
+      return payload.iat + TOKEN_EXPIRATION_SECONDS <= nowSeconds;
+    }
+
+    return false;
   } catch {
     return true;
   }
@@ -29,9 +46,9 @@ export function useSessionGuard() {
   const verifySession = useCallback(async () => {
     setIsAuthLoading(true);
     try {
-      const token = localStorage.getItem(TOKEN_KEY);
+      const token = localStorage.getItem(ACCESS_TOKEN_KEY);
       if (!token || isJwtExpired(token)) {
-        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(ACCESS_TOKEN_KEY);
         setIsAuthError(true);
         return;
       }
@@ -42,7 +59,7 @@ export function useSessionGuard() {
         authResult.isError || !profile || profile.success === false || !profile.data;
 
       if (isInvalid) {
-        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(ACCESS_TOKEN_KEY);
       }
       setIsAuthError(isInvalid);
     } catch {

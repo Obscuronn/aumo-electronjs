@@ -2,10 +2,13 @@
 
 import { store } from '@/lib/store';
 import { useState } from 'react';
-import { DEFAULT_REDIRECT_PATH, RATE_LIMIT_LOCK_SECONDS } from '../auth.constants';
+import { ACCESS_TOKEN_KEY } from '../auth.constants';
 import { authApi } from '../authApi';
-import type { AuthErrorPayload, AuthMode } from '../types/auth-form.types';
+import type { AuthMode } from '../types/auth-form.types';
 import type { AuthFormData } from '../types/types';
+import { resolveLoginErrorMessage } from './auth-error.utils';
+import { finalizeAuthentication } from './auth-session-finalizer';
+import { useGoogleAuth } from './use-google-auth';
 import { lockedMessage, useLoginThrottle } from './use-login-throttle';
 
 interface UseAuthSubmitParams {
@@ -15,33 +18,44 @@ interface UseAuthSubmitParams {
   persistEmailPreference: (email: string, keepMe?: boolean) => void;
 }
 
+function clearAccessToken(): void {
+  localStorage.removeItem(ACCESS_TOKEN_KEY);
+}
+
 export function useAuthSubmit({
   mode,
   onSuccess,
   redirectTo,
   persistEmailPreference,
 }: UseAuthSubmitParams) {
-  const [apiErr, setApiErr] = useState('');
-  const [isPending, setIsPending] = useState(false);
+  const [credentialsErr, setCredentialsErr] = useState('');
+  const [isCredentialsPending, setIsCredentialsPending] = useState(false);
+  const [isLogoutPending, setIsLogoutPending] = useState(false);
   const throttle = useLoginThrottle();
 
-  const completeAuth = () => {
-    if (onSuccess) {
-      onSuccess();
-    } else {
-      const target = redirectTo || DEFAULT_REDIRECT_PATH;
-      window.location.replace(target);
-    }
+  const { googleErr, setGoogleErr, isGooglePending, submitGoogleToken } = useGoogleAuth({
+    mode,
+    onSuccess,
+    redirectTo,
+  });
+
+  const apiErr = credentialsErr || googleErr;
+  const isPending = isCredentialsPending || isGooglePending || isLogoutPending;
+
+  const setApiErr = (message: string) => {
+    setCredentialsErr(message);
+    setGoogleErr(message);
   };
 
   const submitCredentials = async (values: AuthFormData): Promise<void> => {
     if (mode === 'login' && throttle.isLocked) {
-      setApiErr(lockedMessage(throttle.remainingSeconds));
+      setCredentialsErr(lockedMessage(throttle.remainingSeconds));
       return;
     }
 
-    setApiErr('');
-    setIsPending(true);
+    setCredentialsErr('');
+    setGoogleErr('');
+    setIsCredentialsPending(true);
 
     try {
       const result = await store.dispatch(
@@ -54,68 +68,43 @@ export function useAuthSubmit({
       );
 
       if (result.error || !result.data?.success) {
-        const errorData = result.error as AuthErrorPayload | undefined;
-        const status = errorData?.status;
-        let msg =
-          errorData?.data?.message ||
-          errorData?.data?.title ||
-          (status === 'FETCH_ERROR'
-            ? 'Gagal terhubung ke server backend.'
-            : 'Email atau password salah.');
-
-        if (mode === 'login') {
-          if (status === 429) {
-            throttle.lockNow();
-            msg = lockedMessage(RATE_LIMIT_LOCK_SECONDS);
-          } else if (status !== 'FETCH_ERROR') {
-            const next = throttle.attemptsLeft - 1;
-            throttle.registerFailure(errorData?.data?.lockoutEnd);
-            msg =
-              next > 0
-                ? `${msg} Sisa percobaan: ${next}.`
-                : `Terlalu banyak percobaan gagal. Silakan istirahat dulu selama ${RATE_LIMIT_LOCK_SECONDS} detik.`;
-          }
-        }
-
-        setApiErr(msg);
+        setCredentialsErr(resolveLoginErrorMessage(result.error, mode, throttle));
         return;
       }
 
-      if (mode === 'login') {
-        throttle.registerSuccess();
+      const tokenError = finalizeAuthentication({
+        token: result.data.token,
+        mode,
+        email: values.email,
+        keepMe: values.keepMe,
+        missingTokenMessage: 'Login gagal: token autentikasi tidak diterima dari server.',
+        onSuccess,
+        redirectTo,
+        persistEmailPreference,
+        onSuccessThrottle: throttle.registerSuccess,
+      });
+
+      if (tokenError) {
+        setCredentialsErr(tokenError);
       }
-      persistEmailPreference(values.email, values.keepMe);
-      completeAuth();
     } catch {
-      setApiErr('Terjadi kesalahan sistem saat mencoba masuk.');
+      setCredentialsErr('Terjadi kesalahan sistem saat mencoba masuk.');
     } finally {
-      setIsPending(false);
+      setIsCredentialsPending(false);
     }
   };
 
-  const submitGoogleToken = async (idToken: string): Promise<void> => {
+  const logout = async (): Promise<void> => {
     setApiErr('');
-    setIsPending(true);
+    setIsLogoutPending(true);
 
     try {
-      const result = await store.dispatch(
-        authApi.endpoints.googleLogin.initiate({
-          idToken,
-          isMobileClient: false,
-        })
-      );
-
-      if (result.error || !result.data?.success) {
-        const errorData = result.error as AuthErrorPayload | undefined;
-        setApiErr(errorData?.data?.message || 'Gagal verifikasi Google.');
-        return;
-      }
-
-      completeAuth();
+      await store.dispatch(authApi.endpoints.logout.initiate());
     } catch {
-      setApiErr('Gagal verifikasi Google.');
+      // Tetap lanjutkan pembersihan token lokal agar sesi di client tidak menggantung
     } finally {
-      setIsPending(false);
+      clearAccessToken();
+      setIsLogoutPending(false);
     }
   };
 
@@ -126,5 +115,6 @@ export function useAuthSubmit({
     throttle,
     submitCredentials,
     submitGoogleToken,
+    logout,
   };
 }
