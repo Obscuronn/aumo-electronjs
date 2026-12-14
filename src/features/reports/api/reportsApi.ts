@@ -1,12 +1,12 @@
-import { baseApi } from "@/lib/apiClient";
+import { baseApi } from '@/lib/api/baseApi';
 
 export const addTagTypes = [
-  "Summary",
-  "FinancialStatements",
-  "GeneralLedgers",
-  "Journals",
-  "TrialBalances",
-  "Worksheet",
+  'Summary',
+  'FinancialStatements',
+  'GeneralLedgers',
+  'Journals',
+  'TrialBalances',
+  'Worksheet',
 ] as const;
 
 export const reportsApi = baseApi
@@ -17,26 +17,20 @@ export const reportsApi = baseApi
     endpoints: (build) => ({
       // GET /summary
       getSummary: build.query<GetSummaryApiResponse, GetSummaryApiArg>({
-        query: () => "/summary",
-        providesTags: ["Summary"],
+        query: () => '/summary',
+        providesTags: ['Summary'],
       }),
 
       // GET /reports/income-statement
-      getIncomeStatement: build.query<
-        GetIncomeStatementApiResponse,
-        GetIncomeStatementApiArg
-      >({
-        query: () => "/reports/income-statement",
-        providesTags: ["FinancialStatements"],
+      getIncomeStatement: build.query<GetIncomeStatementApiResponse, GetIncomeStatementApiArg>({
+        query: () => '/reports/income-statement',
+        providesTags: ['FinancialStatements'],
       }),
 
       // GET /reports/retained-earnings
-      getRetainedEarnings: build.query<
-        GetRetainedEarningsApiResponse,
-        GetRetainedEarningsApiArg
-      >({
-        query: () => "/reports/retained-earnings",
-        providesTags: ["FinancialStatements"],
+      getRetainedEarnings: build.query<GetRetainedEarningsApiResponse, GetRetainedEarningsApiArg>({
+        query: () => '/reports/retained-earnings',
+        providesTags: ['FinancialStatements'],
       }),
 
       // GET /reports/statement-of-cash-flow
@@ -44,8 +38,8 @@ export const reportsApi = baseApi
         GetStatementOfCashFlowApiResponse,
         GetStatementOfCashFlowApiArg
       >({
-        query: () => "/reports/statement-of-cash-flow",
-        providesTags: ["FinancialStatements"],
+        query: () => '/reports/statement-of-cash-flow',
+        providesTags: ['FinancialStatements'],
       }),
 
       // GET /reports/statement-of-financial-position
@@ -54,12 +48,12 @@ export const reportsApi = baseApi
         GetStatementOfFinancialPositionApiArg
       >({
         query: (queryArg) => ({
-          url: "/reports/statement-of-financial-position",
+          url: '/reports/statement-of-financial-position',
           params: {
             isPostClosing: queryArg?.isPostClosing,
           },
         }),
-        providesTags: ["FinancialStatements"],
+        providesTags: ['FinancialStatements'],
       }),
 
       // GET /reports/general-ledgers/permanent
@@ -67,8 +61,8 @@ export const reportsApi = baseApi
         GetGeneralLedgerPermanentApiResponse,
         GetGeneralLedgerPermanentApiArg
       >({
-        query: () => "/reports/general-ledgers/permanent",
-        providesTags: ["GeneralLedgers"],
+        query: () => '/reports/general-ledgers/permanent',
+        providesTags: ['GeneralLedgers'],
       }),
 
       // GET /reports/general-ledgers/temporary
@@ -76,8 +70,8 @@ export const reportsApi = baseApi
         GetGeneralLedgerTemporaryApiResponse,
         GetGeneralLedgerTemporaryApiArg
       >({
-        query: () => "/reports/general-ledgers/temporary",
-        providesTags: ["GeneralLedgers"],
+        query: () => '/reports/general-ledgers/temporary',
+        providesTags: ['GeneralLedgers'],
       }),
 
       // POST /reports/general-ledgers/refresh
@@ -86,19 +80,16 @@ export const reportsApi = baseApi
         RefreshGeneralLedgerApiArg
       >({
         query: () => ({
-          url: "/reports/general-ledgers/refresh",
-          method: "POST",
+          url: '/reports/general-ledgers/refresh',
+          method: 'POST',
         }),
-        invalidatesTags: ["GeneralLedgers"],
+        invalidatesTags: ['GeneralLedgers'],
       }),
 
       // GET /reports/journals/general
-      getJournalsGeneral: build.query<
-        GetJournalsGeneralApiResponse,
-        GetJournalsGeneralApiArg
-      >({
-        query: () => "/reports/journals/general",
-        providesTags: ["Journals"],
+      getJournalsGeneral: build.query<GetJournalsGeneralApiResponse, GetJournalsGeneralApiArg>({
+        query: () => '/reports/journals/general',
+        providesTags: ['Journals'],
       }),
 
       // DELETE /reports/journals/general/{id}
@@ -108,9 +99,9 @@ export const reportsApi = baseApi
       >({
         query: (queryArg) => ({
           url: `/reports/journals/general/${queryArg.id}`,
-          method: "DELETE",
+          method: 'DELETE',
         }),
-        invalidatesTags: ["Journals"],
+        invalidatesTags: ['Journals'],
       }),
 
       // GET /reports/journals/adjusting
@@ -118,8 +109,8 @@ export const reportsApi = baseApi
         GetJournalsAdjustingApiResponse,
         GetJournalsAdjustingApiArg
       >({
-        query: () => "/reports/journals/adjusting",
-        providesTags: ["Journals"],
+        query: () => '/reports/journals/adjusting',
+        providesTags: ['Journals'],
       }),
 
       // DELETE /reports/journals/adjusting/{id}
@@ -129,36 +120,30 @@ export const reportsApi = baseApi
       >({
         query: (queryArg) => ({
           url: `/reports/journals/adjusting/${queryArg.id}`,
-          method: "DELETE",
+          method: 'DELETE',
         }),
-        invalidatesTags: ["Journals"],
+        invalidatesTags: ['Journals'],
       }),
 
       // GET /reports/journals/closing
-      getJournalsClosing: build.query<
-        GetJournalsClosingApiResponse,
-        GetJournalsClosingApiArg
-      >({
-        query: () => "/reports/journals/closing",
-        providesTags: ["Journals"],
+      getJournalsClosing: build.query<GetJournalsClosingApiResponse, GetJournalsClosingApiArg>({
+        query: () => '/reports/journals/closing',
+        providesTags: ['Journals'],
       }),
 
       // GET /reports/trial-balances?type=unadjusted|adjusted|post-closing
-      getTrialBalance: build.query<
-        GetTrialBalanceApiResponse,
-        GetTrialBalanceApiArg
-      >({
+      getTrialBalance: build.query<GetTrialBalanceApiResponse, GetTrialBalanceApiArg>({
         query: (queryArg) => ({
-          url: "/reports/trial-balances",
-          params: { type: queryArg?.type ?? "unadjusted" },
+          url: '/reports/trial-balances',
+          params: { type: queryArg?.type ?? 'unadjusted' },
         }),
-        providesTags: ["TrialBalances"],
+        providesTags: ['TrialBalances'],
       }),
 
       // GET /reports/worksheet
       getWorksheet: build.query<GetWorksheetApiResponse, GetWorksheetApiArg>({
-        query: () => "/reports/worksheet",
-        providesTags: ["Worksheet"],
+        query: () => '/reports/worksheet',
+        providesTags: ['Worksheet'],
       }),
     }),
     overrideExisting: false,
@@ -250,12 +235,11 @@ export type GetJournalsClosingApiArg = void;
 
 export type GetTrialBalanceApiResponse = any;
 export type GetTrialBalanceApiArg = {
-  type?: "unadjusted" | "adjusted" | "post-closing";
+  type?: 'unadjusted' | 'adjusted' | 'post-closing';
 } | void;
 
 export type SummaryResponse = GetSummaryApiResponse;
-export type GeneralLedgerTemporaryResponse =
-  GetGeneralLedgerTemporaryApiResponse;
+export type GeneralLedgerTemporaryResponse = GetGeneralLedgerTemporaryApiResponse;
 
 export type GetWorksheetApiResponse = any;
 export type GetWorksheetApiArg = void;

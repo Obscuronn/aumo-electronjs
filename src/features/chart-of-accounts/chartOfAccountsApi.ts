@@ -1,4 +1,4 @@
-import { baseApi } from "@/lib/apiClient";
+import { baseApi } from '@/lib/api/baseApi';
 
 // --- Types Request & Response ---
 export type CreateAccountRequest = {
@@ -36,7 +36,7 @@ export const chartOfAccountsApi = baseApi.injectEndpoints({
     // GET /chart-of-accounts
     getChartOfAccounts: builder.query<any, GetChartOfAccountsArg | void>({
       query: (arg) => ({
-        url: "/chart-of-accounts",
+        url: '/chart-of-accounts',
         params: arg
           ? {
               search: arg.search,
@@ -44,36 +44,36 @@ export const chartOfAccountsApi = baseApi.injectEndpoints({
             }
           : undefined,
       }),
-      providesTags: ["ChartOfAccounts"],
+      providesTags: ['ChartOfAccounts'],
     }),
 
     // POST /chart-of-accounts
     createChartOfAccount: builder.mutation<any, CreateAccountRequest>({
       query: (body) => ({
-        url: "/chart-of-accounts",
-        method: "POST",
+        url: '/chart-of-accounts',
+        method: 'POST',
         body,
       }),
-      invalidatesTags: ["ChartOfAccounts"],
+      invalidatesTags: ['ChartOfAccounts'],
     }),
 
     // PUT /chart-of-accounts/{id}
     updateChartOfAccount: builder.mutation<any, PutChartOfAccountsByIdArg>({
       query: ({ id, updateAccountRequest }) => ({
         url: `/chart-of-accounts/${id}`,
-        method: "PUT",
+        method: 'PUT',
         body: updateAccountRequest,
       }),
-      invalidatesTags: ["ChartOfAccounts"],
+      invalidatesTags: ['ChartOfAccounts'],
     }),
 
     // DELETE /chart-of-accounts/{id}
     deleteChartOfAccount: builder.mutation<any, DeleteChartOfAccountsByIdArg>({
       query: ({ id }) => ({
         url: `/chart-of-accounts/${id}`,
-        method: "DELETE",
+        method: 'DELETE',
       }),
-      invalidatesTags: ["ChartOfAccounts"],
+      invalidatesTags: ['ChartOfAccounts'],
     }),
   }),
 });

@@ -1,4 +1,4 @@
-import { baseApi } from "@/lib/apiClient";
+import { baseApi } from '@/lib/api/baseApi';
 
 // --- DTO Types ---
 export interface UpdateProfileRequest {
@@ -24,64 +24,64 @@ export const settingsApi = baseApi.injectEndpoints({
     // PUT /settings/profile
     updateProfile: builder.mutation<unknown, UpdateProfileRequest>({
       query: (body) => ({
-        url: "/settings/profile",
-        method: "PUT",
+        url: '/settings/profile',
+        method: 'PUT',
         body,
       }),
-      invalidatesTags: ["Settings", "Auth"],
+      invalidatesTags: ['Settings', 'Auth'],
     }),
 
     // POST /settings/avatar
     uploadAvatar: builder.mutation<unknown, FormData>({
       query: (formData) => ({
-        url: "/settings/avatar",
-        method: "POST",
+        url: '/settings/avatar',
+        method: 'POST',
         body: formData,
       }),
-      invalidatesTags: ["Settings", "Auth"],
+      invalidatesTags: ['Settings', 'Auth'],
     }),
 
     // POST /settings/change-password
     changePassword: builder.mutation<unknown, ChangePasswordRequest>({
       query: (body) => ({
-        url: "/settings/change-password",
-        method: "POST",
+        url: '/settings/change-password',
+        method: 'POST',
         body,
       }),
-      invalidatesTags: ["Settings"],
+      invalidatesTags: ['Settings'],
     }),
 
     // DELETE /settings/delete-account
     deleteAccount: builder.mutation<unknown, void>({
       query: () => ({
-        url: "/settings/delete-account",
-        method: "DELETE",
+        url: '/settings/delete-account',
+        method: 'DELETE',
       }),
-      invalidatesTags: ["Settings", "Auth"],
+      invalidatesTags: ['Settings', 'Auth'],
     }),
 
     // GET /settings/guardian/dashboard
     getGuardianDashboard: builder.query<unknown, void>({
-      query: () => "/settings/guardian/dashboard",
-      providesTags: ["Settings"],
+      query: () => '/settings/guardian/dashboard',
+      providesTags: ['Settings'],
     }),
 
     // POST /settings/guardian/revoke-session/{sessionId}
     revokeSessionById: builder.mutation<unknown, RevokeSessionArg>({
       query: ({ sessionId }) => ({
         url: `/settings/guardian/revoke-session/${sessionId}`,
-        method: "POST",
+        method: 'POST',
       }),
-      invalidatesTags: ["Settings"],
+      invalidatesTags: ['Settings'],
     }),
 
     // POST /settings/guardian/revoke-all-sessions
     revokeAllSessions: builder.mutation<unknown, void>({
       query: () => ({
-        url: "/settings/guardian/revoke-all-sessions",
-        method: "POST",
+        url: '/settings/guardian/revoke-all-sessions',
+        method: 'POST',
       }),
-      invalidatesTags: ["Settings"],
+      invalidatesTags: ['Settings'],
     }),
   }),
   overrideExisting: false,

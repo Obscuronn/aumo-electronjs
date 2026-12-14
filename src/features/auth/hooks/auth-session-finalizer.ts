@@ -24,7 +24,7 @@ export function finalizeAuthentication({
   persistEmailPreference,
   onSuccessThrottle,
 }: FinalizeAuthenticationParams): string | null {
-  if (!setAccessToken(token)) {
+  if (!setAccessToken(token ?? undefined)) {
     return missingTokenMessage;
   }
 

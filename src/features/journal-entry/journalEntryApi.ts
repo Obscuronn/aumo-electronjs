@@ -1,4 +1,4 @@
-import { baseApi } from "@/lib/apiClient";
+import { baseApi } from '@/lib/api/baseApi';
 
 // --- Types Request & Response ---
 export interface JournalEntryLineDto {
@@ -48,39 +48,36 @@ export const journalEntryApi = baseApi.injectEndpoints({
       query: ({ id }) => ({
         url: `/journal-entry/${id}`,
       }),
-      providesTags: (result, error, { id }) => [{ type: "JournalEntry", id }],
+      providesTags: (result, error, { id }) => [{ type: 'JournalEntry', id }],
     }),
 
     // POST /journal-entry/create
     createJournalEntry: builder.mutation<any, CreateJournalEntryRequest>({
       query: (body) => ({
         url: `/journal-entry/create`,
-        method: "POST",
+        method: 'POST',
         body,
       }),
-      invalidatesTags: ["JournalEntry"],
+      invalidatesTags: ['JournalEntry'],
     }),
 
     // PUT /journal-entry/edit/{id}
     editJournalEntry: builder.mutation<any, EditJournalEntryArg>({
       query: ({ id, body }) => ({
         url: `/journal-entry/edit/${id}`,
-        method: "PUT",
+        method: 'PUT',
         body,
       }),
-      invalidatesTags: (result, error, { id }) => [
-        "JournalEntry",
-        { type: "JournalEntry", id },
-      ],
+      invalidatesTags: (result, error, { id }) => ['JournalEntry', { type: 'JournalEntry', id }],
     }),
 
     // DELETE /journal-entry/delete/{id}
     deleteJournalEntry: builder.mutation<any, number>({
       query: (id) => ({
         url: `/journal-entry/delete/${id}`,
-        method: "DELETE",
+        method: 'DELETE',
       }),
-      invalidatesTags: ["JournalEntry"],
+      invalidatesTags: ['JournalEntry'],
     }),
 
     // GET /journal-entry/search-descriptions
@@ -89,7 +86,7 @@ export const journalEntryApi = baseApi.injectEndpoints({
         url: `/journal-entry/search-descriptions`,
         params,
       }),
-      providesTags: ["JournalEntry"],
+      providesTags: ['JournalEntry'],
     }),
 
     // GET /journal-entry/next-transaction-number
@@ -98,7 +95,7 @@ export const journalEntryApi = baseApi.injectEndpoints({
         url: `/journal-entry/next-transaction-number`,
         params,
       }),
-      providesTags: ["JournalEntry"],
+      providesTags: ['JournalEntry'],
     }),
   }),
 });

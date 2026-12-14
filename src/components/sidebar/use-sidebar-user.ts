@@ -1,5 +1,5 @@
 import { useGetProfileQuery, useLogoutMutation } from '#/features/auth/authApi';
-import { baseApi } from '@/lib/apiClient';
+import { baseApi } from '#/lib/api/baseApi';
 import { store } from '@/lib/store';
 import * as React from 'react';
 

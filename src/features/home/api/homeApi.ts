@@ -1,4 +1,4 @@
-import { baseApi } from "@/lib/apiClient";
+import { baseApi } from '@/lib/api/baseApi';
 
 // --- Types Request & Response ---
 export interface KursParams {
@@ -40,7 +40,7 @@ export const homeApi = baseApi.injectEndpoints({
     // 1. GET /kurs
     getKurs: builder.query<KursResponse, KursParams | void>({
       query: (params) => ({
-        url: "/kurs", // Wajib diawali slash '/'
+        url: '/kurs', // Wajib diawali slash '/'
         params: params
           ? {
               baseCurrency: params.baseCurrency,
@@ -48,15 +48,15 @@ export const homeApi = baseApi.injectEndpoints({
             }
           : undefined,
       }),
-      providesTags: ["MarketData"],
+      providesTags: ['MarketData'],
     }),
 
     // 2. GET /home/market-indicators
     getMarketIndicators: builder.query<MarketIndicatorsResponse, void>({
       query: () => ({
-        url: "/home/market-indicators", // Wajib diawali slash '/'
+        url: '/home/market-indicators', // Wajib diawali slash '/'
       }),
-      providesTags: ["MarketData"],
+      providesTags: ['MarketData'],
     }),
   }),
 });

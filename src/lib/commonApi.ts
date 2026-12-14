@@ -1,5 +1,5 @@
 // src/lib/commonApi.ts
-import { baseApi } from "@/lib/apiClient";
+import { baseApi } from '@/lib/api/baseApi';
 
 // --- Types Request & Response ---
 export type HealthCheckResponse = {
@@ -36,56 +36,50 @@ export const commonApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // GET /
     getRoot: builder.query<unknown, void>({
-      query: () => "/",
-      providesTags: ["AumoBackend"],
+      query: () => '/',
+      providesTags: ['AumoBackend'],
     }),
 
     // HEAD /
     checkRootHead: builder.mutation<unknown, void>({
       query: () => ({
-        url: "/",
-        method: "HEAD",
+        url: '/',
+        method: 'HEAD',
       }),
-      invalidatesTags: ["AumoBackend"],
+      invalidatesTags: ['AumoBackend'],
     }),
 
     // GET /health
     getHealth: builder.query<HealthCheckResponse, void>({
-      query: () => "/health",
-      providesTags: ["Health"],
+      query: () => '/health',
+      providesTags: ['Health'],
     }),
 
     // GET /notifications
-    getNotifications: builder.query<
-      NotificationItem[],
-      GetNotificationsArg | void
-    >({
+    getNotifications: builder.query<NotificationItem[], GetNotificationsArg | void>({
       query: (arg) => ({
-        url: "/notifications",
+        url: '/notifications',
         params: arg?.limit ? { limit: arg.limit } : undefined,
       }),
-      providesTags: ["Notifications"],
+      providesTags: ['Notifications'],
     }),
 
     // PUT /notifications/{id}/read
-    markNotificationAsRead: builder.mutation<
-      CommonActionResponse,
-      MarkNotificationReadArg
-    >({
+    markNotificationAsRead: builder.mutation<CommonActionResponse, MarkNotificationReadArg>({
       query: ({ id }) => ({
         url: `/notifications/${id}/read`,
-        method: "PUT",
+        method: 'PUT',
       }),
-      invalidatesTags: ["Notifications"],
+      invalidatesTags: ['Notifications'],
     }),
 
     // PUT /notifications/read-all
     markAllNotificationsAsRead: builder.mutation<CommonActionResponse, void>({
       query: () => ({
-        url: "/notifications/read-all",
-        method: "PUT",
+        url: '/notifications/read-all',
+        method: 'PUT',
       }),
-      invalidatesTags: ["Notifications"],
+      invalidatesTags: ['Notifications'],
     }),
   }),
 });

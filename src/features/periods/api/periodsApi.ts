@@ -1,4 +1,4 @@
-import { baseApi } from "@/lib/apiClient";
+import { baseApi } from '@/lib/api/baseApi';
 
 export interface PeriodItem {
   id: number;
@@ -7,7 +7,7 @@ export interface PeriodItem {
   year: number;
   startDate: string;
   endDate: string;
-  status?: "Open" | "Closed" | string;
+  status?: 'Open' | 'Closed' | string;
   isClosed?: boolean;
   isSelected: boolean;
 }
@@ -35,7 +35,7 @@ export interface PeriodsOpenInfo {
 export interface CreatePeriodRequest {
   month: number;
   year: number;
-  setupMode: "LoadExisting" | "CreateNew";
+  setupMode: 'LoadExisting' | 'CreateNew';
   cashAccountId?: number | null;
   bankAccountId?: number | null;
   retainedEarningsAccountId?: number | null;
@@ -52,58 +52,52 @@ export interface CreatePeriodRequest {
 export const periodsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // GET /periods
-    getPeriods: builder.query<
-      PeriodItem[] | { items: PeriodItem[] } | GetPeriodsResponse,
-      void
-    >({
-      query: () => "/periods",
-      providesTags: ["Periods"],
+    getPeriods: builder.query<PeriodItem[] | { items: PeriodItem[] } | GetPeriodsResponse, void>({
+      query: () => '/periods',
+      providesTags: ['Periods'],
     }),
 
     // GET /periods/open-info
     getPeriodsOpenInfo: builder.query<PeriodsOpenInfo, void>({
-      query: () => "/periods/open-info",
-      providesTags: ["Periods"],
+      query: () => '/periods/open-info',
+      providesTags: ['Periods'],
     }),
 
     // POST /periods
-    createPeriod: builder.mutation<
-      void,
-      { createPeriodRequest: CreatePeriodRequest }
-    >({
+    createPeriod: builder.mutation<void, { createPeriodRequest: CreatePeriodRequest }>({
       query: ({ createPeriodRequest }) => ({
-        url: "/periods",
-        method: "POST",
+        url: '/periods',
+        method: 'POST',
         body: createPeriodRequest,
       }),
-      invalidatesTags: ["Periods"],
+      invalidatesTags: ['Periods'],
     }),
 
     // POST /periods/{id}/select
     selectPeriod: builder.mutation<void, { id: number }>({
       query: ({ id }) => ({
         url: `/periods/select/${id}`,
-        method: "POST",
+        method: 'POST',
       }),
-      invalidatesTags: ["Periods"],
+      invalidatesTags: ['Periods'],
     }),
 
     // POST /periods/clear-selection
     clearSelection: builder.mutation<void, void>({
       query: () => ({
-        url: "/periods/clear-selection",
-        method: "POST",
+        url: '/periods/clear-selection',
+        method: 'POST',
       }),
-      invalidatesTags: ["Periods"],
+      invalidatesTags: ['Periods'],
     }),
 
     // POST /periods/{id}/close
     closePeriod: builder.mutation<void, { id: number }>({
       query: ({ id }) => ({
         url: `/periods/close/${id}`,
-        method: "POST",
+        method: 'POST',
       }),
-      invalidatesTags: ["Periods"],
+      invalidatesTags: ['Periods'],
     }),
   }),
 });

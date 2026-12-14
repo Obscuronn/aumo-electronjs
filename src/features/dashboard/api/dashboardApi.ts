@@ -1,5 +1,5 @@
 // src/lib/store/(authenticated)/dashboard/dashboardApi.ts
-import { baseApi } from "@/lib/apiClient";
+import { baseApi } from '@/lib/api/baseApi';
 
 // --- Types ---
 export type GetDashboardApiArg = {
@@ -13,12 +13,12 @@ export const dashboardApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getDashboard: builder.query<GetDashboardApiResponse, GetDashboardApiArg>({
       query: (arg) => ({
-        url: "/dashboard", // Wajib diawali dengan '/'
+        url: '/dashboard', // Wajib diawali dengan '/'
         params: {
           period: arg?.period,
         },
       }),
-      providesTags: ["Dashboard"],
+      providesTags: ['Dashboard'],
     }),
   }),
 });
