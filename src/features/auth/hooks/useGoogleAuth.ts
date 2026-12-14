@@ -3,7 +3,7 @@
 import { store } from '@/lib/store';
 import { useState } from 'react';
 import { authApi } from '../authApi';
-import type { AuthErrorPayload, AuthMode } from '../types/auth-form.types';
+import type { AuthErrorPayload, AuthMode } from '../types/authForm.types';
 import { finalizeAuthentication } from './auth-session-finalizer';
 
 interface UseGoogleAuthParams {

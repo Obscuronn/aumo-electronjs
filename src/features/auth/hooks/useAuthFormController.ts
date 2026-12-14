@@ -5,7 +5,7 @@ import { loginSchema, registerSchema } from '@/lib/validations/auth';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
 import { SubmitHandler, useForm, UseFormReturn } from 'react-hook-form';
-import type { AuthMode } from '../types/auth-form.types';
+import type { AuthMode } from '../types/authForm.types';
 import type { AuthFormData, AuthPageProps } from '../types/types';
 import { useAuthProfileCheck } from './use-auth-profile-check';
 import { useAuthSubmit } from './use-auth-submit';

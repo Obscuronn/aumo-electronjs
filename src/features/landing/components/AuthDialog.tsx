@@ -1,7 +1,7 @@
 import { GOOGLE_CLIENT_ID } from '#/features/auth/auth.constants';
 import { AuthFormSkeleton } from '#/features/auth/components/AuthFormSkeleton';
-import LoginPage from '#/features/auth/login-page';
-import RegisterPage from '#/features/auth/register-page';
+import LoginPage from '#/features/auth/LoginPage';
+import RegisterPage from '#/features/auth/RegisterPage';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { Suspense } from 'react';

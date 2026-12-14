@@ -1,6 +1,6 @@
 import { RATE_LIMIT_LOCK_SECONDS } from '../auth.constants';
-import type { AuthErrorPayload, AuthMode } from '../types/auth-form.types';
-import { lockedMessage } from './use-login-throttle';
+import type { AuthErrorPayload, AuthMode } from '../types/authForm.types';
+import { lockedMessage } from './useLoginThrottle';
 
 interface ThrottleController {
   attemptsLeft: number;

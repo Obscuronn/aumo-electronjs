@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { store } from "@/lib/store";
-import { AlertTriangle, Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { store } from '@/lib/store';
+import { AlertTriangle, Loader2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import {
   reportsApi,
   type GetGeneralLedgerTemporaryApiResponse as GeneralLedgerTemporaryResponse,
-} from "../api/reportsApi";
-import { LedgerCard } from "./_components/ledger-card";
-import { NetIncomeCard } from "./_components/net-income-card";
-import { NoPeriodState } from "./_components/no-period-state";
-import { PageHeader } from "./_components/page-header";
+} from '../api/reportsApi';
+import { LedgerCard } from './_components/ledger-card';
+import { NetIncomeCard } from './_components/net-income-card';
+import { NoPeriodState } from './_components/no-period-state';
+import { PageHeader } from './_components/page-header';
 
 export default function GeneralLedgerTemporaryPage() {
   const [data, setData] = useState<GeneralLedgerTemporaryResponse | null>(null);
@@ -26,17 +26,13 @@ export default function GeneralLedgerTemporaryPage() {
       const result = await store.dispatch(
         reportsApi.endpoints.getGeneralLedgerTemporary.initiate(undefined, {
           forceRefetch: true,
-        }),
+        })
       );
       if (!isMounted) return;
       if (result.data) setData(result.data);
       else if (result.error) {
         const err = result.error as any;
-        setErrorMessage(
-          err?.data?.message ||
-            err?.message ||
-            "Failed to load temporary ledger.",
-        );
+        setErrorMessage(err?.data?.message || err?.message || 'Failed to load temporary ledger.');
       }
       setIsLoading(false);
     }
@@ -49,8 +45,7 @@ export default function GeneralLedgerTemporaryPage() {
   if (isLoading)
     return (
       <div className="py-16 text-center text-xs text-muted-foreground flex justify-center gap-2">
-        <Loader2 className="animate-spin" size={16} /> Loading Temporary
-        Ledger...
+        <Loader2 className="animate-spin" size={16} /> Loading Temporary Ledger...
       </div>
     );
   if (data?.hasPeriodSelected === false) return <NoPeriodState />;
@@ -62,9 +57,7 @@ export default function GeneralLedgerTemporaryPage() {
       {errorMessage && (
         <Alert variant="destructive">
           <AlertTriangle size={16} />
-          <AlertDescription className="text-xs">
-            {errorMessage}
-          </AlertDescription>
+          <AlertDescription className="text-xs">{errorMessage}</AlertDescription>
         </Alert>
       )}
       <PageHeader

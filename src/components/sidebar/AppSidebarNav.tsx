@@ -1,6 +1,5 @@
 'use client';
 
-import { Link, useLocation } from 'react-router';
 import {
   SidebarContent,
   SidebarGroup,
@@ -10,7 +9,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { SIDEBAR_NAV_ITEMS } from './sidebar-nav.config';
+import { Link, useLocation } from 'react-router';
+import { SIDEBAR_NAV_ITEMS } from './sidebarNav.config';
 
 const ICON_CLASS = 'h-4 w-4 shrink-0';
 

@@ -1,7 +1,7 @@
 import type { MutableRefObject } from 'react';
 import { useCallback, useState } from 'react';
-import { fetchLatestElectronReleaseForWeb } from '../electron/electron-release';
-import type { ModalCheckState, UpdateRunState } from './about-modal.types';
+import { fetchLatestElectronReleaseForWeb } from '../electron/ElectronRelease';
+import type { ModalCheckState, UpdateRunState } from './aboutModal.types';
 
 export function useReleaseUpdater(versionRef: MutableRefObject<string>) {
   const [checkState, setCheckState] = useState<ModalCheckState>({

@@ -1,6 +1,6 @@
 import { Button } from '@fluentui/react-components';
 import { Info, Settings } from 'lucide-react';
-import { useElectronTitlebar } from './use-electron-titlebar';
+import { useElectronTitlebar } from './useElectronTitlebar';
 
 type ElectronTitlebarState = ReturnType<typeof useElectronTitlebar>;
 

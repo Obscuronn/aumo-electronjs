@@ -1,12 +1,12 @@
 'use client';
 
-import { AppTopBar } from '#/components/topbar/app-topbar';
-import { AppFooter } from '@/components/app-footer';
+import { AppTopBar } from '#/components/topbar/AppTopbar';
+import { AppFooter } from '@/components/AppFooter';
 import { AppSidebar } from '@/components/sidebar/AppSidebar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { useSessionGuard } from '@/features/auth/hooks/use-session-guard';
-import { PeriodsLoadingOverlay } from '@/features/periods/components/periods-loading-overlay';
+import { useSessionGuard } from '@/features/auth/hooks/useSessionGuard';
+import { PeriodsLoadingOverlay } from '@/features/periods/components/PeriodsLoadingOverlay';
 import type { CSSProperties } from 'react';
 import { Outlet } from 'react-router';
 

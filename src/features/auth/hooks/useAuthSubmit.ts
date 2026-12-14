@@ -4,12 +4,12 @@ import { store } from '@/lib/store';
 import { useState } from 'react';
 import { ACCESS_TOKEN_KEY } from '../auth.constants';
 import { authApi } from '../authApi';
-import type { AuthMode } from '../types/auth-form.types';
+import type { AuthMode } from '../types/authForm.types';
 import type { AuthFormData } from '../types/types';
 import { resolveLoginErrorMessage } from './auth-error.utils';
 import { finalizeAuthentication } from './auth-session-finalizer';
 import { useGoogleAuth } from './use-google-auth';
-import { lockedMessage, useLoginThrottle } from './use-login-throttle';
+import { lockedMessage, useLoginThrottle } from './useLoginThrottle';
 
 interface UseAuthSubmitParams {
   mode: AuthMode;

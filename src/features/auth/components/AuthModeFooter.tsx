@@ -1,17 +1,14 @@
 'use client';
 
 import React from 'react';
-import type { AuthMode } from '../types/auth-form.types';
+import type { AuthMode } from '../types/authForm.types';
 
 interface AuthModeFooterProps {
   mode: AuthMode;
   onSwitchMode: (newMode: AuthMode) => void;
 }
 
-export function AuthModeFooter({
-  mode,
-  onSwitchMode,
-}: AuthModeFooterProps): React.JSX.Element {
+export function AuthModeFooter({ mode, onSwitchMode }: AuthModeFooterProps): React.JSX.Element {
   return (
     <div className="mt-5 text-center text-xs text-zinc-600">
       {mode === 'login' ? (

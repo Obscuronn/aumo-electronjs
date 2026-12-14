@@ -2,15 +2,14 @@ import { RefreshCw } from 'lucide-react';
 import { useEffect } from 'react';
 import { AboutModalHeader } from './AboutModalHeader';
 import { AboutReleaseStatusCard } from './AboutReleaseStatusCard';
-import type { ElectronAboutModalProps } from './about-modal.types';
-import { getIsElectronRuntime, useAppVersion } from './use-app-version';
-import { useReleaseUpdater } from './use-release-updater';
+import type { ElectronAboutModalProps } from './aboutModal.types';
+import { getIsElectronRuntime, useAppVersion } from './useAppVersion';
+import { useReleaseUpdater } from './useReleaseUpdater';
 
 export function AboutModal({ open, onClose }: ElectronAboutModalProps) {
   const isElectron = getIsElectronRuntime();
   const { version, versionRef } = useAppVersion(open, isElectron);
-  const { checkState, updateState, runCheck, handleElectronUpdate } =
-    useReleaseUpdater(versionRef);
+  const { checkState, updateState, runCheck, handleElectronUpdate } = useReleaseUpdater(versionRef);
 
   useEffect(() => {
     if (!open) return;

@@ -3,38 +3,38 @@ import { ElectronTitlebar } from '#/components/electron/electron-titlebar';
 import { createBrowserRouter, createHashRouter, Outlet, type RouteObject } from 'react-router';
 
 // Import komponen halaman & layout Anda
-import LandingPage from '#/features/landing/landing-page';
+import LandingPage from '#/features/landing/LandingPage';
 import AuthenticatedLayout from '@/components/authenticated-layout';
 
 // Import halaman Auth & Authenticated lainnya sesuai path proyek Anda
 import AuthPage from '@/features/auth/AuthForm';
-import LoginPage from '@/features/auth/login-page';
-import RegisterPage from '@/features/auth/register-page';
-import ChartOfAccountsPage from '@/features/chart-of-accounts/chart-of-accounts-page';
-import DashboardPage from '@/features/dashboard/dashboard-page';
-import HomePage from '@/features/home/home-page';
-import JournalEntryPage from '@/features/journal-entry/journal-entry-page';
-import PeriodsPage from '@/features/periods/periods-page';
-import SettingsPage from '@/features/settings/settings-page';
+import LoginPage from '@/features/auth/LoginPage';
+import RegisterPage from '@/features/auth/RegisterPage';
+import ChartOfAccountsPage from '@/features/chart-of-accounts/ChartOfAccountsPage';
+import DashboardPage from '@/features/dashboard/DashboardPage';
+import HomePage from '@/features/home/HomePage';
+import JournalEntryPage from '@/features/journal-entry/JournalEntryPage';
+import PeriodsPage from '@/features/periods/PeriodsPage';
+import SettingsPage from '@/features/settings/SettingsPage';
 
 // Import halaman Reports
-import IncomeStatementPage from '@/features/reports/financial-statements/income-statement-page';
-import RetainedEarningsPage from '@/features/reports/financial-statements/retained-earnings-page';
-import CashFlowPage from '@/features/reports/financial-statements/statement-of-cash-flow-page';
-import FinancialPositionPage from '@/features/reports/financial-statements/statement-of-financial-position-page';
-import ReportsIndex from '@/features/reports/reports-page/reports-page';
-import WorksheetPage from '@/features/reports/worksheet/worksheet-page';
+import IncomeStatementPage from '@/features/reports/financial-statements/IncomeStatementPage';
+import RetainedEarningsPage from '@/features/reports/financial-statements/RetainedEarningsPage';
+import CashFlowPage from '@/features/reports/financial-statements/StatementOfCashFlowPage';
+import FinancialPositionPage from '@/features/reports/financial-statements/StatementOfFinancialPositionPage';
+import ReportsIndex from '@/features/reports/reports-page/ReportsPage';
+import WorksheetPage from '@/features/reports/worksheet/WorksheetPage';
 
-import PermanentLedgerPage from '@/features/reports/general-ledgers/permanent-page';
-import TemporaryLedgerPage from '@/features/reports/general-ledgers/temporary-page';
+import PermanentLedgerPage from '@/features/reports/general-ledgers/PermanentPage';
+import TemporaryLedgerPage from '@/features/reports/general-ledgers/TemporaryPage';
 
-import AdjustingJournalPage from '@/features/reports/journals/adjusting-page';
-import ClosingJournalPage from '@/features/reports/journals/closing-page';
-import GeneralJournalPage from '@/features/reports/journals/general-page';
+import AdjustingJournalPage from '@/features/reports/journals/AdjustingPage';
+import ClosingJournalPage from '@/features/reports/journals/ClosingPage';
+import GeneralJournalPage from '@/features/reports/journals/GeneralPage';
 
-import AdjustedTrialBalancePage from '@/features/reports/trial-balances/adjusted-page';
-import PostClosingTrialBalancePage from '@/features/reports/trial-balances/post-closing-page';
-import UnadjustedTrialBalancePage from '@/features/reports/trial-balances/unadjusted-page';
+import AdjustedTrialBalancePage from '@/features/reports/trial-balances/AdjustedPage';
+import PostClosingTrialBalancePage from '@/features/reports/trial-balances/PostClosingPage';
+import UnadjustedTrialBalancePage from '@/features/reports/trial-balances/UnadjustedPage';
 
 function DesktopShellLayout() {
   const isElectron = typeof window !== 'undefined' && Boolean(window.electronWindow);

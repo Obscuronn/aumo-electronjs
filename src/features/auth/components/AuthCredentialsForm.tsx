@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import React from 'react';
 import { SubmitHandler, UseFormReturn } from 'react-hook-form';
-import type { AuthMode } from '../types/auth-form.types';
+import type { AuthMode } from '../types/authForm.types';
 import type { AuthFormData } from '../types/types';
 import { AuthLoginExtras } from './AuthLoginExtras';
 import { AuthPasswordField } from './AuthPasswordField';

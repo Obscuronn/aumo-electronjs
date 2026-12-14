@@ -1,4 +1,4 @@
-import type { GithubReleaseCheckResult } from '../electron/electron-app';
+import type { GithubReleaseCheckResult } from '../electron/electronApp';
 
 export type ElectronAboutModalProps = {
   open: boolean;

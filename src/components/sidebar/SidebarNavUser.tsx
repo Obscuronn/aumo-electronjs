@@ -1,7 +1,5 @@
 'use client';
 
-import { ChevronsUpDown, LogOut, Settings } from 'lucide-react';
-import { Link } from 'react-router';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,8 +13,10 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { ChevronsUpDown, LogOut, Settings } from 'lucide-react';
+import { Link } from 'react-router';
 import { SidebarUserAvatar } from './SidebarUserAvatar';
-import { useSidebarUser } from './use-sidebar-user';
+import { useSidebarUser } from './useSidebarUser';
 
 export function SidebarNavUser() {
   const { state } = useSidebar();

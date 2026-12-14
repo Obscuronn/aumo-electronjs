@@ -1,5 +1,5 @@
 import { AlertCircle, CheckCircle2, Download, Loader2, RefreshCw } from 'lucide-react';
-import type { GithubReleaseCheckResult } from '../electron/electron-app';
+import type { GithubReleaseCheckResult } from '../electron/electronApp';
 
 type AboutReleaseStatusCardProps = {
   isElectron: boolean;

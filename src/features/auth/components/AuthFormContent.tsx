@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useAuthFormController } from '../hooks/use-auth-form-controller';
+import { useAuthFormController } from '../hooks/useAuthFormController';
 import type { AuthPageProps } from '../types/types';
 import { AuthCredentialsForm } from './AuthCredentialsForm';
 import { AuthFormHeader } from './AuthFormHeader';

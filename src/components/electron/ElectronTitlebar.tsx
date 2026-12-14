@@ -22,14 +22,15 @@ import {
 } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { AboutModal } from '../about-modal/AboutModal';
-import { useElectronTitlebar } from './use-electron-titlebar';
+import { useElectronTitlebar } from './useElectronTitlebar';
 
 const dragRegionStyle = { WebkitAppRegion: 'drag' } as CSSProperties;
 const noDragRegionStyle = { WebkitAppRegion: 'no-drag' } as CSSProperties;
 
 export function ElectronTitlebar() {
+  const titlebar = useElectronTitlebar();
+  const isElectron: boolean = titlebar.isElectron;
   const {
-    isElectron,
     isMaximized,
     isAboutOpen,
     goBack,
@@ -40,7 +41,7 @@ export function ElectronTitlebar() {
     minimizeWindow,
     toggleMaximizeWindow,
     closeWindow,
-  } = useElectronTitlebar();
+  } = titlebar;
 
   if (!isElectron) return null;
 

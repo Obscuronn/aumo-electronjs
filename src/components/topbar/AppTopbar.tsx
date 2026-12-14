@@ -14,8 +14,8 @@ import { Search } from 'lucide-react';
 import * as React from 'react';
 import { useLocation } from 'react-router';
 import { useGetProfileQuery } from '../../features/auth/authApi';
-import { NotificationPopover } from './notification-popover';
-import { TopBarStatus } from './top-bar-status';
+import { NotificationPopover } from './NotificationPopover';
+import { TopBarStatus } from './TopBarStatus';
 
 export function AppTopBar() {
   const pathname = useLocation().pathname;

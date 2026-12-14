@@ -1,8 +1,8 @@
 'use client';
 
-import { User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import type { SidebarUserProfile } from './use-sidebar-user';
+import { User } from 'lucide-react';
+import type { SidebarUserProfile } from './useSidebarUser';
 
 type SidebarUserAvatarProps = {
   user?: SidebarUserProfile;

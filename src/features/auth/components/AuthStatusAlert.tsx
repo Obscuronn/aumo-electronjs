@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { lockedMessage } from '../hooks/use-login-throttle';
-import type { AuthMode } from '../types/auth-form.types';
+import { lockedMessage } from '../hooks/useLoginThrottle';
+import type { AuthMode } from '../types/authForm.types';
 
 interface AuthStatusAlertProps {
   mode: AuthMode;

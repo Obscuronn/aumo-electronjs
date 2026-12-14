@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import type { AuthMode } from '../types/auth-form.types';
+import type { AuthMode } from '../types/authForm.types';
 
 interface AuthFormHeaderProps {
   mode: AuthMode;

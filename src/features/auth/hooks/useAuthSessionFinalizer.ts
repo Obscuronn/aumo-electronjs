@@ -1,4 +1,4 @@
-import type { AuthMode } from '../types/auth-form.types';
+import type { AuthMode } from '../types/authForm.types';
 import { finishAuthentication, setAccessToken } from './auth-session.utils';
 
 interface FinalizeAuthenticationParams {
