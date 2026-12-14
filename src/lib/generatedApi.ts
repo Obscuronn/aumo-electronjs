@@ -1,11 +1,11 @@
-import { baseApi as api } from "./apiClient";
+import { baseApi as api } from './api/baseApi';
 const injectedRtkApi = api.injectEndpoints({
   endpoints: (build) => ({
     $get: build.query<$getApiResponse, $getApiArg>({
       query: () => ({ url: `/` }),
     }),
     head: build.mutation<HeadApiResponse, HeadApiArg>({
-      query: () => ({ url: `/`, method: "HEAD" }),
+      query: () => ({ url: `/`, method: 'HEAD' }),
     }),
     getApiV1HomeMarketIndicators: build.query<
       GetApiV1HomeMarketIndicatorsApiResponse,
@@ -13,13 +13,10 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({ url: `/api/v1/home/market-indicators` }),
     }),
-    postApiV1AuthLogin: build.mutation<
-      PostApiV1AuthLoginApiResponse,
-      PostApiV1AuthLoginApiArg
-    >({
+    postApiV1AuthLogin: build.mutation<PostApiV1AuthLoginApiResponse, PostApiV1AuthLoginApiArg>({
       query: (queryArg) => ({
         url: `/api/v1/auth/login`,
-        method: "POST",
+        method: 'POST',
         body: queryArg.loginRequest,
       }),
     }),
@@ -29,7 +26,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/auth/google-login`,
-        method: "POST",
+        method: 'POST',
         body: queryArg.googleLoginRequest,
       }),
     }),
@@ -56,17 +53,11 @@ const injectedRtkApi = api.injectEndpoints({
         },
       }),
     }),
-    getApiV1AuthMe: build.query<
-      GetApiV1AuthMeApiResponse,
-      GetApiV1AuthMeApiArg
-    >({
+    getApiV1AuthMe: build.query<GetApiV1AuthMeApiResponse, GetApiV1AuthMeApiArg>({
       query: () => ({ url: `/api/v1/auth/me` }),
     }),
-    postApiV1AuthLogout: build.mutation<
-      PostApiV1AuthLogoutApiResponse,
-      PostApiV1AuthLogoutApiArg
-    >({
-      query: () => ({ url: `/api/v1/auth/logout`, method: "POST" }),
+    postApiV1AuthLogout: build.mutation<PostApiV1AuthLogoutApiResponse, PostApiV1AuthLogoutApiArg>({
+      query: () => ({ url: `/api/v1/auth/logout`, method: 'POST' }),
     }),
     getApiV1ChartOfAccounts: build.query<
       GetApiV1ChartOfAccountsApiResponse,
@@ -86,7 +77,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/chart-of-accounts`,
-        method: "POST",
+        method: 'POST',
         body: queryArg.createAccountRequestDto,
       }),
     }),
@@ -96,7 +87,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/chart-of-accounts/${queryArg.id}`,
-        method: "PUT",
+        method: 'PUT',
         body: queryArg.updateAccountRequestDto,
       }),
     }),
@@ -106,13 +97,10 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/chart-of-accounts/${queryArg.id}`,
-        method: "DELETE",
+        method: 'DELETE',
       }),
     }),
-    getApiV1Dashboard: build.query<
-      GetApiV1DashboardApiResponse,
-      GetApiV1DashboardApiArg
-    >({
+    getApiV1Dashboard: build.query<GetApiV1DashboardApiResponse, GetApiV1DashboardApiArg>({
       query: (queryArg) => ({
         url: `/api/v1/dashboard`,
         params: {
@@ -123,10 +111,7 @@ const injectedRtkApi = api.injectEndpoints({
     getHealth: build.query<GetHealthApiResponse, GetHealthApiArg>({
       query: () => ({ url: `/health` }),
     }),
-    getApiV1Health: build.query<
-      GetApiV1HealthApiResponse,
-      GetApiV1HealthApiArg
-    >({
+    getApiV1Health: build.query<GetApiV1HealthApiResponse, GetApiV1HealthApiArg>({
       query: () => ({ url: `/api/v1/health` }),
     }),
     getApiV1JournalEntryById: build.query<
@@ -141,7 +126,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/journal-entry/create`,
-        method: "POST",
+        method: 'POST',
         body: queryArg.createJournalEntryRequest,
       }),
     }),
@@ -151,7 +136,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/journal-entry/${queryArg.id}/correcting-entry`,
-        method: "POST",
+        method: 'POST',
         body: queryArg.createCorrectingEntryRequest,
       }),
     }),
@@ -195,28 +180,22 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/notifications/${queryArg.id}/read`,
-        method: "PUT",
+        method: 'PUT',
       }),
     }),
     putApiV1NotificationsReadAll: build.mutation<
       PutApiV1NotificationsReadAllApiResponse,
       PutApiV1NotificationsReadAllApiArg
     >({
-      query: () => ({ url: `/api/v1/notifications/read-all`, method: "PUT" }),
+      query: () => ({ url: `/api/v1/notifications/read-all`, method: 'PUT' }),
     }),
-    getApiV1Periods: build.query<
-      GetApiV1PeriodsApiResponse,
-      GetApiV1PeriodsApiArg
-    >({
+    getApiV1Periods: build.query<GetApiV1PeriodsApiResponse, GetApiV1PeriodsApiArg>({
       query: () => ({ url: `/api/v1/periods` }),
     }),
-    postApiV1Periods: build.mutation<
-      PostApiV1PeriodsApiResponse,
-      PostApiV1PeriodsApiArg
-    >({
+    postApiV1Periods: build.mutation<PostApiV1PeriodsApiResponse, PostApiV1PeriodsApiArg>({
       query: (queryArg) => ({
         url: `/api/v1/periods`,
-        method: "POST",
+        method: 'POST',
         body: queryArg.createPeriodRequest,
       }),
     }),
@@ -232,14 +211,14 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/periods/select/${queryArg.id}`,
-        method: "POST",
+        method: 'POST',
       }),
     }),
     postApiV1PeriodsClearSelection: build.mutation<
       PostApiV1PeriodsClearSelectionApiResponse,
       PostApiV1PeriodsClearSelectionApiArg
     >({
-      query: () => ({ url: `/api/v1/periods/clear-selection`, method: "POST" }),
+      query: () => ({ url: `/api/v1/periods/clear-selection`, method: 'POST' }),
     }),
     postApiV1PeriodsCloseById: build.mutation<
       PostApiV1PeriodsCloseByIdApiResponse,
@@ -247,7 +226,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/periods/close/${queryArg.id}`,
-        method: "POST",
+        method: 'POST',
       }),
     }),
     putApiV1SettingsProfile: build.mutation<
@@ -256,7 +235,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/settings/profile`,
-        method: "PUT",
+        method: 'PUT',
         body: queryArg.updateProfileRequest,
       }),
     }),
@@ -266,7 +245,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/settings/avatar`,
-        method: "POST",
+        method: 'POST',
         body: queryArg.body,
       }),
     }),
@@ -284,7 +263,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/settings/change-password`,
-        method: "POST",
+        method: 'POST',
         body: queryArg.changePasswordRequest,
       }),
     }),
@@ -294,7 +273,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({
         url: `/api/v1/settings/delete-account`,
-        method: "DELETE",
+        method: 'DELETE',
       }),
     }),
     postApiV1SettingsRevokeSessionBySessionId: build.mutation<
@@ -303,7 +282,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/settings/revoke-session/${queryArg.sessionId}`,
-        method: "POST",
+        method: 'POST',
       }),
     }),
     postApiV1SettingsRevokeAllSessions: build.mutation<
@@ -312,7 +291,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({
         url: `/api/v1/settings/revoke-all-sessions`,
-        method: "POST",
+        method: 'POST',
       }),
     }),
     getApiV1ReportsIncomeStatement: build.query<
@@ -362,7 +341,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({
         url: `/api/v1/reports/general-ledgers/refresh`,
-        method: "POST",
+        method: 'POST',
       }),
     }),
     getApiV1ReportsJournalsGeneral: build.query<
@@ -389,7 +368,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: (queryArg) => ({
         url: `/api/v1/reports/journals/reversing`,
-        method: "POST",
+        method: 'POST',
         body: queryArg.createReversingRequest,
       }),
     }),
@@ -399,10 +378,7 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({ url: `/api/v1/reports/journals/closing` }),
     }),
-    getApiV1Summary: build.query<
-      GetApiV1SummaryApiResponse,
-      GetApiV1SummaryApiArg
-    >({
+    getApiV1Summary: build.query<GetApiV1SummaryApiResponse, GetApiV1SummaryApiArg>({
       query: () => ({ url: `/api/v1/Summary` }),
     }),
     getApiV1ReportsTrialBalances: build.query<
@@ -412,7 +388,7 @@ const injectedRtkApi = api.injectEndpoints({
       query: (queryArg) => ({
         url: `/api/v1/reports/trial-balances`,
         params: {
-          type: queryArg["type"],
+          type: queryArg['type'],
         },
       }),
     }),
