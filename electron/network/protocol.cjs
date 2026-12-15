@@ -1,8 +1,6 @@
-const { protocol } = require('electron');
+const { app, protocol } = require('electron');
 const path = require('path');
 const fs = require('fs');
-
-const DIST_DIR = path.resolve(__dirname, '../dist');
 
 /** @type {Record<string, string>} */
 const MIME_TYPES = {
@@ -22,6 +20,22 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
 };
+
+function resolveDistDir() {
+  const candidates = [
+    path.resolve(__dirname, '../dist'),
+    path.join(app.getAppPath(), 'dist'),
+    path.join(process.resourcesPath || '', 'dist'),
+  ];
+
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'index.html'))) {
+      return dir;
+    }
+  }
+
+  return candidates[0];
+}
 
 /** @param {number} status @param {string} body */
 function textResponse(status, body) {
@@ -48,6 +62,8 @@ function registerAppScheme() {
 
 /** @param {(level: 'warn' | 'error' | 'info', ...args: unknown[]) => void} log */
 function createAppRequestHandler(log) {
+  const distDir = resolveDistDir();
+
   /** @param {Request} request */
   return async function handleAppRequest(request) {
     try {
@@ -58,9 +74,9 @@ function createAppRequestHandler(log) {
         relativePath = 'index.html';
       }
 
-      const candidatePath = path.resolve(DIST_DIR, relativePath);
+      const candidatePath = path.resolve(distDir, relativePath);
       const isInsideDist =
-        candidatePath.startsWith(DIST_DIR + path.sep) || candidatePath === DIST_DIR;
+        candidatePath.startsWith(distDir + path.sep) || candidatePath === distDir;
 
       if (!isInsideDist) {
         log('warn', '[app://] 403 di luar dist:', request.url);
@@ -73,12 +89,15 @@ function createAppRequestHandler(log) {
       }
 
       if (!fs.existsSync(targetPath)) {
-        const hasFileExtension = Boolean(path.extname(relativePath));
-        if (hasFileExtension) {
-          log('warn', '[app://] 404 file tidak ada:', request.url, '->', targetPath);
+        const isEntryHtml = relativePath === 'index.html';
+        const hasAssetExtension = Boolean(path.extname(relativePath)) && !isEntryHtml;
+
+        if (hasAssetExtension) {
+          log('warn', '[app://] 404 aset tidak ada:', request.url, '->', targetPath);
           return textResponse(404, 'Not Found');
         }
-        targetPath = path.join(DIST_DIR, 'index.html');
+
+        targetPath = path.join(distDir, 'index.html');
       }
 
       if (!fs.existsSync(targetPath)) {
@@ -96,7 +115,10 @@ function createAppRequestHandler(log) {
       });
     } catch (err) {
       log('error', '[app://] handler gagal:', request.url, err instanceof Error ? err.stack : err);
-      return textResponse(500, `Internal error: ${err instanceof Error ? err.message : String(err)}`);
+      return textResponse(
+        500,
+        `Internal error: ${err instanceof Error ? err.message : String(err)}`
+      );
     }
   };
 }
@@ -109,19 +131,20 @@ function createAppRequestHandler(log) {
  */
 async function registerOn(target, label, handler, log) {
   try {
-    // Aman untuk versi Electron yang mengembalikan boolean maupun Promise<boolean>
     const alreadyHandled = await Promise.resolve(target.isProtocolHandled('app'));
     if (!alreadyHandled) {
       target.handle('app', handler);
     }
     log('info', `[app://] handler aktif di ${label}`);
   } catch (err) {
-    log('error', `[app://] gagal mendaftarkan handler di ${label}:`, err instanceof Error ? err.stack : err);
+    log(
+      'error',
+      `[app://] gagal mendaftarkan handler di ${label}:`,
+      err instanceof Error ? err.stack : err
+    );
   }
 }
 
-// WAJIB dipanggil (dan di-await) sebelum BrowserWindow dibuat.
-// Handler harus terdaftar di session partisi yang dipakai jendela, bukan hanya di session default.
 /** @param {import('electron').Session | undefined} targetSession */
 async function registerAppProtocolHandler(targetSession, log = console.error) {
   const handler = createAppRequestHandler(log);
