@@ -3,6 +3,7 @@ const { updateElectronApp } = require('update-electron-app');
 const config = require('./config.cjs');
 const { createLogger, escapeHtml } = require('./logger.cjs');
 const { registerAppScheme } = require('./protocol.cjs');
+const { registerAuthIpcHandlers } = require('./authipc.cjs');
 const { handleSquirrelEvent } = require('./squirrel/squirrel.cjs');
 const { registerErrorHandlers } = require('./errorHandlers.cjs');
 const { registerAppLifecycle } = require('./lifecycle.cjs');
@@ -29,6 +30,7 @@ if (!isSquirrelEvent) {
   }
 
   registerAppScheme();
+  registerAuthIpcHandlers({ userDataDir: config.USER_DATA_DIR, log });
   registerErrorHandlers({ partitionName: config.PARTITION_NAME, log });
   registerAppLifecycle({
     config,
