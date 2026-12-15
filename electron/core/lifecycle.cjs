@@ -1,12 +1,12 @@
 const { app, BrowserWindow, session } = require('electron');
-const { registerAppProtocolHandler } = require('./protocol.cjs');
+const { registerAppProtocolHandler } = require('../network/protocol.cjs');
 const {
   checkForUpdatesInBackground,
   registerUpdaterIpc,
   registerAppReleaseIpc,
-} = require('./updater.cjs');
-const { registerWindowIpcHandlers, createMainWindow } = require('./window.cjs');
-const { configureSessionHeaders } = require('./session.cjs');
+} = require('../updater/updater.cjs');
+const { registerWindowIpcHandlers, createMainWindow } = require('../window/window.cjs');
+const { configureSessionHeaders } = require('../network/session.cjs');
 
 /**
  * @param {{

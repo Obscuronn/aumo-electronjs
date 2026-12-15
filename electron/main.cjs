@@ -1,12 +1,12 @@
 const { app, ipcMain } = require('electron');
 const { updateElectronApp } = require('update-electron-app');
-const config = require('./config.cjs');
-const { createLogger, escapeHtml } = require('./logger.cjs');
-const { registerAppScheme } = require('./protocol.cjs');
-const { registerAuthIpcHandlers } = require('./authIpc.cjs');
+const config = require('./core/config.cjs');
+const { createLogger, escapeHtml } = require('./core/logger.cjs');
+const { registerAppScheme } = require('./network/protocol.cjs');
+const { registerAuthIpcHandlers } = require('./ipc/authIpc.cjs');
 const { handleSquirrelEvent } = require('./squirrel/squirrel.cjs');
-const { registerErrorHandlers } = require('./errorHandlers.cjs');
-const { registerAppLifecycle } = require('./lifecycle.cjs');
+const { registerErrorHandlers } = require('./core/errorHandlers.cjs');
+const { registerAppLifecycle } = require('./core/lifecycle.cjs');
 
 app.setPath('userData', config.USER_DATA_DIR);
 const { log, logFile: LOG_FILE } = createLogger(config.USER_DATA_DIR);

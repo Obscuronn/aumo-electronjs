@@ -8,7 +8,7 @@ const {
   downloadFile,
   launchInstallerAndRestart,
   registerAppReleaseIpc,
-} = require('./updater/index.cjs');
+} = require('./index.cjs');
 
 let isCheckingUpdate = false;
 
@@ -40,9 +40,10 @@ async function checkForUpdates(options = {}) {
       };
     }
 
-    const exeAsset = /** @type {{ name?: string | null, browser_download_url?: string } | undefined} */ (
-      pickInstallerAsset(latestElRelease.assets)
-    );
+    const exeAsset =
+      /** @type {{ name?: string | null, browser_download_url?: string } | undefined} */ (
+        pickInstallerAsset(latestElRelease.assets)
+      );
     if (!exeAsset?.browser_download_url) {
       throw new Error(`Installer (.exe) tidak ditemukan pada rilis ${latestTag}.`);
     }
