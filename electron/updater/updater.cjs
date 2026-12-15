@@ -1,14 +1,11 @@
-const { app, dialog, BrowserWindow, ipcMain } = require('electron');
-const fs = require('fs');
-const path = require('path');
+const { app, ipcMain } = require('electron');
 const {
   isNewerVersion,
   fetchLatestElRelease,
   pickInstallerAsset,
-  downloadFile,
-  launchInstallerAndRestart,
   registerAppReleaseIpc,
 } = require('./index.cjs');
+const { promptAndInstallUpdate } = require('./updaterPrompt.cjs');
 
 let isCheckingUpdate = false;
 
@@ -16,13 +13,8 @@ let isCheckingUpdate = false;
 async function checkForUpdates(options = {}) {
   const { manual = false, isDev = !app.isPackaged } = options;
 
-  if (!manual && isDev) {
-    return { status: 'skipped', message: 'Mode pengembangan.' };
-  }
-
-  if (isCheckingUpdate) {
-    return { status: 'busy', message: 'Pengecekan pembaruan sedang berjalan.' };
-  }
+  if (!manual && isDev) return { status: 'skipped', message: 'Mode pengembangan.' };
+  if (isCheckingUpdate) return { status: 'busy', message: 'Pengecekan pembaruan sedang berjalan.' };
 
   isCheckingUpdate = true;
 
@@ -48,53 +40,11 @@ async function checkForUpdates(options = {}) {
       throw new Error(`Installer (.exe) tidak ditemukan pada rilis ${latestTag}.`);
     }
 
-    const safeFileName = path.basename(exeAsset.name || 'Aumo-Finance-Setup.exe');
-    const tempInstallerPath = path.join(app.getPath('temp'), safeFileName);
-
-    await downloadFile(exeAsset.browser_download_url, tempInstallerPath);
-
-    const stat = fs.statSync(tempInstallerPath);
-    if (!stat.isFile() || stat.size <= 0) {
-      throw new Error('File installer yang diunduh kosong atau tidak valid.');
-    }
-
-    const parentWindow = BrowserWindow.getFocusedWindow();
-    /** @type {import('electron').MessageBoxOptions} */
-    const dialogOptions = {
-      type: 'info',
-      title: 'Pembaruan Tersedia',
-      message: `Aumo Finance versi ${latestTag} sudah siap dipasang.`,
-      detail: `Versi saat ini: v${currentVersion}.EL\nAplikasi akan menutup, memasang pembaruan, lalu membuka kembali secara otomatis.`,
-      buttons: ['Install, Lalu Restart Sekarang', 'Nanti Saja'],
-      defaultId: 0,
-      cancelId: 1,
-    };
-
-    const { response: buttonIndex } = parentWindow
-      ? await dialog.showMessageBox(parentWindow, dialogOptions)
-      : await dialog.showMessageBox(dialogOptions);
-
-    if (buttonIndex === 0) {
-      launchInstallerAndRestart(tempInstallerPath);
-      return {
-        status: 'installing',
-        version: latestTag,
-        message: `Memasang pembaruan ${latestTag}...`,
-      };
-    }
-
-    return {
-      status: 'postponed',
-      version: latestTag,
-      message: `Pembaruan ${latestTag} ditunda.`,
-    };
+    return await promptAndInstallUpdate(latestTag, currentVersion, exeAsset);
   } catch (err) {
     const errorMessage = err instanceof Error ? err.message : String(err);
     console.error('[Updater] Update check failed:', errorMessage);
-    return {
-      status: 'error',
-      message: errorMessage || 'Gagal memeriksa pembaruan.',
-    };
+    return { status: 'error', message: errorMessage || 'Gagal memeriksa pembaruan.' };
   } finally {
     isCheckingUpdate = false;
   }
@@ -106,14 +56,7 @@ function checkForUpdatesInBackground(options = {}) {
 
 function registerUpdaterIpc() {
   ipcMain.removeHandler('updater:check-manual');
-  ipcMain.handle('updater:check-manual', async () => {
-    return checkForUpdates({ manual: true });
-  });
+  ipcMain.handle('updater:check-manual', async () => checkForUpdates({ manual: true }));
 }
 
-module.exports = {
-  checkForUpdates,
-  checkForUpdatesInBackground,
-  registerUpdaterIpc,
-  registerAppReleaseIpc,
-};
+module.exports = { checkForUpdates, checkForUpdatesInBackground, registerUpdaterIpc, registerAppReleaseIpc };
