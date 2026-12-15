@@ -34,7 +34,7 @@ export function useGoogleAuth({ mode, onSuccess, redirectTo }: UseGoogleAuthPara
         return;
       }
 
-      const tokenError = finalizeAuthentication({
+      const tokenError = await finalizeAuthentication({
         token: result.data.token,
         mode,
         missingTokenMessage: 'Login Google gagal: token autentikasi tidak diterima dari server.',

@@ -2,8 +2,8 @@
 
 import { store } from '@/lib/store';
 import { useState } from 'react';
-import { ACCESS_TOKEN_KEY } from '../auth.constants';
 import { authApi } from '../authApi';
+import { clearAccessToken } from '../AuthStorage';
 import type { AuthMode } from '../types/authForm.types';
 import type { AuthFormData } from '../types/Types';
 import { resolveLoginErrorMessage } from './useAuthErrorUtils';
@@ -16,10 +16,6 @@ interface UseAuthSubmitParams {
   onSuccess?: () => void;
   redirectTo?: string | null;
   persistEmailPreference: (email: string, keepMe?: boolean) => void;
-}
-
-function clearAccessToken(): void {
-  localStorage.removeItem(ACCESS_TOKEN_KEY);
 }
 
 export function useAuthSubmit({
@@ -72,7 +68,7 @@ export function useAuthSubmit({
         return;
       }
 
-      const tokenError = finalizeAuthentication({
+      const tokenError = await finalizeAuthentication({
         token: result.data.token,
         mode,
         email: values.email,
@@ -103,7 +99,7 @@ export function useAuthSubmit({
     } catch {
       // Tetap lanjutkan pembersihan token lokal agar sesi di client tidak menggantung
     } finally {
-      clearAccessToken();
+      await clearAccessToken();
       setIsLogoutPending(false);
     }
   };

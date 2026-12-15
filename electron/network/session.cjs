@@ -12,7 +12,8 @@ function configureSessionHeaders(customSession, { apiOrigin, appOrigin }) {
   }
 
   const expectedApiOrigin = new URL(apiOrigin).origin;
-  const normalizedAppOrigin = appOrigin ? new URL(appOrigin).origin : null;
+  const appUrl = appOrigin ? new URL(appOrigin) : null;
+  const normalizedAppOrigin = appUrl ? `${appUrl.protocol}//${appUrl.host}` : null;
 
   customSession.webRequest.onHeadersReceived((details, callback) => {
     const responseHeaders = { ...details.responseHeaders };
