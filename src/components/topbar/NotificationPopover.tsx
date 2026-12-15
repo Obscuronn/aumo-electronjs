@@ -1,15 +1,15 @@
 'use client';
 
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { AlertTriangle, Bell, Info, Loader2 } from 'lucide-react';
 import {
   NotificationItem,
   useGetNotificationsQuery,
   useMarkAllNotificationsAsReadMutation,
   useMarkNotificationAsReadMutation,
-} from '@/lib/commonApi';
+} from '#/lib/api/commonApi';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { AlertTriangle, Bell, Info, Loader2 } from 'lucide-react';
 
 interface NotificationPopoverProps {
   isAuthenticated: boolean;

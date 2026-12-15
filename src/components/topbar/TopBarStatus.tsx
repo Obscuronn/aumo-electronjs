@@ -1,11 +1,11 @@
 'use client';
 
+import { useGetHealthQuery } from '#/lib/api/commonApi';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Database, RefreshCw } from 'lucide-react';
 import { PeriodItem, useGetPeriodsQuery } from '@/features/periods/api/periodsApi';
-import { useGetHealthQuery } from '@/lib/commonApi';
+import { Database, RefreshCw } from 'lucide-react';
 
 interface TopBarStatusProps {
   isAuthenticated: boolean;

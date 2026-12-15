@@ -1,4 +1,4 @@
-import { baseApi as api } from './api/baseApi';
+import { baseApi as api } from './baseApi';
 const injectedRtkApi = api.injectEndpoints({
   endpoints: (build) => ({
     $get: build.query<$getApiResponse, $getApiArg>({

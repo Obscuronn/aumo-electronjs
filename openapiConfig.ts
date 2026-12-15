@@ -4,7 +4,7 @@ const config: ConfigFile = {
   schemaFile: 'https://aumo.onrender.com/openapi/v1.json',
   apiFile: './src/lib/api/baseApi.ts',
   apiImport: 'baseApi',
-  outputFile: './src/lib/generatedApi.ts',
+  outputFile: './src/lib/api/generatedApi.ts',
   exportName: 'generatedApi',
   hooks: true,
 };

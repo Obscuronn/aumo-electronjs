@@ -6,7 +6,7 @@ import {
   getAccessToken,
   handleUnauthorizedError,
   isAuthExemptEndpoint,
-} from '../apiClient';
+} from './index';
 
 const rawBaseQuery = fetchBaseQuery({
   prepareHeaders: async (headers, { arg, endpoint }) => {
