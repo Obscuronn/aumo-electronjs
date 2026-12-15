@@ -14,14 +14,30 @@ import { Search } from 'lucide-react';
 import * as React from 'react';
 import { useLocation } from 'react-router';
 import { useGetProfileQuery } from '../../features/auth/authApi';
+import { getAccessToken } from '../../features/auth/AuthStorage';
 import { NotificationPopover } from './NotificationPopover';
 import { TopBarStatus } from './TopBarStatus';
 
 export function AppTopBar() {
   const pathname = useLocation().pathname;
+  const [hasToken, setHasToken] = React.useState(false);
 
-  const { data: profileResponse, isLoading: isProfileLoading } = useGetProfileQuery();
-  const isAuthenticated = !isProfileLoading && !!profileResponse?.data;
+  React.useEffect(() => {
+    let isMounted = true;
+
+    void getAccessToken().then((token) => {
+      if (isMounted) setHasToken(Boolean(token));
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const { data: profileResponse, isLoading: isProfileLoading } = useGetProfileQuery(undefined, {
+    skip: !hasToken,
+  });
+  const isAuthenticated = hasToken && !isProfileLoading && !!profileResponse?.data;
 
   const pathSegments = pathname.split('/').filter(Boolean);
 

@@ -13,7 +13,7 @@ interface FinalizeAuthenticationParams {
   onSuccessThrottle?: () => void;
 }
 
-export function finalizeAuthentication({
+export async function finalizeAuthentication({
   token,
   mode,
   email,
@@ -23,8 +23,8 @@ export function finalizeAuthentication({
   redirectTo,
   persistEmailPreference,
   onSuccessThrottle,
-}: FinalizeAuthenticationParams): string | null {
-  if (!setAccessToken(token ?? undefined)) {
+}: FinalizeAuthenticationParams): Promise<string | null> {
+  if (!(await setAccessToken(token ?? undefined))) {
     return missingTokenMessage;
   }
 

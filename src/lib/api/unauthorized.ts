@@ -1,4 +1,4 @@
-import { clearAccessToken } from './token';
+import { clearAccessToken } from '#/features/auth/AuthStorage';
 import { isDesktopProtocol } from './url';
 
 let isRedirecting = false;
@@ -13,7 +13,7 @@ function resetRedirectGuard(): void {
 }
 
 export function handleUnauthorizedError(): void {
-  clearAccessToken();
+  void clearAccessToken();
   if (typeof window === 'undefined' || isRedirecting) return;
 
   const desktopMode = isDesktopProtocol();

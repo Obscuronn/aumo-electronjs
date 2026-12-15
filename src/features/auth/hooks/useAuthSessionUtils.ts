@@ -1,13 +1,8 @@
-import { ACCESS_TOKEN_KEY, DEFAULT_REDIRECT_PATH } from '../auth.constants';
+import { setAccessToken as persistAccessToken } from '../AuthStorage';
+import { DEFAULT_REDIRECT_PATH } from '../auth.constants';
 
-interface DesktopAuthBridge {
-  setToken?: (token: string) => Promise<void> | void;
-}
-
-function getDesktopAuth(): DesktopAuthBridge | undefined {
-  if (typeof window === 'undefined') return undefined;
-  const win = window as unknown as { desktopAuth?: DesktopAuthBridge };
-  return win.desktopAuth;
+export async function setAccessToken(token?: string): Promise<boolean> {
+  return persistAccessToken(token);
 }
 
 export function normalizeRedirectTarget(redirectTo?: string | null): string {
@@ -23,26 +18,6 @@ export function normalizeRedirectTarget(redirectTo?: string | null): string {
   }
 
   return `/${raw}`;
-}
-
-export function setAccessToken(token?: string): boolean {
-  const normalizedToken = token?.trim();
-  if (!normalizedToken) {
-    return false;
-  }
-
-  try {
-    localStorage.setItem(ACCESS_TOKEN_KEY, normalizedToken);
-  } catch {
-    // Abaikan jika storage terbatas
-  }
-
-  const desktopAuth = getDesktopAuth();
-  if (desktopAuth?.setToken) {
-    void desktopAuth.setToken(normalizedToken);
-  }
-
-  return true;
 }
 
 export function finishAuthentication(onSuccess?: () => void, redirectTo?: string | null): void {

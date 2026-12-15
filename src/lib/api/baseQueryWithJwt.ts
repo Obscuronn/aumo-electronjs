@@ -1,16 +1,7 @@
-import type {
-  BaseQueryFn,
-  FetchArgs,
-  FetchBaseQueryError,
-} from '@reduxjs/toolkit/query';
+import { clearAccessToken, getAccessToken } from '#/features/auth/AuthStorage';
+import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import {
-  buildApiV1BaseUrl,
-  clearAccessToken,
-  getAccessToken,
-  handleUnauthorizedError,
-  isAuthExemptEndpoint,
-} from './index';
+import { buildApiV1BaseUrl, handleUnauthorizedError, isAuthExemptEndpoint } from './index';
 
 function normalizeUrlPath(url: string): string {
   try {
@@ -83,25 +74,12 @@ export const baseQueryWithJwt: BaseQueryFn<
   const result = await rawBaseQuery(resolvedArgs, api, extraOptions);
 
   if (result.error) {
-    console.warn(
-      `⚠ [RTK Query ${result.error.status}]: ${method} ${requestUrl}`,
-      result.error
-    );
+    console.warn(`⚠ [RTK Query ${result.error.status}]: ${method} ${requestUrl}`, result.error);
   }
 
-  const isExempt = isAuthExemptEndpoint(requestUrl, method);
-  const isMeCheck = requestUrl === '/auth/me' || requestUrl.endsWith('/auth/me');
-
-  if (result.error?.status === 401 && !isExempt) {
-    // Jika /auth/me gagal 401 saat awal masuk/redirect, jangan langsung memicu logout loop
-    // bila memang belum ada token valid atau sedang dalam proses transisi login.
-    const currentToken = sanitizeToken(await getAccessToken());
-    if (currentToken && !isMeCheck) {
-      await clearAccessToken();
-      handleUnauthorizedError();
-    } else if (!currentToken && !isMeCheck) {
-      handleUnauthorizedError();
-    }
+  if (result.error?.status === 401 && !isAuthExemptEndpoint(requestUrl, method)) {
+    await clearAccessToken();
+    handleUnauthorizedError();
   }
 
   return result;

@@ -1,13 +1,18 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { authApi } from '../auth/authApi';
+import { getAccessToken } from '../auth/AuthStorage';
 import { AuthDialog } from './components/AuthDialog';
 import { LandingLeft } from './components/LandingLeft';
 import { LandingRight } from './components/LandingRight';
 
 export default function LandingPage(): React.JSX.Element {
   const navigate = useNavigate();
-  const { data: profile, isLoading: checkingAuth } = authApi.useGetProfileQuery();
+  const hasToken = Boolean(getAccessToken());
+
+  const { data: profile, isLoading: checkingAuth } = authApi.useGetProfileQuery(undefined, {
+    skip: !hasToken,
+  });
   const isAuthenticated = Boolean(profile);
 
   const [open, setOpen] = useState(false);
@@ -32,7 +37,7 @@ export default function LandingPage(): React.JSX.Element {
     <div className="grid min-h-screen w-full bg-black text-white lg:grid-cols-[1.15fr_1fr]">
       <LandingLeft />
       <LandingRight
-        checkingAuth={checkingAuth}
+        checkingAuth={hasToken ? checkingAuth : false}
         onLogin={() => handleOpenModal('login')}
         onRegister={() => handleOpenModal('register')}
       />
