@@ -24,6 +24,7 @@ jobs:
           while IFS= read -r -d '' file; do
             # Lewati file build, dependency, migrasi, lockfile, dan file generated
             case "$file" in
+              ./src/lib/generatedApi.ts|src/lib/generatedApi.ts|*/src/lib/generatedApi.ts|\
               ./src/components/ui/*|src/components/ui/*|*/src/components/ui/*|\
               ./frontend/src/lib/generatedApi.ts|frontend/src/lib/generatedApi.ts|*/frontend/src/lib/generatedApi.ts|\
               */Migrations/*|Migrations/*|\
@@ -31,7 +32,8 @@ jobs:
               node_modules/*|*/node_modules/*|\
               dist/*|*/dist/*|\
               build/*|*/build/*|\
-              .git/*|\
+              ./.git/*|.git/*|*/.git/*|\
+              ./.github/*|.github/*|*/.github/*|\
               *.md|\
               *.designer.cs|*.g.cs|*.g.i.cs|\
               package-lock.json|*/package-lock.json|\
