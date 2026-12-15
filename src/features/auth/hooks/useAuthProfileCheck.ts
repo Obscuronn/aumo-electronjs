@@ -1,5 +1,6 @@
 'use client';
 
+import { useAppRouter } from '@/lib/routerCompat';
 import { store } from '@/lib/store';
 import { useEffect, useRef, useState } from 'react';
 import { DEFAULT_REDIRECT_PATH } from '../auth.constants';
@@ -13,6 +14,7 @@ interface UseAuthProfileCheckParams {
 export function useAuthProfileCheck({ onSuccess, redirectTo }: UseAuthProfileCheckParams): {
   isCheckingProfile: boolean;
 } {
+  const router = useAppRouter();
   const [isCheckingProfile, setIsCheckingProfile] = useState(false);
 
   const onSuccessRef = useRef(onSuccess);
@@ -37,7 +39,7 @@ export function useAuthProfileCheck({ onSuccess, redirectTo }: UseAuthProfileChe
             onSuccessRef.current();
           } else {
             const target = redirectToRef.current || DEFAULT_REDIRECT_PATH;
-            window.location.replace(target);
+            router.replace(target);
           }
         }
       } catch {
@@ -47,12 +49,12 @@ export function useAuthProfileCheck({ onSuccess, redirectTo }: UseAuthProfileChe
       }
     }
 
-    checkAuthProfile();
+    void checkAuthProfile();
 
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [router]);
 
   return { isCheckingProfile };
 }

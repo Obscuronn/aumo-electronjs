@@ -82,7 +82,7 @@ export function NotificationPopover({ isAuthenticated }: NotificationPopoverProp
           )}
         </div>
 
-        <div className="max-h-[300px] overflow-y-auto divide-y">
+        <div className="max-h-75 overflow-y-auto divide-y">
           {isNotificationsLoading ? (
             <div className="p-4 text-center text-xs text-muted-foreground flex items-center justify-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" /> Memuat notifikasi...
@@ -110,7 +110,7 @@ export function NotificationPopover({ isAuthenticated }: NotificationPopoverProp
                 <div className="flex-1 space-y-1">
                   <div className="flex items-center justify-between">
                     <p className="font-semibold text-foreground text-sm">{item.title}</p>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-label-small text-muted-foreground">
                       {item.createdAt
                         ? new Date(item.createdAt).toLocaleTimeString([], {
                             hour: '2-digit',

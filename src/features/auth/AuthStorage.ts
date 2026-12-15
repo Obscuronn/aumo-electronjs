@@ -9,32 +9,42 @@ export interface ElectronAuthAPI {
 declare global {
   interface Window {
     electronAuth?: ElectronAuthAPI;
+    desktopAuth?: ElectronAuthAPI;
   }
 }
 
 function getElectronAuth(): ElectronAuthAPI | null {
   if (typeof window === 'undefined') return null;
-  const auth = window.electronAuth;
-  if (
-    !auth ||
-    typeof auth.getToken !== 'function' ||
-    typeof auth.setToken !== 'function' ||
-    typeof auth.clearToken !== 'function'
-  ) {
-    return null;
-  }
-  return auth;
+
+  // Mendukung window.electronAuth maupun window.desktopAuth agar aman jika preload memakai salah satunya
+  const candidates = [window.electronAuth, window.desktopAuth];
+  const auth = candidates.find(
+    (item): item is ElectronAuthAPI =>
+      Boolean(item) &&
+      typeof item?.getToken === 'function' &&
+      typeof item?.setToken === 'function' &&
+      typeof item?.clearToken === 'function'
+  );
+
+  return auth ?? null;
 }
 
 export function isElectronAuthAvailable(): boolean {
   return getElectronAuth() !== null;
 }
 
+function normalizeToken(token: string | null | undefined): string | null {
+  if (typeof token !== 'string') return null;
+  const trimmed = token.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
 export async function getAccessToken(): Promise<string | null> {
   const electronAuth = getElectronAuth();
   if (electronAuth) {
     try {
-      return await electronAuth.getToken();
+      const token = await electronAuth.getToken();
+      return normalizeToken(token);
     } catch {
       return null;
     }
@@ -42,24 +52,34 @@ export async function getAccessToken(): Promise<string | null> {
 
   if (typeof window === 'undefined') return null;
   try {
-    return window.localStorage.getItem(AUTH_TOKEN_KEY);
+    return normalizeToken(window.localStorage.getItem(AUTH_TOKEN_KEY));
   } catch {
     return null;
   }
 }
 
-export async function setAccessToken(token: string): Promise<void> {
-  const electronAuth = getElectronAuth();
-  if (electronAuth) {
-    await electronAuth.setToken(token);
-    return;
+export async function setAccessToken(token: string | null | undefined): Promise<boolean> {
+  const normalized = normalizeToken(token);
+  if (!normalized) {
+    return false;
   }
 
-  if (typeof window === 'undefined') return;
+  const electronAuth = getElectronAuth();
+  if (electronAuth) {
+    try {
+      await electronAuth.setToken(normalized);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  if (typeof window === 'undefined') return false;
   try {
-    window.localStorage.setItem(AUTH_TOKEN_KEY, token);
+    window.localStorage.setItem(AUTH_TOKEN_KEY, normalized);
+    return true;
   } catch {
-    // Abaikan jika storage tidak tersedia
+    return false;
   }
 }
 
@@ -71,7 +91,6 @@ export async function clearAccessToken(): Promise<void> {
     } catch {
       // Abaikan jika gagal menghapus token di main process
     }
-    return;
   }
 
   if (typeof window === 'undefined') return;
