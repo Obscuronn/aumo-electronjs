@@ -1,11 +1,9 @@
 const { app, BrowserWindow, session } = require('electron');
 const { registerAppProtocolHandler } = require('../network/appProtocol.cjs');
-const {
-  checkForUpdatesInBackground,
-  registerUpdaterIpc,
-  registerAppReleaseIpc,
-} = require('../updater/updater.cjs');
-const { registerWindowIpcHandlers, createMainWindow } = require('../window/mainWindow.cjs');
+const { registerUpdaterIpc, registerAppReleaseIpc } = require('../updater/updater.cjs');
+const { scheduleBackgroundUpdates } = require('../updater/updateScheduler.cjs');
+const { registerWindowIpcHandlers } = require('../window/mainWindow.cjs');
+const { createMainWindowFactory } = require('../window/windowFactory.cjs');
 const { configureSessionHeaders } = require('../network/session.cjs');
 
 /**
@@ -26,34 +24,8 @@ const { configureSessionHeaders } = require('../network/session.cjs');
  * }} deps
  */
 function registerAppLifecycle({ config, log, escapeHtml, logFile }) {
-  const {
-    PARTITION_NAME,
-    APP_URL,
-    DEV_URL,
-    API_ORIGIN,
-    APP_ORIGIN,
-    PRELOAD_PATH,
-    isDev,
-    AUTO_DEVTOOLS,
-  } = config;
-
-  function openMainWindow() {
-    return createMainWindow({
-      partitionName: PARTITION_NAME,
-      preloadPath: PRELOAD_PATH,
-      isDev,
-      devUrl: DEV_URL,
-      appUrl: APP_URL,
-      autoDevTools: AUTO_DEVTOOLS,
-      log: (...args) => {
-        if (typeof args[0] === 'string' && typeof args[1] === 'string') {
-          log(args[0], args[1], args[2]);
-        }
-      },
-      escapeHtml,
-      logFile,
-    });
-  }
+  const { PARTITION_NAME, API_ORIGIN, APP_ORIGIN, isDev } = config;
+  const openMainWindow = createMainWindowFactory({ config, log, escapeHtml, logFile });
 
   app.whenReady().then(async () => {
     log(
@@ -74,18 +46,9 @@ function registerAppLifecycle({ config, log, escapeHtml, logFile }) {
       apiOrigin: API_ORIGIN,
       appOrigin: APP_ORIGIN,
     });
+
     openMainWindow();
-
-    setTimeout(() => {
-      checkForUpdatesInBackground({ isDev });
-    }, 5000);
-
-    setInterval(
-      () => {
-        checkForUpdatesInBackground({ isDev });
-      },
-      4 * 60 * 60 * 1000
-    );
+    scheduleBackgroundUpdates({ isDev });
 
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) openMainWindow();
