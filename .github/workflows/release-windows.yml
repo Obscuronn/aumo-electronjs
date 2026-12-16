@@ -69,13 +69,13 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 12.21.0
+          version: 12.28.0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 26
-          cache: "pnpm"
+          cache: 'pnpm'
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
@@ -104,9 +104,10 @@ jobs:
           VITE_APP_VERSION: ${{ steps.version.outputs.release_tag }}
           VITE_VERSION_CODE: ${{ steps.version.outputs.version_code }}
 
-      - name: Package Windows App
-        run: pnpm make
+      - name: Package Windows App (NSIS & Inno Setup)
+        run: pnpm dist:win
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VITE_BACKEND_URL: ${{ secrets.VITE_BACKEND_URL }}
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
           VITE_APP_VERSION: ${{ steps.version.outputs.release_tag }}
@@ -116,33 +117,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          SQUIRREL_DIR="out/make/squirrel.windows/x64"
+          RELEASE_DIR="release"
 
-          if [ ! -d "$SQUIRREL_DIR" ]; then
-            echo "ERROR: Direktori $SQUIRREL_DIR tidak ditemukan."
+          if [ ! -d "$RELEASE_DIR" ]; then
+            echo "ERROR: Direktori $RELEASE_DIR tidak ditemukan."
             exit 1
           fi
 
-          if [ ! -f "$SQUIRREL_DIR/RELEASES" ]; then
-            echo "ERROR: File RELEASES tidak ditemukan di $SQUIRREL_DIR."
-            exit 1
-          fi
-
-          EXE_COUNT=$(find "$SQUIRREL_DIR" -maxdepth 1 -name "*.exe" | wc -l | tr -d ' ')
-          NUPKG_COUNT=$(find "$SQUIRREL_DIR" -maxdepth 1 -name "*.nupkg" | wc -l | tr -d ' ')
-
+          EXE_COUNT=$(find "$RELEASE_DIR" -maxdepth 1 -name "*.exe" | wc -l | tr -d ' ')
           if [ "$EXE_COUNT" -lt 1 ]; then
-            echo "ERROR: Tidak ada file installer .exe di $SQUIRREL_DIR."
+            echo "ERROR: Tidak ada file installer .exe di $RELEASE_DIR."
             exit 1
           fi
 
-          if [ "$NUPKG_COUNT" -lt 1 ]; then
-            echo "ERROR: Tidak ada file paket .nupkg di $SQUIRREL_DIR."
-            exit 1
+          if [ ! -f "$RELEASE_DIR/latest.yml" ]; then
+            echo "WARNING: latest.yml tidak ditemukan di $RELEASE_DIR (periksa konfigurasi publish/target electron-builder)."
           fi
 
-          echo "Verifikasi berhasil: RELEASES ada, .exe ($EXE_COUNT file), .nupkg ($NUPKG_COUNT file)."
-          ls -lh "$SQUIRREL_DIR"
+          echo "Verifikasi berhasil: ditemukan $EXE_COUNT file installer .exe di $RELEASE_DIR."
+          ls -lh "$RELEASE_DIR"
 
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
@@ -152,7 +145,6 @@ jobs:
           draft: ${{ inputs.draft }}
           generate_release_notes: true
           files: |
-            out/make/squirrel.windows/x64/*.exe
-            out/make/squirrel.windows/x64/RELEASES
-            out/make/squirrel.windows/x64/*.nupkg
-            out/make/**/*.zip
+            release/*.exe
+            release/latest.yml
+            release/*.blockmap

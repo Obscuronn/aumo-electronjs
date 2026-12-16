@@ -1,0 +1,45 @@
+appId: com.obscuronn.aumo-finance
+productName: Aumo Finance
+copyright: Copyright © 2026 Obscuronn
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+asar: true
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: inno
+      arch:
+        - x64
+  # Pastikan icon tersedia di folder build/icon.ico (minimal 256x256)
+  icon: build/icon.ico
+
+nsis:
+  # False agar muncul wizard klasik (pilih lokasi folder, shortcut, dll.)
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Aumo Finance
+  # Opsional: tampilkan EULA / lisensi jika ada file LICENSE.txt
+  # license: LICENSE.txt
+
+inno:
+  # Opsi tambahan Inno Setup jika diperlukan
+  # setupIcon: build/icon.ico
+
+publish:
+  provider: github
+  owner: Obscuronn
+  repo: aumo-electronjs
