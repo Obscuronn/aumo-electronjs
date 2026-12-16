@@ -34,7 +34,7 @@ export function AppFooter() {
 
         {/* Label kecil (11px) */}
         <p className="text-label-small text-muted-foreground">
-          by <span className="font-medium text-foreground">rdmmoonlight</span>
+          by <span className="font-medium text-foreground">Obscuronn</span>
         </p>
       </div>
 

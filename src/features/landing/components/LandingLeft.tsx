@@ -5,9 +5,7 @@ export function LandingLeft() {
         <div className="flex h-8 w-8 items-center justify-center rounded bg-white font-bold text-black">
           A
         </div>
-        <span className="text-sm font-semibold tracking-tight">
-          AUMO FINANCE
-        </span>
+        <span className="text-sm font-semibold tracking-tight">AUMO FINANCE</span>
       </div>
 
       <div className="mt-12 lg:mt-0">
@@ -37,7 +35,7 @@ export function LandingLeft() {
       </div>
 
       <div className="hidden justify-between font-mono text-xs text-zinc-500 lg:flex">
-        <span>© rdmmoonlight 2026</span>
+        <span>© Obscuronn 2026</span>
         <span>COOKIE AUTH • AUMO SYSTEM</span>
       </div>
     </div>

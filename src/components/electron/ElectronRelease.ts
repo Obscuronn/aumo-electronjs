@@ -7,7 +7,7 @@ export type GithubReleaseItem = {
   html_url?: string;
 };
 
-export const GITHUB_OWNER = 'rdmmoonlight';
+export const GITHUB_OWNER = 'Obscuronn';
 export const GITHUB_REPO = 'aumo-finance';
 
 export function parseCalVer(versionStr: string | null | undefined): number[] {

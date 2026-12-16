@@ -10,7 +10,7 @@ const makers = [
     config: {
       name: 'aumo_finance',
       description: 'Aumo Finance Electronjs application',
-      author: 'rdmmoonlight',
+      author: 'Obscuronn',
       // Aktifkan jika ./assets/icon.ico sudah ada di repository:
       // setupIcon: path.resolve(__dirname, 'assets/icon.ico'),
     },
@@ -29,7 +29,7 @@ if (isLinux) {
       config: {
         name: 'aumo_finance',
         description: 'Aumo Finance Electronjs application',
-        author: 'rdmmoonlight',
+        author: 'Obscuronn',
       },
     },
     {
@@ -37,7 +37,7 @@ if (isLinux) {
       config: {
         name: 'aumo_finance',
         description: 'Aumo Finance Electronjs application',
-        author: 'rdmmoonlight',
+        author: 'Obscuronn',
       },
     }
   );
@@ -69,7 +69,7 @@ module.exports = {
       name: '@electron-forge/publisher-github',
       config: {
         repository: {
-          owner: 'rdmmoonlight',
+          owner: 'Obscuronn',
           name: 'electronjs', // Ganti dengan nama repository GitHub Anda
         },
         prerelease: false,
