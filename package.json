@@ -22,7 +22,6 @@
     "build:electron": "pnpm build && electron-builder --dir",
     "dist:win": "pnpm build && electron-builder --win nsis --publish never",
     "dist:nsis": "pnpm build && electron-builder --win nsis --publish never",
-    "dist:inno": "pnpm build && electron-builder --win inno",
     "start": "electron .",
     "preview": "vite preview",
     "clean": "rimraf dist release node_modules/.cache",
