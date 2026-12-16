@@ -33,7 +33,7 @@ importers:
         specifier: ^4.4.0
         version: 4.4.0
       electron-updater:
-        specifier: ^6.8.11
+        specifier: ^6.6.0
         version: 6.8.11(supports-color@10.2.2)
       isbot:
         specifier: ^5.2.4
@@ -118,7 +118,7 @@ importers:
         specifier: ^45.5.0
         version: 45.5.0(supports-color@10.2.2)
       electron-builder:
-        specifier: ^26.18.0
+        specifier: ^26.0.0
         version: 26.18.0(electron-builder-squirrel-windows@26.18.0)(supports-color@10.2.2)
       esbuild-runner:
         specifier: ^2.2.2
