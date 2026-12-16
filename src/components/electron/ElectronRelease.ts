@@ -14,7 +14,7 @@ export function parseCalVer(versionStr: string | null | undefined): number[] {
   const clean = String(versionStr || '')
     .trim()
     .replace(/^v/i, '')
-    .replace(/\.EL$/i, '');
+    .replace(/\.EJ$/i, '');
   return clean.split('.').map((num) => parseInt(num, 10) || 0);
 }
 
@@ -67,7 +67,7 @@ export async function fetchLatestElectronReleaseForWeb(
           !rel.draft &&
           !rel.prerelease &&
           typeof rel.tag_name === 'string' &&
-          rel.tag_name.endsWith('.EL')
+          rel.tag_name.endsWith('.EJ')
       ) || null;
 
     if (!latestElRelease || !latestElRelease.tag_name) {
@@ -76,7 +76,7 @@ export async function fetchLatestElectronReleaseForWeb(
         currentVersion: webVersion,
         latestVersion: null,
         releaseUrl: defaultReleasesUrl,
-        message: 'Belum ada rilis versi Desktop (.EL) di GitHub Releases.',
+        message: 'Belum ada rilis versi Desktop (.EJ) di GitHub Releases.',
       };
     }
 
