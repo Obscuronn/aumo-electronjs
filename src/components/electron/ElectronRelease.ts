@@ -8,7 +8,7 @@ export type GithubReleaseItem = {
 };
 
 export const GITHUB_OWNER = 'Obscuronn';
-export const GITHUB_REPO = 'aumo-finance';
+export const GITHUB_REPO = 'aumo-electronjs';
 
 export function parseCalVer(versionStr: string | null | undefined): number[] {
   const clean = String(versionStr || '')
