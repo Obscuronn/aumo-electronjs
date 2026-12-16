@@ -29,6 +29,20 @@ nsis:
   shortcutName: AumoFinance
   include: build/installer.nsh
 
+  # Bahasa wizard installer (misal: en-US, id-ID)
+  installerLanguages:
+    - id-ID
+    - en-US
+  displayLanguageSelector: true # Tampilkan pilihan bahasa di awal (opsional)
+
+  # Tampilkan halaman Syarat & Ketentuan / EULA (opsional)
+  license: build/license.txt
+
+  # Gambar/ikon khusus installer (opsional)
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+
 publish:
   provider: github
   owner: Obscuronn
