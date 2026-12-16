@@ -20,7 +20,7 @@
     "dev:electron": "concurrently -k -n VITE,ELECTRON -c cyan,green \"cross-env NODE_ENV=development vite\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
     "build": "pnpm typecheck && vite build",
     "build:electron": "pnpm build && electron-builder --dir",
-    "dist:win": "pnpm build && electron-builder --win --publish never",
+    "dist:win": "pnpm build && electron-builder --win nsis --publish never",
     "dist:nsis": "pnpm build && electron-builder --win nsis --publish never",
     "dist:inno": "pnpm build && electron-builder --win inno",
     "start": "electron .",
