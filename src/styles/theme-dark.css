@@ -1,0 +1,69 @@
+/* theme-dark.css - PUSAT TOKO CAT - DARK THEME (DEFAULT) */
+
+:root,
+.dark {
+  /* =========================================
+     1. CORE SURFACE - background utama
+     ========================================= */
+  --background: hsl(0 0% 5.5%);
+  --foreground: hsl(0 0% 96%);
+
+  /* =========================================
+     2. CARD & POPOVER
+     ========================================= */
+  --card: hsl(0 0% 7%);
+  --card-foreground: hsl(0 0% 96%);
+  --popover: hsl(0 0% 8.5%);
+  --popover-foreground: hsl(0 0% 96%);
+
+  /* =========================================
+     3. ACTION - primary / secondary
+     ========================================= */
+  --primary: hsl(0 0% 98%);
+  --primary-foreground: hsl(0 0% 8%);
+  --secondary: hsl(0 0% 11%);
+  --secondary-foreground: hsl(0 0% 92%);
+
+  /* =========================================
+     4. MUTED & ACCENT
+     ========================================= */
+  --muted: hsl(0 0% 11%);
+  --muted-foreground: hsl(0 0% 58%);
+  --accent: hsl(0 0% 13%);
+  --accent-foreground: hsl(0 0% 96%);
+
+  /* =========================================
+     5. FEEDBACK - destructive
+     ========================================= */
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(0 0% 98%);
+
+  /* =========================================
+     6. STRUCTURE - border, input, ring
+     ========================================= */
+  --border: hsl(0 0% 14%);
+  --input: hsl(0 0% 14%);
+  --ring: hsl(0 0% 83%);
+  --radius: 0.75rem;
+
+  /* =========================================
+     7. CHARTS
+     ========================================= */
+  --chart-1: hsl(221 83% 53%);
+  --chart-2: hsl(173 58% 39%);
+  --chart-3: hsl(43 96% 56%);
+  --chart-4: hsl(262 83% 58%);
+  --chart-5: hsl(24 94% 53%);
+
+  /* =========================================
+     8. SIDEBAR - dark default
+     ========================================= */
+  --sidebar: hsl(0 0% 4.5%);
+  --sidebar-foreground: hsl(0 0% 88%);
+  --sidebar-primary: hsl(0 0% 98%);
+  --sidebar-primary-foreground: hsl(0 0% 6%);
+  --sidebar-accent: hsl(0 0% 10%);
+  --sidebar-accent-foreground: hsl(0 0% 96%);
+  --sidebar-border: hsl(0 0% 9.5%);
+  --sidebar-ring: hsl(0 0% 83%);
+}
