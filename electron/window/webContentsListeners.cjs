@@ -1,5 +1,5 @@
 const { showLoadError } = require('./loadErrorPage.cjs');
-const { loadApp } = require('./loadApp');
+const { loadApp } = require('./loadApp.cjs');
 
 /**
  * @param {import('electron').BrowserWindow} mainWindow

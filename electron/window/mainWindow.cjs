@@ -1,7 +1,7 @@
 const { BrowserWindow, nativeTheme } = require('electron');
 const { registerWindowIpcHandlers } = require('./windowIpc.cjs');
 const { attachWebContentsListeners } = require('./webContentsListeners.cjs');
-const { loadApp } = require('./loadApp');
+const { loadApp } = require('./loadApp.cjs');
 
 /**
  * @param {{ partitionName: string, preloadPath: string, isDev: boolean, devUrl: string, appUrl: string, autoDevTools: boolean, log: (...args: unknown[]) => void, escapeHtml: (value: string) => string, logFile: string }} options

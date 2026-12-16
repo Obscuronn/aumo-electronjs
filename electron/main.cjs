@@ -6,7 +6,7 @@ const { registerAppScheme } = require('./network/appProtocol.cjs');
 const { registerAuthIpcHandlers } = require('./ipc/authIpc.cjs');
 const { handleSquirrelEvent } = require('./squirrel/squirrel.cjs');
 const { registerErrorHandlers } = require('./core/errorHandlers.cjs');
-const { registerAppLifecycle } = require('./core/lifecycle.cjs');
+const { registerAppLifecycle } = require('./core/registerAppLifecycle.cjs');
 
 app.setPath('userData', config.USER_DATA_DIR);
 const { log, logFile: LOG_FILE } = createLogger(config.USER_DATA_DIR);
