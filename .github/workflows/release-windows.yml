@@ -104,10 +104,9 @@ jobs:
           VITE_APP_VERSION: ${{ steps.version.outputs.release_tag }}
           VITE_VERSION_CODE: ${{ steps.version.outputs.version_code }}
 
-      - name: Package Windows App (NSIS & Inno Setup)
+      - name: Package Windows App (.exe)
         run: pnpm dist:win
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VITE_BACKEND_URL: ${{ secrets.VITE_BACKEND_URL }}
           VITE_GOOGLE_CLIENT_ID: ${{ secrets.VITE_GOOGLE_CLIENT_ID }}
           VITE_APP_VERSION: ${{ steps.version.outputs.release_tag }}
@@ -130,12 +129,8 @@ jobs:
             exit 1
           fi
 
-          if [ ! -f "$RELEASE_DIR/latest.yml" ]; then
-            echo "WARNING: latest.yml tidak ditemukan di $RELEASE_DIR (periksa konfigurasi publish/target electron-builder)."
-          fi
-
-          echo "Verifikasi berhasil: ditemukan $EXE_COUNT file installer .exe di $RELEASE_DIR."
-          ls -lh "$RELEASE_DIR"
+          echo "Verifikasi berhasil: ditemukan $EXE_COUNT file .exe di $RELEASE_DIR."
+          ls -lh "$RELEASE_DIR"/*.exe
 
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
