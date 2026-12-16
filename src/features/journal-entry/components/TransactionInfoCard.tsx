@@ -1,3 +1,10 @@
+'use client';
+
+import { Loader2 } from 'lucide-react';
+import { FieldErrors, UseFormSetValue, UseFormWatch } from 'react-hook-form';
+import { z } from 'zod';
+
+import { EntryDatePicker } from '#/features/journal-entry/components/EntryDatePicker';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -9,14 +16,10 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { journalEntrySchema } from '@/lib/validations/journalEntry';
-import { Loader2 } from 'lucide-react';
-import { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from 'react-hook-form';
-import { z } from 'zod';
 
 interface TransactionInfoCardProps {
   displayedTxNumber: string;
   isTxLoading: boolean;
-  register: UseFormRegister<z.input<typeof journalEntrySchema>>;
   setValue: UseFormSetValue<z.input<typeof journalEntrySchema>>;
   watch: UseFormWatch<z.input<typeof journalEntrySchema>>;
   errors: FieldErrors<z.input<typeof journalEntrySchema>>;
@@ -25,7 +28,6 @@ interface TransactionInfoCardProps {
 export function TransactionInfoCard({
   displayedTxNumber,
   isTxLoading,
-  register,
   setValue,
   watch,
   errors,
@@ -65,7 +67,10 @@ export function TransactionInfoCard({
         </div>
         <div className="space-y-1.5">
           <Label className="text-xs font-medium">Date</Label>
-          <Input type="date" className="h-9 text-sm" {...register('entryDate')} />
+          <EntryDatePicker
+            value={watch('entryDate')}
+            onChange={(v) => setValue('entryDate', v, { shouldValidate: true })}
+          />
           {errors.entryDate && (
             <p className="text-xs text-red-500 font-medium">
               {errors.entryDate?.message as string}
