@@ -26,7 +26,8 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Aumo Finance
+  shortcutName: AumoFinance
+  include: build/installer.nsh
 
 publish:
   provider: github
