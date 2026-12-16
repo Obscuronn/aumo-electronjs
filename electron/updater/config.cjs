@@ -1,4 +1,4 @@
-const GITHUB_OWNER = 'rdmmoonlight';
+const GITHUB_OWNER = 'Obscuronn';
 const GITHUB_REPO = 'aumo-finance';
 const USER_AGENT = 'AumoFinance-Desktop-Updater';
 
