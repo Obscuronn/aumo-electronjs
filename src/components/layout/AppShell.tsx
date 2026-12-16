@@ -1,5 +1,5 @@
+import { AppSidebar } from '#/components/layout/sidebar/AppSidebar';
 import { StatusBar } from '#/components/layout/status-bar/StatusBar';
-import { AppSidebar } from '#/components/sidebar/AppSidebar';
 import { SidebarInset, SidebarProvider } from '#/components/ui/sidebar';
 import { Outlet } from 'react-router';
 

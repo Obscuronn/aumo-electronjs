@@ -1,4 +1,4 @@
-import AuthenticatedLayout from '@/components/AuthenticatedLayout';
+import AuthenticatedLayout from '#/components/layout/AuthenticatedLayout';
 import ChartOfAccountsPage from '@/features/chart-of-accounts/ChartOfAccountsPage';
 import DashboardPage from '@/features/dashboard/DashboardPage';
 import HomePage from '@/features/home/HomePage';

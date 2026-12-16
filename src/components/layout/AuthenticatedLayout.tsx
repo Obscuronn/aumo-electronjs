@@ -1,8 +1,9 @@
 'use client';
 
-import { AppTopBar } from '#/components/topbar/AppTopbar';
+import { AppSidebar } from '#/components/layout/sidebar/AppSidebar';
+import { AppTopBar } from '#/components/layout/topbar/AppTopbar';
 import { AppFooter } from '@/components/AppFooter';
-import { AppSidebar } from '@/components/sidebar/AppSidebar';
+import { BottomBar } from '@/components/layout/bottom-bar/BottomBar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { useSessionGuard } from '@/features/auth/hooks/useSessionGuard';
@@ -11,6 +12,7 @@ import type { CSSProperties } from 'react';
 import { Outlet } from 'react-router';
 
 const TOPBAR_HEIGHT = '3.5rem'; // 56px (h-14)
+const BOTTOMBAR_HEIGHT = '1.75rem'; // 28px (h-7)
 
 export default function AuthenticatedLayout() {
   const { isAuthLoading, isAuthError } = useSessionGuard();
@@ -37,7 +39,12 @@ export default function AuthenticatedLayout() {
     <TooltipProvider delayDuration={0}>
       <div
         className="flex min-h-svh w-full flex-col"
-        style={{ '--topbar-height': TOPBAR_HEIGHT } as CSSProperties}
+        style={
+          {
+            '--topbar-height': TOPBAR_HEIGHT,
+            '--bottombar-height': BOTTOMBAR_HEIGHT,
+          } as CSSProperties
+        }
       >
         <header className="sticky top-0 z-40 h-14 w-full shrink-0 border-b bg-background">
           <AppTopBar />
@@ -45,7 +52,7 @@ export default function AuthenticatedLayout() {
 
         <div className="flex min-h-0 flex-1">
           <SidebarProvider
-            className="min-h-[calc(100svh-var(--topbar-height))] flex-1"
+            className="min-h-[calc(100svh-var(--topbar-height)-var(--bottombar-height))] flex-1"
             style={
               {
                 '--sidebar-width': '285px',
@@ -62,6 +69,10 @@ export default function AuthenticatedLayout() {
               <AppFooter />
             </SidebarInset>
           </SidebarProvider>
+        </div>
+
+        <div className="sticky bottom-0 z-30 h-7">
+          <BottomBar />
         </div>
       </div>
     </TooltipProvider>
