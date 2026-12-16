@@ -12,7 +12,12 @@ async function promptAndInstallUpdate(latestTag, currentVersion, exeAsset) {
   const safeFileName = path.basename(exeAsset.name || 'Aumo-Finance-Setup.exe');
   const tempInstallerPath = path.join(app.getPath('temp'), safeFileName);
 
-  await downloadFile(exeAsset.browser_download_url, tempInstallerPath);
+  const downloadUrl = exeAsset.browser_download_url;
+  if (!downloadUrl) {
+    throw new Error('URL installer yang diunduh tidak tersedia.');
+  }
+
+  await downloadFile(downloadUrl, tempInstallerPath);
 
   const stat = fs.statSync(tempInstallerPath);
   if (!stat.isFile() || stat.size <= 0) {
@@ -37,7 +42,11 @@ async function promptAndInstallUpdate(latestTag, currentVersion, exeAsset) {
 
   if (buttonIndex === 0) {
     launchInstallerAndRestart(tempInstallerPath);
-    return { status: 'installing', version: latestTag, message: `Memasang pembaruan ${latestTag}...` };
+    return {
+      status: 'installing',
+      version: latestTag,
+      message: `Memasang pembaruan ${latestTag}...`,
+    };
   }
 
   return { status: 'postponed', version: latestTag, message: `Pembaruan ${latestTag} ditunda.` };

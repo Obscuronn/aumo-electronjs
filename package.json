@@ -1,9 +1,9 @@
 {
   "name": "aumo-electron",
   "productName": "Aumo Finance",
-  "version": "6.2.0",
-  "description": "Aumo Finance desktop application built with Electron, React, and Vite",
+  "version": "6.2.5",
   "author": "Obscuronn",
+  "description": "Aumo Finance desktop application built with Electron, React, and Vite",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Obscuronn/electronjs.git"
