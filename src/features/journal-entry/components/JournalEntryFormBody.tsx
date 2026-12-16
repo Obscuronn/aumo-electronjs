@@ -1,7 +1,9 @@
 import { JournalFormActions } from '#/features/journal-entry/components/JournalFormActions';
 import { JournalLinesTable } from '#/features/journal-entry/components/JournalLinesTable';
 import { TransactionInfoCard } from '#/features/journal-entry/components/TransactionInfoCard';
-import { createEmptyLine } from '#/features/journal-entry/hooks/useJournalForm';
+import { createEmptyLine, useJournalForm } from '#/features/journal-entry/hooks/useJournalForm';
+
+type JournalFormReturn = ReturnType<typeof useJournalForm>;
 
 interface Props {
   accounts: any[];
@@ -9,7 +11,7 @@ interface Props {
   isTxLoading: boolean;
   isSubmitting: boolean;
   isEdit: boolean;
-  form: any;
+  form: JournalFormReturn;
   onSubmit: (data: any) => void;
   onInvalid: () => void;
 }
@@ -31,18 +33,25 @@ export function JournalEntryFormBody({
       lines: [createEmptyLine(), createEmptyLine()],
     });
 
+  const mappedFields = form.fields.map((field) => ({
+    ...field,
+    accountId: typeof field.accountId === 'number' ? field.accountId : Number(field.accountId ?? 0),
+    lineDescription: field.lineDescription ?? '',
+    debit: field.debit ?? '',
+    credit: field.credit ?? '',
+  }));
+
   return (
     <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="space-y-6">
       <TransactionInfoCard
         displayedTxNumber={displayedTxNumber}
         isTxLoading={isTxLoading}
-        register={form.register}
         setValue={form.setValue}
         watch={form.watch}
         errors={form.formState.errors}
       />
       <JournalLinesTable
-        fields={form.fields as any}
+        fields={mappedFields}
         availableAccounts={accounts}
         watchedLines={form.watchedLines}
         register={form.register}
