@@ -1,5 +1,5 @@
 const GITHUB_OWNER = 'Obscuronn';
-const GITHUB_REPO = 'aumo-finance';
+const GITHUB_REPO = 'aumo-electronjs';
 const USER_AGENT = 'AumoFinance-Desktop-Updater';
 
 module.exports = {

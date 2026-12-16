@@ -70,7 +70,7 @@ module.exports = {
       config: {
         repository: {
           owner: 'Obscuronn',
-          name: 'electronjs', // Ganti dengan nama repository GitHub Anda
+          name: 'aumo-electronjs', // Ganti dengan nama repository GitHub Anda
         },
         prerelease: false,
         draft: true, // Disarankan true agar bisa dicek dulu sebelum dipublikasikan
