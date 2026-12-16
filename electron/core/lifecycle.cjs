@@ -1,11 +1,11 @@
 const { app, BrowserWindow, session } = require('electron');
-const { registerAppProtocolHandler } = require('../network/protocol.cjs');
+const { registerAppProtocolHandler } = require('../network/appProtocol.cjs');
 const {
   checkForUpdatesInBackground,
   registerUpdaterIpc,
   registerAppReleaseIpc,
 } = require('../updater/updater.cjs');
-const { registerWindowIpcHandlers, createMainWindow } = require('../window/window.cjs');
+const { registerWindowIpcHandlers, createMainWindow } = require('../window/mainWindow.cjs');
 const { configureSessionHeaders } = require('../network/session.cjs');
 
 /**
@@ -45,7 +45,11 @@ function registerAppLifecycle({ config, log, escapeHtml, logFile }) {
       devUrl: DEV_URL,
       appUrl: APP_URL,
       autoDevTools: AUTO_DEVTOOLS,
-      log,
+      log: (...args) => {
+        if (typeof args[0] === 'string' && typeof args[1] === 'string') {
+          log(args[0], args[1], args[2]);
+        }
+      },
       escapeHtml,
       logFile,
     });
